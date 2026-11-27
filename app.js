@@ -1,5 +1,5 @@
 // ---- Edit these ----
-const SITE={name:'M. Djedir',about:'I’m M. Djedir, a third-year student of translation and interpreting with a passion for web and game development. I created The Booth as a practical, welcoming study space where students can learn, revise and prepare for their exams. I hope you enjoy using it as much as I enjoyed building it.',
+const SITE={name:'M. Djedir',about:'I’m M. Djedir, a third-year student of translation and interpreting at Ammar Theliji University, with a passion for web and game development. I created The Booth as a practical, welcoming study space where students can learn, revise and prepare for their exams. I hope you enjoy using it as much as I enjoyed building it.',
 socials:[['Facebook','https://web.facebook.com/djedir.mou'],['GitHub','https://github.com/lazyDev99']],
 formKey:'b8316e96-9b45-4299-a33f-2c77107a2e20'};
 // --------------------
@@ -39,7 +39,7 @@ function home(){
   const blk=c=>{const x=mods.filter(m=>m.cat===c),n=x.reduce((s,m)=>s+m.lessons.length,0);
     return `<a class="big ${c}" ${L('c/'+c)}><span class="glyph" aria-hidden="true">${GL[c]}</span><span class="bt">${CAT[c].n}</span><span class="bd">${CAT[c].d}</span><span class="bn">${pl(x.length,'module')}, ${pl(n,'lesson')}</span>${go}</a>`};
   const n=POOL().length;
-  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">A quiz built from your own lesson terms. No clock, three lives.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a></div>`;
+  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Ammar Theliji University, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">A quiz built from your own lesson terms. No clock, three lives.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a></div>`;
 }
 const code=m=>m.from?m.from.toUpperCase()+' → '+m.to.toUpperCase():LN[m.lang];
 function cat(c){
@@ -100,14 +100,16 @@ function lesson(mid,lid){
     const kg=(t,a)=>`<div class="kg"><div class="kh"><span class="gl">${t}</span><button class="btn mini" data-kp>Show French</button></div>${a.map(kr).join('')}</div>`;
     const kw=l.paras.map((p,i)=>p.kw?kg(lab[i],p.kw,'keyword'):'').join('')+(l.names?kg('Names and institutions',l.names,'name'):'');
     const tr=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'} cv" tabindex="0"${rtl(m.to)}>${esc(p.tr)}</h3>`:`<p class="${p.m?'dl':'txt'} cv" tabindex="0"${rtl(m.to)}>${bd(p,i)}${fm(p,p.tr)}</p>`).join('');
+    const rt=m.from==='ar'?' rt':'',dd=x=>x==='ar'?' dir="rtl" lang="ar"':` dir="ltr" lang="${x}"`,cell=(p,i,k,l2,c)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${esc(p[k])}</h3>`:`<p class="${p.m?'dl':'txt'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${bd(p,i)}${fm(p,p[k])}</p>`;
+    const al=l.paras.map((p,i)=>`<div class="alr${rt}"><div class="alc">${cell(p,i,'src',m.from,'')}</div><div class="alc">${cell(p,i,'tr',m.to,' cv')}</div></div>`).join('');
     const nt=l.paras.map((p,i)=>(p.notes||[]).map(t=>`<p class="note"><b>${lab[i]}</b> ${esc(t)}</p>`).join('')).join('');
     h+=`<p><span class="pill">${LN[m.from]} into ${LN[m.to]}</span> `+(l.info||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join(' ')+`</p><div class="jump">`+
     [['s-t','Text'],...(l.questions?[['s-q','Questions']]:[]),['s-k','Keywords'],['s-r','Translation'],['s-n','Notes']].map(([a,t])=>`<button class="btn" data-j="${a}">${t}</button>`).join('')+`</div>`+
-    `<h2 id="s-t">Source text</h2><article class="art">${src}</article>`+(l.questions?`<h2 id="s-q">Questions</h2>`+l.questions.map(g=>`<h3 class="qh">${esc(g.h)}</h3><ol class="qs"${rtl(m.from)}>${g.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join(''):'')+
+    `<h2 id="s-t"><span class="h-sep">Source text</span><span class="h-al">Text and translation</span></h2><div class="lv" role="group" aria-label="Layout"><span>Layout</span>${[['sbs','Side by side'],['pair','Paired'],['sep','Separate']].map(([k,t])=>`<button class="btn" data-lv="${k}" aria-pressed="false">${t}</button>`).join('')}</div><article class="art src-only">${src}</article><div class="al-wrap"><div class="alb">${l.draft?'<span class="pill">Draft, to be checked against the class version</span>':''}<button class="btn pri" id="ra2">Reveal all</button></div><div id="al" class="art al cvr">${al}</div></div>`+(l.questions?`<h2 id="s-q">Questions</h2>`+l.questions.map(g=>`<h3 class="qh">${esc(g.h)}</h3><ol class="qs"${rtl(m.from)}>${g.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join(''):'')+
     `<h2 id="s-k">Keywords</h2><p class="lede">The French is hidden so you can test yourself. Tap a term, or use Show French for a whole paragraph.</p><button class="btn" id="tm">Show all French</button><div id="kws" class="cvr">${kw}</div>`+
-    `<h2 id="s-r">Translation</h2><textarea id="att" class="att" rows="6" placeholder="Try your own version here first. It is saved on this device."></textarea>`+
+    `<div class="sep-only"><h2 id="s-r">Translation</h2><textarea id="att" class="att" rows="6" placeholder="Try your own version here first. It is saved on this device."></textarea>`+
     (l.draft?`<p><span class="pill">Draft, to be checked against the class version</span></p>`:'')+
-    `<button class="btn pri" id="ra">Reveal all</button><article id="tr" class="art cvr">${tr}</article><h2 id="s-n">Notes</h2>${nt||'<p class="lede">No notes yet.</p>'}`;
+    `<button class="btn pri" id="ra">Reveal all</button><article id="tr" class="art cvr">${tr}</article></div><h2 id="s-n">Notes</h2>${nt||'<p class="lede">No notes yet.</p>'}`;
   }else if(m.cat==='writing'||l.sections){
     const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
     const wb=(b,arabic)=>b.k==='sum'?`<div class="sumbox"><b class="bl">${arabic?'النقاط الأساسية':'Key points'}</b><ul>${b.items.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`:
@@ -188,11 +190,14 @@ function over(G){
   $('#ag').onclick=()=>round(newGame());
 }
 function tw(key){
+  const lp=$('.lp'),LV=['sbs','pair','sep'];let lv=ls.g('lv',null);if(!LV.includes(lv))lv=matchMedia('(min-width:720px)').matches?'sbs':'pair';
+  const setlv=v=>{lp.dataset.view=v;lp.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===v)))};setlv(lv);
   const a=$('#att'),k='att:'+key;try{a.value=localStorage.getItem(k)||''}catch(e){}
   a.oninput=()=>{try{localStorage.setItem(k,a.value)}catch(e){}};
   app.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cv')){e.preventDefault();e.target.classList.toggle('on')}};
-  app.onclick=e=>{const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide French':'Show French';return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
+  app.onclick=e=>{const lb=e.target.closest('[data-lv]');if(lb){setlv(lb.dataset.lv);ls.s('lv',lb.dataset.lv);return}const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide French':'Show French';return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
   $('#tm').onclick=e=>{const k=$('#kws'),h=k.classList.toggle('cvr');if(h){k.querySelectorAll('.cv').forEach(x=>x.classList.remove('on'));k.querySelectorAll('[data-kp]').forEach(x=>x.textContent='Show French')}e.target.textContent=h?'Show all French':'Hide French'};
+  $('#ra2').onclick=e=>{const x=[...document.querySelectorAll('#al .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
   $('#ra').onclick=e=>{const x=[...document.querySelectorAll('#tr .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
 }
 function draw(){
@@ -309,5 +314,6 @@ onkeydown=e=>{
   else if(e.key==='ArrowLeft')$('#pv').click();
   else if(e.key==='r')$('#lp').click();
 };
+$('#uni').textContent='The Booth · Ammar Theliji University';
 $('#soc').innerHTML=SITE.socials.map(([n,u])=>`<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${ICON[n]||esc(n)}</a>`).join('');
 addEventListener('hashchange',route);route();

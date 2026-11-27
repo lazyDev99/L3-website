@@ -287,3 +287,35 @@ main[data-page=feedback]{padding-bottom:2.5rem}
   .side>label{grid-column:span 2}
   .side:not(:has(#voice))>label{grid-column:span 3}
 }
+
+.txt{white-space:pre-line}
+.uni{font:500 .8rem var(--ui);color:var(--mut);text-align:center;margin:.4rem 0 0}
+.lv{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.lv span{font:700 .85rem var(--ui);color:var(--mut);margin-inline-end:.3rem}
+.lv .btn{padding:.3rem .8rem;border-radius:999px;font-size:.85rem}
+.lv .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.h-al{display:none}
+.lp:not([data-view=sep]) .h-al{display:inline}
+.lp:not([data-view=sep]) .h-sep,.lp:not([data-view=sep]) .src-only,.lp:not([data-view=sep]) .sep-only,.lp:not([data-view=sep]) [data-j=s-r]{display:none}
+.lp[data-view=sep] .al-wrap{display:none}
+.alb{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.art.al{max-width:none;padding:.4rem 1rem}
+.alr{padding:.9rem 0;border-bottom:1px solid var(--line)}
+.alr:last-child{border-bottom:0}
+.al .alc .txt{margin:0;text-align:start;hyphens:manual}
+.al .alc .sh{margin:0}
+.alc+.alc{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.lp[data-view=sbs] .alr{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem}
+.lp[data-view=sbs] .alr.rt{direction:rtl}
+.lp[data-view=sbs] .alc+.alc{margin:0;padding:0;border-top:0}
+.lp[data-view=sbs] .alc:first-child{padding-inline-end:1.1rem;border-inline-end:1px solid var(--line)}
+.lp[data-view=sbs] .al .hd{font-size:clamp(1rem,2.6vw,1.45rem)}
+@media(max-width:599px){
+.lp[data-view=sbs] .art.al{padding:.3rem .6rem}
+.lp[data-view=sbs] .alr{column-gap:.6rem}
+.lp[data-view=sbs] .alc:first-child{padding-inline-end:.6rem}
+.lp[data-view=sbs] .al .alc .txt{font-size:.92rem;line-height:1.65}
+.lp[data-view=sbs] .al .alc .txt[dir=rtl]{font-size:1rem;line-height:1.85}
+.lp[data-view=sbs] .al .sb{font-size:.95rem}
+}
+@media(min-width:900px){body:has(.lp[data-view=sbs]) :is(.in,main,footer){max-width:1120px}}
