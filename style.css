@@ -319,3 +319,5 @@ main[data-page=feedback]{padding-bottom:2.5rem}
 .lp[data-view=sbs] .al .sb{font-size:.95rem}
 }
 @media(min-width:900px){body:has(.lp[data-view=sbs]) :is(.in,main,footer){max-width:1120px}}
+
+.kr .alt{font-size:.88em;opacity:.65}

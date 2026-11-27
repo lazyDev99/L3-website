@@ -94,7 +94,7 @@ function lesson(mid,lid){
     const lab=[];let n=0;l.paras.forEach(p=>lab.push(p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n))));
     const bd=(p,i)=>p.h||p.m?'':`<span class="n">${lab[i]}</span>`;
     const sd=x=>x==='ar'?'ka':'kf';
-    const kr=k=>`<div class="kr${m.from==='ar'?' rt':''}"><span class="${sd(m.from)}"${rtl(m.from)}>${esc(k[0])}</span><span class="${sd(m.to)} cv" tabindex="0"${rtl(m.to)}>${esc(k[1])}</span></div>`;
+    const kr=k=>`<div class="kr${m.from==='ar'?' rt':''}"><span class="${sd(m.from)}"${rtl(m.from)}>${esc(k[0])}</span><span class="${sd(m.to)} cv" tabindex="0"${rtl(m.to)}>${esc(k[1])}${k[2]?`<span class="alt"> / ${esc(k[2])}</span>`:''}</span></div>`;
     const fh=l.paras.findIndex(p=>p.h),fm=(p,t)=>{t=esc(t);return p.dl?t.replace(/^([^-–]+[-–])/,'<b>$1</b>'):t};
     const src=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}"${rtl(m.from)}>${esc(p.src)}</h3>`:`<p class="${p.m?'dl':'txt'}"${rtl(m.from)}>${bd(p,i)}${fm(p,p.src)}</p>`).join('');
     const kg=(t,a)=>`<div class="kg"><div class="kh"><span class="gl">${t}</span><button class="btn mini" data-kp>Show French</button></div>${a.map(kr).join('')}</div>`;
