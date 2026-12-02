@@ -221,7 +221,7 @@ function mark(){
   if(reveal&&e){reveal.disabled=false;reveal.textContent=e.classList.contains('shadow-revealed')?'Hide current paragraph':'Show current paragraph'}
 }
 function btn(){const b=$('#pp');if(b&&P)b.textContent=P.play?'Pause':'Play'}
-function stop(){if(window.speechSynthesis)speechSynthesis.cancel();if(P){P.play=false;P.t++;clearInterval(P.iv);if(P.au)P.au.pause()}btn()}
+function stop(){if(window.speechSynthesis)speechSynthesis.cancel();if(P){P.play=false;P.t++;clearInterval(P.iv);if(P.au)P.au.pause();if(P.au2)P.au2.pause()}btn()}
 const isEnglishLesson=()=>P&&P.key.startsWith('int-en-ar/');
 const voiceScore=v=>{
   const n=v.name.toLowerCase(),l=v.lang.toLowerCase();
@@ -237,7 +237,7 @@ const preferredVoice=l=>{
   return voices.find(v=>v.lang.toLowerCase()===locale)||voices[0];
 };
 function say(i){
-  if(window.speechSynthesis)speechSynthesis.cancel();clearInterval(P.iv);P.t++;const t=P.t;
+  if(window.speechSynthesis)speechSynthesis.cancel();if(P.au2)P.au2.pause();clearInterval(P.iv);P.t++;const t=P.t;
   if(i<0||i>=P.c.length){P.play=false;if(P.au)P.au.pause();return btn()}
   P.i=i;P.play=true;
   const shadowText=$('#txt');
@@ -249,6 +249,11 @@ function say(i){
       P.iv=setInterval(()=>{if(t!==P.t)return clearInterval(P.iv);if(au.currentTime>=b){au.pause();clearInterval(P.iv);if(P.play)say(P.loop?i:i+1)}},40)};
     au.readyState<1?au.addEventListener('loadedmetadata',run,{once:true}):run();return;
   }
+  const parts=P.m.chunks.slice(i*P.k,i*P.k+P.k),lg=P.m.from||P.m.lang;
+  if(window.Voice&&Voice.all(lg,parts)){btn();let j=0,w0=0;const nx=()=>{if(t!==P.t||!P.play)return;if(j>=parts.length)return say(P.loop?i:i+1);
+    const a=P.au2=new Audio(Voice.url(lg,parts[j])),n=parts[j].trim().split(/\s+/).length,o=w0;a.playbackRate=P.rate;
+    a.ontimeupdate=()=>{if(t!==P.t||!a.duration)return;const k=o+Math.min(n-1,Math.floor(a.currentTime/a.duration*n));document.querySelectorAll('.chunk.on .w').forEach((w,x)=>w.classList.toggle('cur',x===k))};
+    a.onended=()=>{w0+=n;j++;nx()};a.onerror=()=>{Voice.disable();if(t===P.t)say(i)};const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})};nx();return}
   const txt=P.c[i],u=new SpeechSynthesisUtterance(txt),l=P.m.lang;
   const v=P.voice||preferredVoice(l);
   u.lang=voiceLocale(l);if(v)u.voice=v;u.rate=P.rate;

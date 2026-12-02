@@ -1,5 +1,5 @@
 /* Vanishing Sentence v2: a consecutive-interpreting memory drill.
-   Hear a passage once, keep the ideas (not the words), take notes, survive interference,
+   Hear a passage once, keep the ideas (not the words), take notes,
    reproduce it in the other language, then audit which idea types you lost. */
 (function(){
 'use strict';
@@ -52,7 +52,7 @@ window.Vanish=function(mods){
   document.body.appendChild(root);document.body.style.overflow='hidden';
   const V=root.querySelector('.vin'),cv=root.querySelector('.vcv'),cx=cv.getContext('2d');
   let T=0,G=null,P=[],raf=0;
-  const S=Object.assign({rep:'other',src:'all',notes:true,noise:true},sv.g('vs2:set',{}));
+  const S=Object.assign({rep:'other',src:'all',notes:true},sv.g('vs2:set',{}));
   const live=t=>t===T&&document.body.contains(root);
   const hush=()=>{if(G){clearInterval(G.iv);clearInterval(G.wv);try{G.au&&G.au.pause()}catch(e){}}try{speechSynthesis.cancel()}catch(e){}};
   const key=e=>{if(e.key==='Escape')location.hash='#/play'};
@@ -84,13 +84,13 @@ window.Vanish=function(mods){
     V.innerHTML=`<span class="vkick">Learn by Playing</span><h2 class="vtitle">Vanishing<br>Sentence</h2><p class="vsub">Hear a passage once. Keep the ideas, not the words. Say it again in the other language, the way a consecutive interpreter does.</p>
     <div class="vopt"><p class="vlab">Reproduce in</p><div class="vseg">${sg('rep','other','Other language','Interpret it')}${sg('rep','same','Same language','Pure memory')}</div></div>
     <div class="vopt"><p class="vlab">Source</p><div class="vseg vsp">${sg('src','all','All')}${sg('src','fr','French')}${sg('src','en','English')}${sg('src','ar','Arabic')}</div></div>
-    <div class="vopt"><p class="vlab">Load</p><div class="vtogs"><button class="vtog" data-k="notes">Notes pad</button><button class="vtog" data-k="noise">Interference task</button></div></div>
+    <div class="vopt"><p class="vlab">Tools</p><div class="vtogs"><button class="vtog" data-k="notes">Notes pad</button></div></div>
     <div><button class="vgo" data-a="go">Begin</button></div><p class="vmeta">Level ${lv} of 6. Best span: ${span} words.${wk?` Weakest so far: ${TAGS[wk].toLowerCase()}s.`:''} Six passages a session, no lives, no clock.</p>`;
     sync()}
   const sync=()=>V.querySelectorAll('[data-k]').forEach(x=>{const k=x.dataset.k,v=x.dataset.v;x.setAttribute('aria-pressed',String(v==null?!!S[k]:S[k]===v))});
 
   /* session */
-  function start(){G={i:0,score:0,lv:sv.g('vs2:lv',1),sp:{},n:0,r:0,gn:0,go:0};round()}
+  function start(){G={i:0,score:0,lv:sv.g('vs2:lv',1),sp:{},n:0,r:0};round()}
   function pick(){const t=TW[G.lv-1],pool=runs.filter(r=>S.src==='all'||r[0].l===S.src);if(!pool.length)return null;let best=null;
     for(let k=0;k<80;k++){const r=rnd(pool),i=Math.random()*r.length|0,seg=[];let n=0;
       for(let j=i;j<r.length&&seg.length<8&&n<t;j++){seg.push(r[j]);n+=words(r[j].t).length}
@@ -98,12 +98,12 @@ window.Vanish=function(mods){
   function round(){
     const tk=++T,seg=pick();
     if(!seg){V.innerHTML='<h2 class="vtitle" style="font-size:2.2rem">Nothing to play</h2><p class="vsub">There is no text in that source yet. Pick another one.</p><button class="vgo" data-a="menu">Back</button>';return}
-    G.seg=seg;G.sl=seg[0].l;G.tg=S.rep==='same'?G.sl:(G.sl==='ar'?'fr':'ar');G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.tf=null;
+    G.seg=seg;G.sl=seg[0].l;G.tg=S.rep==='same'?G.sl:(G.sl==='ar'?'fr':'ar');G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';
     V.innerHTML=hud()+`<div class="vstage"><p class="vlab">Listen once. Keep the ideas, not the words.</p><div class="vwave" id="vwv">${'<i></i>'.repeat(30)}</div>${notes()}</div>`;
     const bars=[...V.querySelectorAll('#vwv i')];
     G.wv=setInterval(()=>bars.forEach((b,i)=>b.style.setProperty('--h',(.1+Math.random()*.9*Math.sin(Math.PI*(i+.5)/bars.length)).toFixed(2))),95);
     play(tk,seg,()=>{clearInterval(G.wv);const w=V.querySelector('#vwv');if(w){w.classList.add('gone');const r=w.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,50,{s:5,g:-.02,r:3})}
-      setTimeout(()=>live(tk)&&(S.noise?gap(tk):produce(tk)),RM?150:1100)})}
+      setTimeout(()=>live(tk)&&produce(tk),RM?150:1100)})}
 
   /* listening: real lesson audio when it exists, else the device voice, else a timed read */
   function play(tk,seg,end){
@@ -116,12 +116,14 @@ window.Vanish=function(mods){
       a.addEventListener('playing',()=>{started=1});a.addEventListener('error',flash);a.addEventListener('ended',done);
       G.iv=setInterval(()=>{if(started&&a.currentTime>=e-.05){a.pause();done()}},80);
       setTimeout(()=>{if(!started)flash()},5000);return}
-    if(!window.speechSynthesis)return flash();
-    const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>v.lang.toLowerCase().startsWith(l)))return flash();
-    let i=0;setTimeout(()=>{if(!started)flash()},3500);
-    const nx=()=>{if(fin||!live(tk))return;if(i>=seg.length)return done();
-      const u=new SpeechSynthesisUtterance(seg[i++].t);u.lang=LC[l];u.rate=.95;u.onstart=()=>{started=1};u.onend=nx;u.onerror=()=>{started?nx():flash()};speechSynthesis.speak(u)};
-    speechSynthesis.cancel();nx()}
+    const files=window.Voice&&Voice.all(l,seg.map(x=>x.t));
+    if(!files){if(!window.speechSynthesis)return flash();
+      const vs=speechSynthesis.getVoices();if(vs.length&&!vs.some(v=>v.lang.toLowerCase().startsWith(l)))return flash()}
+    let i=0;setTimeout(()=>{if(!started)flash()},files?6000:3500);
+    const nx=()=>{if(fin||!live(tk))return;if(i>=seg.length)return done();const x=seg[i++];
+      if(files){const a=G.au=new Audio(Voice.url(l,x.t));a.onplaying=()=>{started=1};a.onended=nx;a.onerror=()=>{started?nx():flash()};const p=a.play();if(p&&p.catch)p.catch(()=>{started||flash()});return}
+      const u=new SpeechSynthesisUtterance(x.t);u.lang=LC[l];u.rate=.95;u.onstart=()=>{started=1};u.onend=nx;u.onerror=()=>{started?nx():flash()};speechSynthesis.speak(u)};
+    if(!files)speechSynthesis.cancel();nx()}
   function readOnce(tk,seg,end){
     const ws=words(seg.map(x=>x.t).join(' ')),d=2+.3*ws.length;
     stage(`<p class="vlab">No voice on this device. Read it once.</p><p class="vs"${at(seg[0].l)} id="vs">${ws.map((w,i)=>`<span class="vw" style="--i:${Math.min(i,24)}">${esc(w)}</span>`).join(' ')}</p><div class="vt"><i style="--d:${d}s"></i></div>${notes()}`);
@@ -129,20 +131,9 @@ window.Vanish=function(mods){
       s.querySelectorAll('.vw').forEach(w=>{const st=w.style;st.setProperty('--dx',(Math.random()*80-40)+'px');st.setProperty('--dy',(-30-Math.random()*70)+'px');st.setProperty('--dr',(Math.random()*30-15)+'deg');st.setProperty('--dl',(Math.random()*.45)+'s')});
       setTimeout(()=>live(tk)&&end(),RM?150:1300)},d*1000)}
 
-  /* interference: OSPAN-style verification, so you cannot just rehearse the sound */
-  function gap(tk){
-    const n=Math.min(2+(G.lv>>1),5);let k=0;
-    stage(`<p class="vlab">Hold it. Answer these first.</p><p class="vq" id="vq"></p><div class="vrow"><button class="vgo" data-a="tf" data-v="1">True</button><button class="vgo vghost" data-a="tf" data-v="0">False</button></div><p class="vmeta" id="vk"></p>`);
-    const nx=()=>{if(!live(tk))return;if(k>=n)return produce(tk);
-      const a=2+Math.random()*7|0,b=2+Math.random()*7|0,c=1+Math.random()*9|0,sg=Math.random()<.5?1:-1,v=a*b+sg*c,tru=Math.random()<.5;
-      const sh=tru?v:v+(Math.random()<.5?-1:1)*(1+Math.random()*3|0);
-      V.querySelector('#vq').textContent=`${a} × ${b} ${sg>0?'+':'−'} ${c} = ${sh}`;V.querySelector('#vk').textContent=`${k+1} of ${n}`;
-      G.tf=x=>{G.gn++;if(x===tru)G.go++;k++;nx()}};
-    nx()}
-
   /* reproduce */
   function produce(tk){
-    if(!live(tk))return;G.tf=null;
+    if(!live(tk))return;
     stage(`<p class="vlab">Now say it in ${LN[G.tg]}. Write what you would say.</p>${notes()}<textarea class="vans" id="vans"${at(G.tg)} rows="6" placeholder="Your version in ${LN[G.tg]}"></textarea><div><button class="vgo" data-a="done">Show the source</button></div>`);
     const a=V.querySelector('#vans');if(a)a.focus({preventScroll:true})}
 
@@ -173,7 +164,6 @@ window.Vanish=function(mods){
     const k=e.target.closest('[data-k]');if(k){const q=k.dataset.k;if(k.dataset.v==null)S[q]=!S[q];else S[q]=k.dataset.v;sv.s('vs2:set',S);sync();return}
     const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;if(!G&&act!=='go'&&act!=='close'&&act!=='menu')return;
     ({go:start,menu,close:()=>{location.hash='#/play'},
-      tf:()=>G.tf&&G.tf(a.dataset.v==='1'),
       done:()=>{const t=V.querySelector('#vans');if(t)G.ans=t.value;reveal()},
       cyc:()=>{const u=G.u[+a.dataset.i];u.s=(u.s+1)%3;a.dataset.s=u.s},
       score,next:()=>{G.last?finish():(G.i++,round())}})[act]()};
