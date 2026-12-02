@@ -10,11 +10,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const rnd=a=>a[Math.random()*a.length|0];
 const words=s=>s.trim().split(/\s+/),sent=t=>t.match(/\S.*?(?:[.!?؟…]+["»”)]*(?=\s|$)|$)/g)||[];
 const at=l=>` dir="${l==='ar'?'rtl':'ltr'}" lang="${l}"`;
-const TW=[14,24,36,50,68,90],IV=[.5,.46,.42,.38,.35,.33],WIN=[3,3,3,2,2,2],PEN=[1,.75,.5],N=6,SYM=['→','=','≠','↑','↓','+','−','∅','?','!'];
+const TW=[14,24,36,50,68,90],IV=[.5,.46,.42,.38,.35,.33],WIN=[3,3,3,2,2,2],PEN=[1,.75,.5],N=6;
 const TAGS={number:'Number',name:'Name',link:'Link',list:'List'};
 const TIP={number:'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you hear it, in digits.',
-name:'Names cannot be deduced from meaning. Note an initial or a symbol the moment you hear one.',
-link:'Logical links carry the argument. Note them as symbols (→ because, ≠ but) instead of words.',
+name:'Names cannot be deduced from meaning. Note an initial the moment you read one.',
+link:'Logical links carry the argument. Jot down a word or two for each one instead of a full sentence.',
 list:'Lists overload memory. Note them as a short column and group the items by meaning rather than memorising their order.'};
 const OK=['Mot juste.','La cabine applaudit.','Oreille de professionnel.','Le micro est content.'];
 const RK=a=>a>=85?'Interprète de conférence':a>=70?'Interprète de liaison':a>=50?'Traducteur débutant':'Stagiaire';
@@ -71,7 +71,7 @@ window.Vanish=function(mods){
 
   /* shared pieces */
   const hud=()=>`<div class="vhud"><span class="vn">${G.i+1}<em>/${N}</em></span><span class="vcombo on">Level ${G.lv}</span><span class="vsc">${G.score}</span></div>`;
-  const notes=()=>S.notes?`<div class="vnotes"><div class="vsym">${SYM.map(s=>`<button data-sym="${s}" aria-label="Insert ${s}">${s}</button>`).join('')}</div><textarea class="vnote" id="vnote" dir="auto" rows="3" placeholder="Notes: symbols, not sentences">${esc(G.notes)}</textarea></div>`:'';
+  const notes=()=>S.notes?`<div class="vnotes"><textarea class="vnote" id="vnote" dir="auto" rows="3" placeholder="Jot down key words">${esc(G.notes)}</textarea></div>`:'';
   const stage=h=>{V.querySelector('.vstage').innerHTML=h};
   const prof=()=>sv.g('vs2:prof',{});
   const pct=p=>p&&p.n?Math.round(100*p.c/p.n):null;
@@ -150,7 +150,6 @@ window.Vanish=function(mods){
 
   /* one router for every button */
   V.onclick=e=>{
-    const sy=e.target.closest('[data-sym]');if(sy){const t=V.querySelector('#vnote');if(t){t.setRangeText(sy.dataset.sym,t.selectionStart,t.selectionEnd,'end');G.notes=t.value;t.focus()}return}
     const k=e.target.closest('[data-k]');if(k){const q=k.dataset.k;if(k.dataset.v==null)S[q]=!S[q];else S[q]=k.dataset.v;sv.s('vs2:set',S);sync();return}
     const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;if(!G&&act!=='go'&&act!=='close'&&act!=='menu')return;
     ({go:start,menu,close:()=>{location.hash='#/play'},

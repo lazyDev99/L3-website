@@ -61,12 +61,12 @@ const FR={
 'Nothing to play':'Rien à jouer','There is no text in that source yet. Pick another one.':'Il n’y a pas encore de texte dans cette source. Choisissez-en une autre.','No lesson text to play with yet.':'Pas encore de texte de cours.',
 'Keep the ideas, not the words.':'Retenez les idées, pas les mots.','Press Start when you are ready.':'Appuyez sur Commencer quand vous êtes prêt.','I’m done':'J’ai terminé','Show the translation':'Voir la traduction','Hide the translation':'Masquer la traduction','Reference translation':'Traduction de référence','No reference translation for this passage yet.':'Pas encore de traduction de référence pour ce passage.','Score it':'Noter',
 'Tap each idea you carried. Once for partly, twice for fully.':'Touchez chaque idée que vous avez retenue. Une fois pour en partie, deux fois pour entièrement.','Your version':'Votre version',
-'Notes: symbols, not sentences':'Notes : symboles, pas phrases','Flawless.':'Sans faute.','Session complete':'Séance terminée','New best':'Nouveau record',
+'Jot down key words':'Notez des mots clés','Flawless.':'Sans faute.','Session complete':'Séance terminée','New best':'Nouveau record',
 'Ideas carried':'Idées retenues','Best span':'Meilleur empan','Level':'Niveau','Retention by idea type':'Rétention par type d’idée','Settings':'Réglages','Back to games':'Retour aux jeux',
 'Number':'Nombre','Name':'Nom','Link':'Lien','List':'Liste',
 'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you hear it, in digits.':'Les nombres sont peu redondants : le contexte ne permet pas de les reconstituer. Notez chacun dès que vous l’entendez, en chiffres.',
-'Names cannot be deduced from meaning. Note an initial or a symbol the moment you hear one.':'Les noms ne se déduisent pas du sens. Notez une initiale ou un symbole dès que vous en entendez un.',
-'Logical links carry the argument. Note them as symbols (→ because, ≠ but) instead of words.':'Les liens logiques portent l’argument. Notez-les sous forme de symboles (→ parce que, ≠ mais) plutôt que de mots.',
+'Names cannot be deduced from meaning. Note an initial the moment you read one.':'Les noms ne se déduisent pas du sens. Notez une initiale dès que vous en lisez un.',
+'Logical links carry the argument. Jot down a word or two for each one instead of a full sentence.':'Les liens logiques portent l’argument. Notez un mot ou deux pour chacun plutôt qu’une phrase entière.',
 'Lists overload memory. Note them as a short column and group the items by meaning rather than memorising their order.':'Les énumérations surchargent la mémoire. Notez-les en une courte colonne et regroupez les éléments par sens plutôt que de mémoriser leur ordre.'};
 const NAV={Play:'Jouer'};
 const WD={Mon:'lun.',Tue:'mar.',Wed:'mer.',Thu:'jeu.',Fri:'ven.',Sat:'sam.',Sun:'dim.'},MO={Jan:'janv.',Feb:'févr.',Mar:'mars',Apr:'avr.',May:'mai',Jun:'juin',Jul:'juil.',Aug:'août',Sep:'sept.',Oct:'oct.',Nov:'nov.',Dec:'déc.'};
