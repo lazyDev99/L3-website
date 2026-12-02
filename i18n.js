@@ -50,17 +50,16 @@ const FR={
 'Pick the right equivalent for each term. Three lives.':'Choisissez le bon équivalent pour chaque terme. Trois vies.',
 'Pick the right equivalent for each term. Three misses and the session ends. Terms you miss come back more often, and there is no clock.':'Choisissez le bon équivalent pour chaque terme. Trois erreurs et la séance s’arrête. Les termes ratés reviennent plus souvent, et il n’y a pas de chronomètre.',
 'Add a few more lessons to unlock the game.':'Ajoutez quelques leçons pour débloquer le jeu.','Start':'Commencer','Play again':'Rejouer','To review':'À revoir','No misses. Suspicious.':'Aucune erreur. Suspect.','See results':'Voir les résultats',
-'Real lesson audio, a notes pad, and your own retention profile':'Audio réel des cours, bloc-notes et profil de rétention personnel',
+'A notes pad, a reference translation, and your own retention profile':'Un bloc-notes, une traduction de référence et votre profil de rétention',
 'Two ways to train from your own lessons. No clock in either.':'Deux façons de s’entraîner avec vos propres cours. Aucun chronomètre.',
-'Hear a passage once. Keep the ideas, not the words. Say it again in the other language.':'Écoutez un passage une seule fois. Retenez les idées, pas les mots. Redites-le dans l’autre langue.',
+'Words stream in and fade like speech. Keep the ideas, rebuild them in the other language.':'Les mots défilent et s’effacent comme à l’oral. Retenez les idées, reconstruisez-les dans l’autre langue.',
 /* vanishing sentence */
 'Vanishing':'La phrase','Sentence':'qui s’efface','Vanishing Sentence':'La phrase qui s’efface',
-'Hear a passage once. Keep the ideas, not the words. Say it again in the other language, the way a consecutive interpreter does.':'Écoutez un passage une seule fois. Retenez les idées, pas les mots. Redites-le dans l’autre langue, comme le fait un interprète en consécutive.',
+'Words stream in and fade like speech. Keep the ideas, not the words. Say it again in the other language, then compare with the translation.':'Les mots défilent et s’effacent comme à l’oral. Retenez les idées, pas les mots. Redites-le dans l’autre langue, puis comparez avec la traduction.',
 'Reproduce in':'Reproduire en','Other language':'Autre langue','Interpret it':'L’interpréter','Same language':'Même langue','Pure memory':'Mémoire pure',
 'Source':'Source','Tools':'Outils','All':'Toutes','French':'Français','English':'Anglais','Arabic':'Arabe','Notes pad':'Bloc-notes','Begin':'Commencer','Back':'Retour',
 'Nothing to play':'Rien à jouer','There is no text in that source yet. Pick another one.':'Il n’y a pas encore de texte dans cette source. Choisissez-en une autre.','No lesson text to play with yet.':'Pas encore de texte de cours.',
-'Listen once. Keep the ideas, not the words.':'Écoutez une seule fois. Retenez les idées, pas les mots.','No voice on this device. Read it once.':'Pas de voix sur cet appareil. Lisez-le une seule fois.',
-'Show the source':'Voir la source','Score it':'Noter',
+'Keep the ideas, not the words.':'Retenez les idées, pas les mots.','Press Start when you are ready.':'Appuyez sur Commencer quand vous êtes prêt.','I’m done':'J’ai terminé','Show the translation':'Voir la traduction','Hide the translation':'Masquer la traduction','Reference translation':'Traduction de référence','No reference translation for this passage yet.':'Pas encore de traduction de référence pour ce passage.','Score it':'Noter',
 'Tap each idea you carried. Once for partly, twice for fully.':'Touchez chaque idée que vous avez retenue. Une fois pour en partie, deux fois pour entièrement.','Your version':'Votre version',
 'Notes: symbols, not sentences':'Notes : symboles, pas phrases','Flawless.':'Sans faute.','Session complete':'Séance terminée','New best':'Nouveau record',
 'Ideas carried':'Idées retenues','Best span':'Meilleur empan','Level':'Niveau','Retention by idea type':'Rétention par type d’idée','Settings':'Réglages','Back to games':'Retour aux jeux',
@@ -76,6 +75,7 @@ const LN={Arabic:'arabe',French:'français',English:'anglais'},cap=s=>s[0].toUpp
 const TG={number:'nombres',name:'noms',link:'liens',list:'listes'},NX={'Longer passages':'Passages plus longs ensuite.','Shorter passages':'Passages plus courts ensuite.','Same length':'Même longueur ensuite.'};
 /* strings that carry numbers or names */
 const RX=[
+[/^Replay \((\d) left\)$/,(m,n)=>`Rejouer (${n} restant${n>1?'s':''})`],
 [/^(\d+) lessons?$/,(m,n)=>`${n} leçon${s_(n)}`],
 [/^(\d+) modules?, (\d+) lessons?$/,(m,a,b)=>`${a} module${s_(a)}, ${b} leçon${s_(b)}`],
 [/^(\d+) modules?$/,(m,n)=>`${n} module${s_(n)}`],

@@ -112,3 +112,11 @@
 .vbar em{font-style:normal;color:#2de2c0;text-align:end}
 .vtip{margin:0 0 1.2rem;padding:.9rem 1rem;border-radius:16px;border:1px solid rgba(255,194,71,.5);background:rgba(255,194,71,.1);font:400 1.02rem/1.6 Literata,serif;color:#f4f5ff}
 .vxcard,.vxcard .bt,.vxcard .bd,.vxcard .bn,.vxcard .tag{color:#f4f5ff}
+/* v3: streaming text */
+.vtx{margin:.2rem 0 1.4rem;min-height:9.5rem;color:#f4f5ff;font:500 clamp(1.35rem,5.2vw,1.9rem)/1.75 Literata,Georgia,serif;text-shadow:0 0 22px rgba(122,92,255,.45)}
+.vtx[lang=ar]{font:600 clamp(1.6rem,6vw,2.2rem)/2.1 "Noto Naskh Arabic",serif}
+.vtx span{opacity:0;will-change:opacity}
+.vx.calm .vbg i{animation:none!important}.vx.calm .vcv{display:none}
+.vrefc{margin:0 0 1rem;padding:.9rem 1rem;border-radius:16px;border:1px solid rgba(45,226,192,.5);background:rgba(45,226,192,.09)}
+.vrefc p:last-child{margin:0;font:500 1.05rem/1.7 Literata,serif;color:#f4f5ff}
+.vrefc [lang=ar],.vrefc p[lang=ar]{font:600 1.25rem/1.95 "Noto Naskh Arabic",serif}
