@@ -1,0 +1,133 @@
+/* EN | FR interface language. English stays the source text in the code; French is looked up
+   here and applied to the page as it renders. Lesson content is never touched.
+   To fix or add a French string, edit the FR table (key = the exact English text). */
+(function(){
+'use strict';
+const FR={
+/* header, home, categories */
+'Translation':'Traduction','Interpretation':'Interprétation','Writing':'Rédaction','About':'À propos','Feedback':'Avis',
+'L3 translation and interpretation':'Traduction et interprétation L3',
+'Course texts and exercises for L3 students at Ammar Theliji University, organised by module.':'Textes de cours et exercices pour les étudiants de L3 de l’université Ammar Theliji, classés par module.',
+'Source texts, your own versions, and notes on every choice.':'Textes sources, vos propres versions et notes sur chaque choix.',
+'Listen, shadow, and build your memory span.':'Écoutez, faites du shadowing et développez votre empan mémoriel.',
+'Techniques, models, and exercises for writing well.':'Techniques, modèles et exercices pour bien rédiger.',
+'Extras':'Bonus','Game':'Jeu','Learn by Playing':'Apprendre en jouant',
+'Games built from your own lessons: a term quiz and a memory drill. No clock.':'Des jeux tirés de vos propres cours : un quiz de termes et un exercice de mémoire. Sans chronomètre.',
+'The Booth · Ammar Theliji University':'The Booth · Université Ammar Theliji',
+'This page got lost in translation.':'Cette page s’est perdue en traduction.',
+'‹ Home':'‹ Accueil','‹ Back':'‹ Retour','‹ Games':'‹ Jeux',
+'I’m M. Djedir, a third-year student of translation and interpreting at Ammar Theliji University, with a passion for web and game development. I created The Booth as a practical, welcoming study space where students can learn, revise and prepare for their exams. I hope you enjoy using it as much as I enjoyed building it.':'Je suis M. Djedir, étudiant en troisième année de traduction et d’interprétation à l’université Ammar Theliji, passionné de développement web et de jeux. J’ai créé The Booth comme un espace d’étude pratique et accueillant où les étudiants peuvent apprendre, réviser et préparer leurs examens. J’espère que vous aurez autant de plaisir à l’utiliser que j’en ai eu à le construire.',
+/* modules and lessons */
+'Lessons':'Leçons','Lesson':'Leçon','No lessons yet. The first one will appear here after the first class.':'Pas encore de leçon. La première apparaîtra ici après le premier cours.',
+'No modules yet.':'Pas encore de module.','Done ✓':'Fait ✓','Mark as done':'Marquer comme fait','Next lesson':'Leçon suivante',
+'Draft, to be checked against the class version':'Brouillon, à vérifier avec la version du cours',
+'Source text':'Texte source','Text':'Texte','Text and translation':'Texte et traduction','Reveal all':'Tout révéler','Hide all':'Tout masquer',
+'Show French':'Afficher le français','Hide French':'Masquer le français','Show all French':'Tout afficher en français',
+'Keywords':'Mots-clés','Key points':'Points clés','Names and institutions':'Noms et institutions','Notes':'Notes','No notes yet.':'Pas encore de notes.',
+'Questions':'Questions','Test yourself':'Testez-vous','Answer out loud first, then open a question to check.':'Répondez d’abord à voix haute, puis ouvrez une question pour vérifier.',
+'The French is hidden so you can test yourself. Tap a term, or use Show French for a whole paragraph.':'Le français est masqué pour que vous puissiez vous tester. Touchez un terme, ou utilisez « Afficher le français » pour tout un paragraphe.',
+'Layout':'Disposition','Side by side':'Côte à côte','Paired':'Par paires','Separate':'Séparé','Chunk size':'Taille des passages','Short':'Court','Medium':'Moyen','Long':'Long',
+'Speed':'Vitesse','Voice':'Voix','Voice-only shadowing':'Shadowing vocal','Exit voice-only mode':'Quitter le mode vocal',
+'Play':'Lecture','Pause':'Pause','Prev':'Préc.','Next':'Suivant','Next chunk':'Passage suivant','Previous chunk':'Passage précédent',
+'Original recording':'Enregistrement original','Text without audio':'Texte sans audio','The recording ends before these lines.':'L’enregistrement s’arrête avant ces lignes.',
+'Tap any line to start from there.':'Touchez une ligne pour commencer à partir de là.','Loading voices…':'Chargement des voix…',
+'This browser has no speech voice. Try Chrome or Safari.':'Ce navigateur n’a pas de voix de synthèse. Essayez Chrome ou Safari.',
+'Show current paragraph':'Afficher le paragraphe courant','Hide current paragraph':'Masquer le paragraphe courant',
+'Definition:':'Définition :','Why useful:':'Utilité :','Study guide':'Guide d’étude','Study language':'Langue d’étude','Study language:':'Langue d’étude :',
+'Undo':'Annuler','Cancel':'Annuler','Fix timing':'Corriger le minutage','Finish and save':'Terminer et enregistrer','Save changes':'Enregistrer les modifications','Start at line':'Commencer à la ligne',
+'Press Play. Tap Mark the moment the highlighted line starts. You can save at any point: lines you did not mark keep their old timing.':'Appuyez sur Lecture. Touchez « Marquer » au moment où la ligne en surbrillance commence. Vous pouvez enregistrer à tout moment : les lignes non marquées gardent leur ancien minutage.',
+/* feedback */
+'What is it about?':'De quoi s’agit-il ?','Suggestion':'Suggestion','Bug':'Bogue','Other':'Autre','Your message':'Votre message',
+'Found a bug, spotted a mistake, or have an idea? Tell me here and it comes straight to me. Messages are anonymous unless you choose to add your name.':'Un bogue, une erreur ou une idée ? Dites-le ici et le message m’arrive directement. Les messages sont anonymes, sauf si vous choisissez d’ajouter votre nom.',
+'English, français or العربية. Any is fine.':'English, français ou العربية. Toutes les langues conviennent.',
+'Add my name and contact':'Ajouter mon nom et mes coordonnées','Your name':'Votre nom','Email or WhatsApp':'E-mail ou WhatsApp','(only if you want a reply)':'(seulement si vous voulez une réponse)',
+'Email, WhatsApp, social handle':'E-mail, WhatsApp, pseudo de réseau social',
+'The page you were on is sent with your message. For bugs, your browser type is sent too.':'La page où vous étiez est envoyée avec votre message. Pour un bogue, le type de navigateur l’est aussi.',
+'Send':'Envoyer','Sending…':'Envoi…','Send another':'En envoyer un autre','Back home':'Retour à l’accueil','Thank you':'Merci',
+'Your message is on its way to me. I read every one.':'Votre message est en route vers moi. Je les lis tous.','Please write a little more.':'Merci d’écrire un peu plus.',
+/* term quiz */
+'Term Quiz':'Quiz de termes','Memory drill':'Exercice de mémoire',
+'Pick the right equivalent for each term. Three lives.':'Choisissez le bon équivalent pour chaque terme. Trois vies.',
+'Pick the right equivalent for each term. Three misses and the session ends. Terms you miss come back more often, and there is no clock.':'Choisissez le bon équivalent pour chaque terme. Trois erreurs et la séance s’arrête. Les termes ratés reviennent plus souvent, et il n’y a pas de chronomètre.',
+'Add a few more lessons to unlock the game.':'Ajoutez quelques leçons pour débloquer le jeu.','Start':'Commencer','Play again':'Rejouer','To review':'À revoir','No misses. Suspicious.':'Aucune erreur. Suspect.','See results':'Voir les résultats',
+'Real lesson audio, a notes pad, and your own retention profile':'Audio réel des cours, bloc-notes et profil de rétention personnel',
+'Two ways to train from your own lessons. No clock in either.':'Deux façons de s’entraîner avec vos propres cours. Aucun chronomètre.',
+'Hear a passage once. Keep the ideas, not the words. Say it again in the other language.':'Écoutez un passage une seule fois. Retenez les idées, pas les mots. Redites-le dans l’autre langue.',
+/* vanishing sentence */
+'Vanishing':'La phrase','Sentence':'qui s’efface','Vanishing Sentence':'La phrase qui s’efface',
+'Hear a passage once. Keep the ideas, not the words. Say it again in the other language, the way a consecutive interpreter does.':'Écoutez un passage une seule fois. Retenez les idées, pas les mots. Redites-le dans l’autre langue, comme le fait un interprète en consécutive.',
+'Reproduce in':'Reproduire en','Other language':'Autre langue','Interpret it':'L’interpréter','Same language':'Même langue','Pure memory':'Mémoire pure',
+'Source':'Source','All':'Toutes','French':'Français','English':'Anglais','Arabic':'Arabe','Load':'Charge','Notes pad':'Bloc-notes','Interference task':'Tâche d’interférence','Begin':'Commencer','Back':'Retour',
+'Nothing to play':'Rien à jouer','There is no text in that source yet. Pick another one.':'Il n’y a pas encore de texte dans cette source. Choisissez-en une autre.','No lesson text to play with yet.':'Pas encore de texte de cours.',
+'Listen once. Keep the ideas, not the words.':'Écoutez une seule fois. Retenez les idées, pas les mots.','No voice on this device. Read it once.':'Pas de voix sur cet appareil. Lisez-le une seule fois.',
+'Hold it. Answer these first.':'Gardez-le en tête. Répondez d’abord à ceci.','True':'Vrai','False':'Faux','Show the source':'Voir la source','Score it':'Noter',
+'Tap each idea you carried. Once for partly, twice for fully.':'Touchez chaque idée que vous avez retenue. Une fois pour en partie, deux fois pour entièrement.','Your version':'Votre version',
+'Notes: symbols, not sentences':'Notes : symboles, pas phrases','Flawless.':'Sans faute.','Session complete':'Séance terminée','New best':'Nouveau record',
+'Ideas carried':'Idées retenues','Best span':'Meilleur empan','Level':'Niveau','Retention by idea type':'Rétention par type d’idée','Settings':'Réglages','Back to games':'Retour aux jeux',
+'Number':'Nombre','Name':'Nom','Link':'Lien','List':'Liste',
+'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you hear it, in digits.':'Les nombres sont peu redondants : le contexte ne permet pas de les reconstituer. Notez chacun dès que vous l’entendez, en chiffres.',
+'Names cannot be deduced from meaning. Note an initial or a symbol the moment you hear one.':'Les noms ne se déduisent pas du sens. Notez une initiale ou un symbole dès que vous en entendez un.',
+'Logical links carry the argument. Note them as symbols (→ because, ≠ but) instead of words.':'Les liens logiques portent l’argument. Notez-les sous forme de symboles (→ parce que, ≠ mais) plutôt que de mots.',
+'Lists overload memory. Note them as a short column and group the items by meaning rather than memorising their order.':'Les énumérations surchargent la mémoire. Notez-les en une courte colonne et regroupez les éléments par sens plutôt que de mémoriser leur ordre.'};
+const NAV={Play:'Jouer'};
+const WD={Mon:'lun.',Tue:'mar.',Wed:'mer.',Thu:'jeu.',Fri:'ven.',Sat:'sam.',Sun:'dim.'},MO={Jan:'janv.',Feb:'févr.',Mar:'mars',Apr:'avr.',May:'mai',Jun:'juin',Jul:'juil.',Aug:'août',Sep:'sept.',Oct:'oct.',Nov:'nov.',Dec:'déc.'};
+Object.assign(FR,WD,MO);
+const LN={Arabic:'arabe',French:'français',English:'anglais'},cap=s=>s[0].toUpperCase()+s.slice(1),s_=n=>n>1?'s':'';
+const TG={number:'nombres',name:'noms',link:'liens',list:'listes'},NX={'Longer passages':'Passages plus longs ensuite.','Shorter passages':'Passages plus courts ensuite.','Same length':'Même longueur ensuite.'};
+/* strings that carry numbers or names */
+const RX=[
+[/^(\d+) lessons?$/,(m,n)=>`${n} leçon${s_(n)}`],
+[/^(\d+) modules?, (\d+) lessons?$/,(m,a,b)=>`${a} module${s_(a)}, ${b} leçon${s_(b)}`],
+[/^(\d+) modules?$/,(m,n)=>`${n} module${s_(n)}`],
+[/^(\d+) terms? to play with$/,(m,n)=>`${n} terme${s_(n)} à travailler`],
+[/^(\d+) terms?\. Best score: (\d+)$/,(m,n,b)=>`${n} terme${s_(n)}. Meilleur score : ${b}`],
+[/^(\d+) terms from your lessons\. Best score: (\d+)\.$/,(m,n,b)=>`${n} termes tirés de vos cours. Meilleur score : ${b}.`],
+[/^Score (\d+), lives (\S+), streak (\d+)$/,(m,a,b,c)=>`Score ${a}, vies ${b}, série ${c}`],
+[/^Score (\d+)(, a new best)?\. Rank: (.+)\.$/,(m,a,b,c)=>`Score ${a}${b?', nouveau record':''}. Rang : ${c}.`],
+[/^Lesson (\d+)$/,(m,n)=>`Leçon ${n}`],
+[/^Level (\d+)$/,(m,n)=>`Niveau ${n}`],
+[/^Repeat chunk: (on|off)$/,(m,x)=>`Répéter le passage : ${x==='on'?'oui':'non'}`],
+[/^(Arabic|French|English) into (Arabic|French|English)$/,(m,a,b)=>`${cap(LN[a])} vers ${LN[b]}`],
+[/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (\w{3})( \d{4})?$/,(m,w,d,mo,y)=>`${WD[w]} ${d} ${MO[mo]||mo}${y||''}`],
+[/^(\d+) of (\d+)$/,(m,a,b)=>`${a} sur ${b}`],
+[/^Now say it in (Arabic|French|English)\. Write what you would say\.$/,(m,l)=>`Dites-le maintenant en ${LN[l]}. Écrivez ce que vous diriez.`],
+[/^Your version in (Arabic|French|English)$/,(m,l)=>`Votre version en ${LN[l]}`],
+[/^Level (\d) of 6\. Best span: (\d+) words\.(?: Weakest so far: (\w+?)s\.)? Six passages a session, no lives, no clock\.$/,(m,a,b,w)=>`Niveau ${a} sur 6. Meilleur empan : ${b} mots.${w&&TG[w]?` Point faible : ${TG[w]}.`:''} Six passages par séance, sans vies ni chronomètre.`],
+[/^(\d+) words, \+(\d+) points\. (Longer passages|Shorter passages|Same length) next\.$/,(m,a,b,x)=>`${a} mots, +${b} points. ${NX[x]}`]];
+
+const store={g(){try{return localStorage.getItem('lang')}catch(e){return null}},s(v){try{localStorage.setItem('lang',v)}catch(e){}}};
+let lang=store.g()==='fr'?'fr':'en';
+const R=new WeakMap(),SKIP='script,style,textarea,[data-notr],body [lang=ar],body [lang=fr]',AT=['placeholder','aria-label','title'];
+function tr(s,nav){const k=s.replace(/\s+/g,' ').trim();if(!k)return null;let v=(nav&&NAV[k])||FR[k];
+  if(v==null)for(const[r,f]of RX){const m=k.match(r);if(m){v=f(...m);break}}
+  if(v==null)return null;v=v.replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');return s.replace(s.trim(),()=>v)}
+if(typeof document==='undefined'){window.I18N={tr};return}
+
+function text(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const r=R.get(n);
+  if(lang!=='fr'){if(r){if(n.data===r.t)n.data=r.o;R.delete(n)}return}
+  if(r&&n.data===r.t)return;const v=tr(n.data,!!p.closest('nav'));
+  if(v!=null){R.set(n,{o:n.data,t:v});n.data=v}else if(r)R.delete(n)}
+function attrs(e){if(e.closest&&e.closest(SKIP))return;AT.forEach(a=>{const o=e.getAttribute&&e.getAttribute(a);if(o==null)return;const k=R.get(e)||{};const r=k[a];
+  if(lang!=='fr'){if(r&&o===r.t){e.setAttribute(a,r.o)}if(r)delete k[a];return}
+  if(r&&o===r.t)return;const v=tr(o);if(v!=null){k[a]={o,t:v};R.set(e,k);e.setAttribute(a,v)}else if(r)delete k[a]})}
+function walk(root){if(root.nodeType===3)return text(root);if(root.nodeType!==1)return;attrs(root);
+  const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode())n.nodeType===3?text(n):attrs(n)}
+let tO=null,tF=null;
+function title(){if(lang==='fr'){if(document.title===tF)return;const v=document.title.split(' | ').map(x=>{const t=tr(x);return t==null?x:t}).join(' | ');tO=document.title;tF=v;document.title=v}
+  else if(tF&&document.title===tF){document.title=tO;tF=tO=null}}
+const ob=new MutationObserver(rs=>{ob.disconnect();rs.forEach(r=>{if(r.type==='childList')r.addedNodes.forEach(walk);else if(r.type==='characterData')text(r.target);else attrs(r.target)});title();go()});
+const go=()=>ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+new MutationObserver(()=>title()).observe(document.querySelector('title'),{childList:true});
+
+/* the visible toggle */
+const st=document.createElement('style');
+st.textContent='.lang{display:inline-flex;order:3;flex:none;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:var(--mut);font:700 .85rem var(--ui);letter-spacing:.04em;cursor:pointer}.lang button:hover{color:var(--ink)}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lang button:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:560px){.lang{order:1;margin-inline-start:auto}nav{order:2}}';
+document.head.appendChild(st);
+const box=document.createElement('div');box.className='lang';box.setAttribute('role','group');box.setAttribute('data-notr','');
+box.innerHTML='<button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="fr" lang="fr" aria-label="Français">FR</button>';
+document.querySelector('.top .in').appendChild(box);
+function set(l){lang=l;store.s(l);document.documentElement.lang=l;box.setAttribute('aria-label',l==='fr'?'Langue':'Language');
+  box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));ob.disconnect();walk(document.body);title();go()}
+box.onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==lang)set(b.dataset.l)};
+set(lang);window.I18N={tr,set};
+})();

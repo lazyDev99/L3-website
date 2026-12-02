@@ -29,17 +29,17 @@ async function route(){
   stop();P=null;app.onclick=null;app.onkeydown=null;clearInterval(TM);KB=null;GT++;document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');scrollTo(0,0);const h=location.hash.slice(2).split('/');if(h[0]!=='feedback')FB_FROM=location.hash||'#/';
   try{
     if(!mods.length){const ix=await j('content/modules.json');mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
-    const key=h[0]==='about'||h[0]==='play'||h[0]==='feedback'?h[0]:h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l')?'c/'+(find(h[1])||{}).cat:'';
+    const key=h[0]==='about'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
-    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),l:()=>lesson(h[1],h[2]),about,play,feedback}[h[0]]||home)();
-    const dp={c:1,about:1,play:1,feedback:1,m:2,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
+    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),l:()=>lesson(h[1],h[2]),about,play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},feedback}[h[0]]||home)();
+    const dp={c:1,about:1,play:1,feedback:1,quiz:2,vanish:2,m:2,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
   }catch(e){app.innerHTML='<h1>404</h1><p class="lede">This page got lost in translation.</p><a class="back" href="#/">‹ Home</a>'}
 }
 function home(){
   const blk=c=>{const x=mods.filter(m=>m.cat===c),n=x.reduce((s,m)=>s+m.lessons.length,0);
     return `<a class="big ${c}" ${L('c/'+c)}><span class="glyph" aria-hidden="true">${GL[c]}</span><span class="bt">${CAT[c].n}</span><span class="bd">${CAT[c].d}</span><span class="bn">${pl(x.length,'module')}, ${pl(n,'lesson')}</span>${go}</a>`};
   const n=POOL().length;
-  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Ammar Theliji University, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">A quiz built from your own lesson terms. No clock, three lives.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a></div>`;
+  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Ammar Theliji University, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">Games built from your own lessons: a term quiz and a memory drill. No clock.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a></div>`;
 }
 const code=m=>m.from?m.from.toUpperCase()+' → '+m.to.toUpperCase():LN[m.lang];
 function cat(c){
@@ -154,11 +154,21 @@ const MS=['La cabine applaudit.','Mot juste.','Bien vu, l’oreille est bonne.',
 const BS=['Faux ami détecté.','Perdu en traduction.','Le micro était resté ouvert…','Coupez, on reprend.'];
 const TS=['Silence en cabine.','Trop tard, le signal est tombé.'];
 const RK=[[500,'Traducteur juré'],[300,'Interprète de conférence'],[150,'Interprète de liaison'],[50,'Traducteur débutant'],[0,'Stagiaire']];
-const POOL=()=>{const o=[];mods.filter(m=>m.cat==='translation').forEach(m=>m.lessons.forEach(l=>l.paras.forEach(p=>(p.kw||[]).forEach(k=>o.push({q:k[0],a:k[1],f:m.from,t:m.to,id:m.id+'|'+k[0]})))));return o};
+const POOL=()=>{const o=[],seen=new Set(),add=(m,k,kind,tag)=>{if(!k||!k[0]||!k[1])return;const id=m.id+'|'+k[0];if(seen.has(id))return;seen.add(id);o.push({q:k[0],a:k[1],alt:k.slice(2),f:m.from,t:m.to,id,k:kind})};
+  mods.filter(m=>m.cat==='translation').forEach(m=>m.lessons.forEach(l=>{(l.paras||[]).forEach(p=>(p.kw||[]).forEach(k=>add(m,k,'term')));(l.names||[]).forEach(k=>add(m,k,'name'))}));
+  mods.filter(m=>m.from&&m.to&&m.lessons.some(l=>l.sectionsAr)).forEach(m=>m.lessons.forEach(l=>(l.sections||[]).forEach((s,i)=>{const sa=(l.sectionsAr||[])[i];if(!sa)return;
+    s.blocks.forEach((b,j)=>{const c=sa.blocks[j];if(!c||c.k!==b.k)return;
+      if(b.k==='def'&&/ — /.test(c.term)){const [e,r]=c.term.split(' — ');add(m,[r.trim(),e.trim()],'term')}
+      else if(b.k==='tbl')b.rows.forEach((r,n)=>{const q=c.rows[n];if(q&&r[1]&&q[1])add(m,[q[1],r[1]],'term')})})})));
+  return o};
 const newGame=()=>({pool:POOL(),s:0,st:0,lives:3,n:0,miss:[]});
 function play(){
   const n=POOL().length,b=ls.g('bp:best',0);
-  app.innerHTML=`<h1>Learn by Playing</h1><p class="lede">Pick the right equivalent for each term. Three misses and the session ends. Terms you miss come back more often, and there is no clock.</p>`+(n<8?'<p class="sub">Add a few more lessons to unlock the game.</p>':`<p class="sub">${n} terms from your lessons. Best score: ${b}.</p><p><button class="btn pri" id="go2">Start</button></p>`);
+  app.innerHTML=`<h1>Learn by Playing</h1><p class="lede">Two ways to train from your own lessons. No clock in either.</p><div class="bigs"><a class="xbig" ${L('quiz')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Term Quiz</span><span class="bd">Pick the right equivalent for each term. Three lives.</span><span class="bn">${pl(n,'term')}. Best score: ${b}</span>${go}</a><a class="xbig vxcard" ${L('vanish')}><span class="tag">Memory drill</span><span class="bt">Vanishing Sentence</span><span class="bd">Hear a passage once. Keep the ideas, not the words. Say it again in the other language.</span><span class="bn">Real lesson audio, a notes pad, and your own retention profile</span>${go}</a></div>`;
+}
+function quiz(){
+  const n=POOL().length,b=ls.g('bp:best',0);
+  app.innerHTML=`<a class="back" ${L('play')}>‹ Games</a><h1>Term Quiz</h1><p class="lede">Pick the right equivalent for each term. Three misses and the session ends. Terms you miss come back more often, and there is no clock.</p>`+(n<8?'<p class="sub">Add a few more lessons to unlock the game.</p>':`<p class="sub">${n} terms from your lessons. Best score: ${b}.</p><p><button class="btn pri" id="go2">Start</button></p>`);
   if(n>=8)$('#go2').onclick=()=>round(newGame());
 }
 function pick(G){
@@ -168,7 +178,7 @@ function pick(G){
 }
 function round(G){
   clearInterval(TM);const gt=GT,x=pick(G);
-  const ds=shuf(G.pool.filter(y=>y.t===x.t&&y.a!==x.a).map(y=>y.a)).filter((a,i,s)=>s.indexOf(a)===i).slice(0,3);
+  const ok0=y=>y.t===x.t&&y.a!==x.a&&!(x.alt||[]).includes(y.a)&&y.a!==x.q,kd=G.pool.filter(y=>ok0(y)&&y.k===x.k),ds=shuf((kd.length>=6?kd:G.pool.filter(ok0)).map(y=>y.a)).filter((a,i,s)=>s.indexOf(a)===i).slice(0,3);
   const opts=shuf([x.a,...ds]),ci=opts.indexOf(x.a);
   app.innerHTML=`<p class="sub">Score ${G.s}, lives ${'♥'.repeat(G.lives)}${'♡'.repeat(3-G.lives)}, streak ${G.st}</p><p class="bq"${at2(x.f)}>${esc(x.q)}</p><div class="bo">${opts.map((o,i)=>`<button class="btn bopt" data-o="${i}"${at2(x.t)}>${esc(o)}</button>`).join('')}</div><p class="note" id="fb" aria-live="polite"></p>`;
   let done=0;
@@ -176,7 +186,7 @@ function round(G){
     if(done)return;done=1;KB=null;const ok=i===ci;
     document.querySelectorAll('.bopt').forEach((b,k)=>{b.disabled=true;if(k===ci)b.classList.add('ok');else if(k===i)b.classList.add('no')});
     if(ok){G.st++;G.s+=10+Math.min(G.st,5)*2;$('#fb').textContent=rnd(MS)}
-    else{G.lives--;G.st=0;const m=ls.g('bp:m',{});m[x.id]=(m[x.id]||0)+1;ls.s('bp:m',m);if(!G.miss.some(y=>y.id===x.id))G.miss.push(x);$('#fb').textContent=rnd(BS)+' '+x.a}
+    else{G.lives--;G.st=0;const m=ls.g('bp:m',{});m[x.id]=(m[x.id]||0)+1;ls.s('bp:m',m);if(!G.miss.some(y=>y.id===x.id))G.miss.push(x);$('#fb').textContent=rnd(BS)+' '+x.a+(x.alt.length?' (also: '+x.alt.join(', ')+')':'')}
     const nxt=()=>{if(gt!==GT)return;if(G.lives<1)over(G);else{G.n++;round(G)}};
     if(ok)setTimeout(nxt,900);
     else{$('#fb').insertAdjacentHTML('afterend','<p><button class="btn pri" id="nx2">'+(G.lives<1?'See results':'Next')+'</button></p>');const nb=$('#nx2');nb.onclick=nxt;nb.focus()}
