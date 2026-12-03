@@ -10,7 +10,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const rnd=a=>a[Math.random()*a.length|0];
 const words=s=>s.trim().split(/\s+/),sent=t=>t.match(/\S.*?(?:[.!?؟…]+["»”)]*(?=\s|$)|$)/g)||[];
 const at=l=>` dir="${l==='ar'?'rtl':'ltr'}" lang="${l}"`;
-const TW=[14,24,36,50,68,90],IV=[.5,.46,.42,.38,.35,.33],WIN=[3,3,3,2,2,2],PEN=[1,.75,.5],N=6;
+const IV=[.5,.45,.4],WIN=[3,3,2],PEN=[1,.75,.5],N=6;
 const TAGS={number:'Number',name:'Name',link:'Link',list:'List'};
 const TIP={number:'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you hear it, in digits.',
 name:'Names cannot be deduced from meaning. Note an initial the moment you read one.',
@@ -35,15 +35,18 @@ function units(seg){const o=[];seg.forEach(x=>{const n=words(x.t).length;let p=[
 
 /* runs of consecutive lines from the lessons */
 function build(mods){const runs=[];
-  mods.forEach(m=>m.lessons.forEach(l=>{
-    if(m.cat==='interpretation'&&l.chunks&&l.chunks.length){const lg=m.from||m.lang;
-      runs.push(l.chunks.map((c,i)=>({t:c.trim(),l:lg,ref:(l.refs&&l.refs[i])||null})))}
-    else if(m.cat==='translation'&&l.paras){let r=[];
-      const fl=()=>{if(r.length)runs.push(r);r=[]};
+  const add=(r,m,l)=>{if(!r.length)return;r.mod=m.id;r.vr=l.vary||null;runs.push(r)};
+  mods.forEach(m=>m.lessons.forEach(l=>{const lg=m.from||m.lang,tl=m.to||(lg==='ar'?'fr':'ar');
+    if(m.cat==='interpretation'&&l.chunks&&l.chunks.length){let r=[];
+      l.chunks.forEach((c,i)=>{if(i&&l.who&&l.who[i]!==l.who[i-1]){add(r,m,l);r=[]}r.push({t:c.trim(),l:lg,tl,ref:(l.refs&&l.refs[i])||null})});add(r,m,l)}
+    else if(m.cat==='translation'&&l.paras){let r=[];const fl=()=>{add(r,m,l);r=[]};
       l.paras.forEach(p=>{if(p.h||p.m||!p.src){fl();return}const ss=sent(p.src).map(x=>x.trim()).filter(Boolean),tt=p.tr?sent(p.tr).map(x=>x.trim()).filter(Boolean):[],al=tt.length===ss.length;
-        ss.forEach((x,i)=>r.push({t:x,l:m.from,ref:al?tt[i]:null,refAll:al?null:(p.tr||null)}))});fl()}
-  }));return runs.filter(r=>r.length)}
-window.VanishT={tags,units,build};
+        ss.forEach((x,i)=>r.push({t:x,l:lg,tl,ref:al?tt[i]:null,refAll:al?null:(p.tr||null)}))});fl()}
+  }));return runs}
+/* slight variations so you cannot just memorise the wording: paired substitutions applied to the source and the reference together */
+function vary(seg,vr){if(!vr||!vr.length)return seg;const sl=seg[0].l,tl=seg[0].tl,ch=vr.map(g=>Math.random()*g[sl].length|0);
+  return seg.map(x=>{if(!x.ref)return x;let t=x.t,r=x.ref;vr.forEach((g,i)=>{const k=ch[i],a=g[sl][0],b=g[tl][0];if(k&&t.includes(a)&&r.includes(b)){t=t.split(a).join(g[sl][k]);r=r.split(b).join(g[tl][k])}});return Object.assign({},x,{t,ref:r})})}
+window.VanishT={tags,units,build,vary};
 
 window.Vanish=function(mods){
   document.querySelectorAll('.vx').forEach(x=>x.remove());
@@ -53,7 +56,7 @@ window.Vanish=function(mods){
   document.body.appendChild(root);document.body.style.overflow='hidden';
   const V=root.querySelector('.vin'),cv=root.querySelector('.vcv'),cx=cv.getContext('2d');
   let T=0,G=null,P=[],raf=0;
-  const S=Object.assign({rep:'other',src:'all',notes:true},sv.g('vs2:set',{}));
+  const S=Object.assign({mod:'',lv:'1',notes:true},sv.g('vs2:set',{}));
   const live=t=>t===T&&document.body.contains(root);
   const hush=()=>{if(G){clearTimeout(G.tm);(G.an||[]).forEach(a=>a.cancel())}root.classList.remove('calm')};
   const key=e=>{if(e.key==='Escape')location.hash='#/play'};
@@ -77,29 +80,31 @@ window.Vanish=function(mods){
   const pct=p=>p&&p.n?Math.round(100*p.c/p.n):null;
 
   /* menu */
+  const mlist=mods.filter(m=>runs.some(r=>r.mod===m.id));
   function menu(){
-    T++;hush();G=null;const lv=sv.g('vs2:lv',1),span=sv.g('vs2:span',0),pf=prof();
+    T++;hush();G=null;const span=sv.g('vs2:span',0),pf=prof();
     const wk=Object.keys(TAGS).filter(t=>pf[t]&&pf[t].n>=4).sort((a,b)=>pct(pf[a])-pct(pf[b]))[0];
-    if(!runs.length){V.innerHTML='<h2 class="vtitle" style="font-size:2.4rem">Vanishing Sentence</h2><p class="vsub">No lesson text to play with yet.</p>';return}
-    const sg=(k,v,t,s)=>`<button data-k="${k}" data-v="${v}" aria-pressed="false">${t}${s?`<small>${s}</small>`:''}</button>`;
+    if(!mlist.length){V.innerHTML='<h2 class="vtitle" style="font-size:2.4rem">Vanishing Sentence</h2><p class="vsub">No lesson text to play with yet.</p>';return}
+    if(!mlist.some(m=>m.id===S.mod))S.mod=(mlist.find(m=>m.id==='int-beckouche-fr-ar')||mlist[0]).id;
+    const sg=(k,v,t,x)=>`<button data-k="${k}" data-v="${v}" aria-pressed="false">${t}${x?`<small>${x}</small>`:''}</button>`;
     V.innerHTML=`<span class="vkick">Learn by Playing</span><h2 class="vtitle">Vanishing<br>Sentence</h2><p class="vsub">Words stream in and fade like speech. Keep the ideas, not the words. Say it again in the other language, then compare with the translation.</p>
-    <div class="vopt"><p class="vlab">Reproduce in</p><div class="vseg">${sg('rep','other','Other language','Interpret it')}${sg('rep','same','Same language','Pure memory')}</div></div>
-    <div class="vopt"><p class="vlab">Source</p><div class="vseg vsp">${sg('src','all','All')}${sg('src','fr','French')}${sg('src','en','English')}${sg('src','ar','Arabic')}</div></div>
+    <div class="vopt"><p class="vlab">Module</p><div class="vmods">${mlist.map(m=>sg('mod',m.id,esc(m.title),m.prof?esc(m.prof):'')).join('')}</div></div>
+    <div class="vopt"><p class="vlab">Level</p><div class="vseg">${sg('lv','1','Level 1','One sentence')}${sg('lv','2','Level 2','Two sentences')}${sg('lv','3','Level 3','Three sentences')}</div></div>
     <div class="vopt"><p class="vlab">Tools</p><div class="vtogs"><button class="vtog" data-k="notes">Notes pad</button></div></div>
-    <div><button class="vgo" data-a="go">Begin</button></div><p class="vmeta">Level ${lv} of 6. Best span: ${span} words.${wk?` Weakest so far: ${TAGS[wk].toLowerCase()}s.`:''} Six passages a session, no lives, no clock.</p>`;
+    <div><button class="vgo" data-a="go">Begin</button></div><p class="vmeta">Best span: ${span} words.${wk?` Weakest so far: ${TAGS[wk].toLowerCase()}s.`:''} Six rounds a session, no lives, no clock.</p>`;
     sync()}
   const sync=()=>V.querySelectorAll('[data-k]').forEach(x=>{const k=x.dataset.k,v=x.dataset.v;x.setAttribute('aria-pressed',String(v==null?!!S[k]:S[k]===v))});
 
   /* session */
-  function start(){G={i:0,score:0,lv:sv.g('vs2:lv',1),sp:{},n:0,r:0};round()}
-  function pick(){const t=TW[G.lv-1],pool=runs.filter(r=>S.src==='all'||r[0].l===S.src);if(!pool.length)return null;let best=null;
-    for(let k=0;k<80;k++){const r=rnd(pool),i=Math.random()*r.length|0,seg=[];let n=0;
-      for(let j=i;j<r.length&&seg.length<8&&n<t;j++){seg.push(r[j]);n+=words(r[j].t).length}
-      if(n>=t*.6&&n<=t*1.7)return seg;if(!best||n>best.n)best={seg,n}}return best.seg}
+  function start(){G={i:0,score:0,lv:Math.min(3,Math.max(1,+S.lv||1)),sp:{},n:0,r:0,used:new Set()};round()}
+  function pick(){const L=G.lv,pool=[];
+    runs.forEach((r,ri)=>{if(r.mod!==S.mod)return;for(let i=0;i+L<=r.length;i++)pool.push([ri,i])});
+    if(!pool.length)return null;let c=pool.filter(p=>!G.used.has(p[0]+':'+p[1]));if(!c.length){G.used.clear();c=pool}
+    const p=rnd(c),r=runs[p[0]];G.used.add(p[0]+':'+p[1]);return vary(r.slice(p[1],p[1]+L),r.vr)}
   function round(){
     const tk=++T,seg=pick();
     if(!seg){V.innerHTML='<h2 class="vtitle" style="font-size:2.2rem">Nothing to play</h2><p class="vsub">There is no text in that source yet. Pick another one.</p><button class="vgo" data-a="menu">Back</button>';return}
-    G.seg=seg;G.sl=seg[0].l;G.tg=S.rep==='same'?G.sl:(G.sl==='ar'?'fr':'ar');G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.shows=0;
+    G.seg=seg;G.sl=seg[0].l;G.tg=seg[0].tl;G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.shows=0;
     V.innerHTML=hud()+'<div class="vstage"></div>';stream(tk,false)}
 
   /* the stream: words appear in place, then fade a couple of words later, like speech */
@@ -127,7 +132,7 @@ window.Vanish=function(mods){
   const refOf=()=>G.seg.every(x=>x.ref)?G.seg.map(x=>x.ref).join(' '):(G.seg[0].refAll||null);
   function reveal(){
     G.u=units(G.seg);
-    stage(`<p class="vlab">Your version</p><p class="vmine"${at(G.tg)}>${G.ans.trim()?esc(G.ans):'…'}</p>${S.rep==='other'?'<div class="vrow"><button class="vgo vghost" data-a="ref">Show the translation</button></div><div id="vref"></div>':''}<p class="vlab">Tap each idea you carried. Once for partly, twice for fully.</p><div class="vus">${G.u.map((u,i)=>`<button class="vu" data-a="cyc" data-i="${i}" data-s="0"${at(u.l)}><span class="vut">${esc(u.t)}</span>${u.tg.map(t=>`<em class="vtg ${t}">${TAGS[t]}</em>`).join('')}</button>`).join('')}</div><div><button class="vgo" data-a="score">Score it</button></div>`)}
+    stage(`<p class="vlab">Your version</p><p class="vmine"${at(G.tg)}>${G.ans.trim()?esc(G.ans):'…'}</p><div class="vrow"><button class="vgo vghost" data-a="ref">Show the translation</button></div><div id="vref"></div><p class="vlab">Tap each idea you carried. Once for partly, twice for fully.</p><div class="vus">${G.u.map((u,i)=>`<button class="vu" data-a="cyc" data-i="${i}" data-s="0"${at(u.l)}><span class="vut">${esc(u.t)}</span>${u.tg.map(t=>`<em class="vtg ${t}">${TAGS[t]}</em>`).join('')}</button>`).join('')}</div><div><button class="vgo" data-a="score">Score it</button></div>`)}
   function toggleRef(btn){const box=V.querySelector('#vref');if(!box)return;
     if(box.innerHTML){box.innerHTML='';btn.textContent='Show the translation';return}
     const r=refOf();box.innerHTML=r?`<div class="vrefc"><p class="vlab">Reference translation</p><p${at(G.tg)}>${esc(r)}</p></div>`:'<p class="vmeta">No reference translation for this passage yet.</p>';btn.textContent='Hide the translation'}
@@ -136,9 +141,9 @@ window.Vanish=function(mods){
     u.forEach(x=>x.tg.forEach(t=>{const p=pf[t]||(pf[t]={n:0,c:0}),q=G.sp[t]||(G.sp[t]={n:0,c:0});p.n++;p.c+=x.s/2;q.n++;q.c+=x.s/2}));sv.s('vs2:prof',pf);
     G.score+=pts;G.n+=u.length;G.r+=u.reduce((a,x)=>a+x.s/2,0);
     if(r>=.7)sv.s('vs2:span',Math.max(sv.g('vs2:span',0),G.w));
-    const up=r>=.7&&G.lv<6,dn=r<.4&&G.lv>1,last=G.i>=N-1;G.lv+=up?1:dn?-1:0;sv.s('vs2:lv',G.lv);
+    const last=G.i>=N-1;
     const full=r>=.95;
-    stage(`<div class="vrev"><p class="vok">${full?'Flawless.':rnd(OK)}</p><div class="vbig" style="font-size:clamp(3rem,14vw,5rem)">${Math.round(r*100)}%</div><p class="vsrc">${G.w} words, +${pts} points. ${up?'Longer passages next.':dn?'Shorter passages next.':'Same length next.'}</p><button class="vgo" data-a="next">${last?'See results':'Next'}</button></div>`);
+    stage(`<div class="vrev"><p class="vok">${full?'Flawless.':rnd(OK)}</p><div class="vbig" style="font-size:clamp(3rem,14vw,5rem)">${Math.round(r*100)}%</div><p class="vsrc">${G.w} words, +${pts} points.</p><button class="vgo" data-a="next">${last?'See results':'Next'}</button></div>`);
     if(full){const b=V.querySelector('.vbig').getBoundingClientRect();burst(b.left+b.width/2,b.top,70,{s:7,g:.1,r:3.5})}
     const hs=V.querySelector('.vsc');if(hs)hs.textContent=G.score;G.last=last}
   function finish(){

@@ -56,7 +56,7 @@ const FR={
 /* vanishing sentence */
 'Vanishing':'La phrase','Sentence':'qui s’efface','Vanishing Sentence':'La phrase qui s’efface',
 'Words stream in and fade like speech. Keep the ideas, not the words. Say it again in the other language, then compare with the translation.':'Les mots défilent et s’effacent comme à l’oral. Retenez les idées, pas les mots. Redites-le dans l’autre langue, puis comparez avec la traduction.',
-'Reproduce in':'Reproduire en','Other language':'Autre langue','Interpret it':'L’interpréter','Same language':'Même langue','Pure memory':'Mémoire pure',
+'Module':'Module','One sentence':'Une phrase','Two sentences':'Deux phrases','Three sentences':'Trois phrases','French to Arabic':'Français vers arabe','Arabic to French':'Arabe vers français','English to Arabic':'Anglais vers arabe','Arabic to English':'Arabe vers anglais','Candidates’ debate, part 1: Regional security':'Débat des candidats, 1re partie : la sécurité régionale','Reproduce in':'Reproduire en','Other language':'Autre langue','Interpret it':'L’interpréter','Same language':'Même langue','Pure memory':'Mémoire pure',
 'Source':'Source','Tools':'Outils','All':'Toutes','French':'Français','English':'Anglais','Arabic':'Arabe','Notes pad':'Bloc-notes','Begin':'Commencer','Back':'Retour',
 'Nothing to play':'Rien à jouer','There is no text in that source yet. Pick another one.':'Il n’y a pas encore de texte dans cette source. Choisissez-en une autre.','No lesson text to play with yet.':'Pas encore de texte de cours.',
 'Keep the ideas, not the words.':'Retenez les idées, pas les mots.','Press Start when you are ready.':'Appuyez sur Commencer quand vous êtes prêt.','I’m done':'J’ai terminé','Show the translation':'Voir la traduction','Hide the translation':'Masquer la traduction','Reference translation':'Traduction de référence','No reference translation for this passage yet.':'Pas encore de traduction de référence pour ce passage.','Score it':'Noter',
@@ -91,8 +91,8 @@ const RX=[
 [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (\w{3})( \d{4})?$/,(m,w,d,mo,y)=>`${WD[w]} ${d} ${MO[mo]||mo}${y||''}`],
 [/^Now say it in (Arabic|French|English)\. Write what you would say\.$/,(m,l)=>`Dites-le maintenant en ${LN[l]}. Écrivez ce que vous diriez.`],
 [/^Your version in (Arabic|French|English)$/,(m,l)=>`Votre version en ${LN[l]}`],
-[/^Level (\d) of 6\. Best span: (\d+) words\.(?: Weakest so far: (\w+?)s\.)? Six passages a session, no lives, no clock\.$/,(m,a,b,w)=>`Niveau ${a} sur 6. Meilleur empan : ${b} mots.${w&&TG[w]?` Point faible : ${TG[w]}.`:''} Six passages par séance, sans vies ni chronomètre.`],
-[/^(\d+) words, \+(\d+) points\. (Longer passages|Shorter passages|Same length) next\.$/,(m,a,b,x)=>`${a} mots, +${b} points. ${NX[x]}`]];
+[/^Best span: (\d+) words\.(?: Weakest so far: (\w+?)s\.)? Six rounds a session, no lives, no clock\.$/,(m,b,w)=>`Meilleur empan : ${b} mots.${w&&TG[w]?` Point faible : ${TG[w]}.`:''} Six manches par séance, sans vies ni chronomètre.`],
+[/^(\d+) words, \+(\d+) points\.$/,(m,a,b)=>`${a} mots, +${b} points.`]];
 
 const store={g(){try{return localStorage.getItem('lang')}catch(e){return null}},s(v){try{localStorage.setItem('lang',v)}catch(e){}}};
 let lang=store.g()==='fr'?'fr':'en';
