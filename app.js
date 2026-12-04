@@ -9,7 +9,7 @@ Instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" wid
 GitHub:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>'};
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LN={ar:'Arabic',fr:'French',en:'English'},VL={ar:'ar-SA',fr:'fr-FR',en:'en-US'};
+let KL='French';const LN={ar:'Arabic',fr:'French',en:'English'},VL={ar:'ar-SA',fr:'fr-FR',en:'en-US'};
 const voiceLocale=l=>P&&P.key.startsWith('int-en-ar/')?'en-GB':VL[l];
 const CAT={translation:{n:'Translation',d:'Source texts, your own versions, and notes on every choice.'},interpretation:{n:'Interpretation',d:'Listen, shadow, and build your memory span.'},writing:{n:'Writing',d:'Techniques, models, and exercises for writing well.'}};
 const GL={translation:'A⇄ع',writing:'Aa¶',interpretation:'<svg viewBox="0 0 80 40"><g fill="currentColor"><rect x="2" y="14" width="6" height="12" rx="3"/><rect x="14" y="8" width="6" height="24" rx="3"/><rect x="26" y="2" width="6" height="36" rx="3"/><rect x="38" y="6" width="6" height="28" rx="3"/><rect x="50" y="12" width="6" height="16" rx="3"/><rect x="62" y="4" width="6" height="32" rx="3"/><rect x="74" y="15" width="6" height="10" rx="3"/></g></svg>'};
@@ -90,14 +90,14 @@ function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="
 function lesson(mid,lid){
   const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid;
   let h=`<div class="${m.cat} lp"><a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a><p class="meta">${TBC(l.date)?'Lesson '+(m.lessons.indexOf(l)+1):esc(l.date)}</p><h1>${esc(l.title)}</h1>`;
-  if(m.cat==='translation'){
+  if(m.cat==='translation'||l.paras){KL=LN[m.to]||'French';
     const lab=[];let n=0;l.paras.forEach(p=>lab.push(p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n))));
     const bd=(p,i)=>p.h||p.m?'':`<span class="n">${lab[i]}</span>`;
     const sd=x=>x==='ar'?'ka':'kf';
     const kr=k=>`<div class="kr${m.from==='ar'?' rt':''}"><span class="${sd(m.from)}"${rtl(m.from)}>${esc(k[0])}</span><span class="${sd(m.to)} cv" tabindex="0"${rtl(m.to)}>${esc(k[1])}${k[2]?`<span class="alt"> / ${esc(k[2])}</span>`:''}</span></div>`;
     const fh=l.paras.findIndex(p=>p.h),fm=(p,t)=>{t=esc(t);return p.dl?t.replace(/^([^-–]+[-–])/,'<b>$1</b>'):t};
     const src=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}"${rtl(m.from)}>${esc(p.src)}</h3>`:`<p class="${p.m?'dl':'txt'}"${rtl(m.from)}>${bd(p,i)}${fm(p,p.src)}</p>`).join('');
-    const kg=(t,a)=>`<div class="kg"><div class="kh"><span class="gl">${t}</span><button class="btn mini" data-kp>Show French</button></div>${a.map(kr).join('')}</div>`;
+    const kg=(t,a)=>`<div class="kg"><div class="kh"><span class="gl">${t}</span><button class="btn mini" data-kp>Show ${KL}</button></div>${a.map(kr).join('')}</div>`;
     const kw=l.paras.map((p,i)=>p.kw?kg(lab[i],p.kw,'keyword'):'').join('')+(l.names?kg('Names and institutions',l.names,'name'):'');
     const tr=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'} cv" tabindex="0"${rtl(m.to)}>${esc(p.tr)}</h3>`:`<p class="${p.m?'dl':'txt'} cv" tabindex="0"${rtl(m.to)}>${bd(p,i)}${fm(p,p.tr)}</p>`).join('');
     const rt=m.from==='ar'?' rt':'',dd=x=>x==='ar'?' dir="rtl" lang="ar"':` dir="ltr" lang="${x}"`,cell=(p,i,k,l2,c)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${esc(p[k])}</h3>`:`<p class="${p.m?'dl':'txt'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${bd(p,i)}${fm(p,p[k])}</p>`;
@@ -106,7 +106,7 @@ function lesson(mid,lid){
     h+=`<p><span class="pill">${LN[m.from]} into ${LN[m.to]}</span> `+(l.info||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join(' ')+`</p><div class="jump">`+
     [['s-t','Text'],...(l.questions?[['s-q','Questions']]:[]),['s-k','Keywords'],['s-r','Translation'],['s-n','Notes']].map(([a,t])=>`<button class="btn" data-j="${a}">${t}</button>`).join('')+`</div>`+
     `<h2 id="s-t"><span class="h-sep">Source text</span><span class="h-al">Text and translation</span></h2><div class="lv" role="group" aria-label="Layout"><span>Layout</span>${[['sbs','Side by side'],['pair','Paired'],['sep','Separate']].map(([k,t])=>`<button class="btn" data-lv="${k}" aria-pressed="false">${t}</button>`).join('')}</div><article class="art src-only">${src}</article><div class="al-wrap"><div class="alb">${l.draft?'<span class="pill">Draft, to be checked against the class version</span>':''}<button class="btn pri" id="ra2">Reveal all</button></div><div id="al" class="art al cvr">${al}</div></div>`+(l.questions?`<h2 id="s-q">Questions</h2>`+l.questions.map(g=>`<h3 class="qh">${esc(g.h)}</h3><ol class="qs"${rtl(m.from)}>${g.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`).join(''):'')+
-    `<h2 id="s-k">Keywords</h2><p class="lede">The French is hidden so you can test yourself. Tap a term, or use Show French for a whole paragraph.</p><button class="btn" id="tm">Show all French</button><div id="kws" class="cvr">${kw}</div>`+
+    `<h2 id="s-k">Keywords</h2><p class="lede">The ${KL} is hidden so you can test yourself. Tap a term, or use Show ${KL} for a whole paragraph.</p><button class="btn" id="tm">Show all ${KL}</button><div id="kws" class="cvr">${kw}</div>`+
     `<div class="sep-only"><h2 id="s-r">Translation</h2><textarea id="att" class="att" rows="6" placeholder="Try your own version here first. It is saved on this device."></textarea>`+
     (l.draft?`<p><span class="pill">Draft, to be checked against the class version</span></p>`:'')+
     `<button class="btn pri" id="ra">Reveal all</button><article id="tr" class="art cvr">${tr}</article></div><h2 id="s-n">Notes</h2>${nt||'<p class="lede">No notes yet.</p>'}`;
@@ -140,7 +140,7 @@ function lesson(mid,lid){
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};
-  if(m.cat==='translation')tw(key);
+  if(m.cat==='translation'||l.paras)tw(key);
   else if(m.cat==='writing'||l.sections)ww();
   else wire();
 }
@@ -155,7 +155,7 @@ const BS=['Faux ami détecté.','Perdu en traduction.','Le micro était resté o
 const TS=['Silence en cabine.','Trop tard, le signal est tombé.'];
 const RK=[[500,'Traducteur juré'],[300,'Interprète de conférence'],[150,'Interprète de liaison'],[50,'Traducteur débutant'],[0,'Stagiaire']];
 const POOL=()=>{const o=[],seen=new Set(),add=(m,k,kind,tag)=>{if(!k||!k[0]||!k[1])return;const id=m.id+'|'+k[0];if(seen.has(id))return;seen.add(id);o.push({q:k[0],a:k[1],alt:k.slice(2),f:m.from,t:m.to,id,k:kind})};
-  mods.filter(m=>m.cat==='translation').forEach(m=>m.lessons.forEach(l=>{(l.paras||[]).forEach(p=>(p.kw||[]).forEach(k=>add(m,k,'term')));(l.names||[]).forEach(k=>add(m,k,'name'))}));
+  mods.filter(m=>m.cat==='translation'||m.lessons.some(l=>l.paras)).forEach(m=>m.lessons.forEach(l=>{(l.paras||[]).forEach(p=>(p.kw||[]).forEach(k=>add(m,k,'term')));(l.names||[]).forEach(k=>add(m,k,'name'))}));
   mods.filter(m=>m.from&&m.to&&m.lessons.some(l=>l.sectionsAr)).forEach(m=>m.lessons.forEach(l=>(l.sections||[]).forEach((s,i)=>{const sa=(l.sectionsAr||[])[i];if(!sa)return;
     s.blocks.forEach((b,j)=>{const c=sa.blocks[j];if(!c||c.k!==b.k)return;
       if(b.k==='def'&&/ — /.test(c.term)){const [e,r]=c.term.split(' — ');add(m,[r.trim(),e.trim()],'term')}
@@ -205,8 +205,8 @@ function tw(key){
   const a=$('#att'),k='att:'+key;try{a.value=localStorage.getItem(k)||''}catch(e){}
   a.oninput=()=>{try{localStorage.setItem(k,a.value)}catch(e){}};
   app.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cv')){e.preventDefault();e.target.classList.toggle('on')}};
-  app.onclick=e=>{const lb=e.target.closest('[data-lv]');if(lb){setlv(lb.dataset.lv);ls.s('lv',lb.dataset.lv);return}const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide French':'Show French';return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
-  $('#tm').onclick=e=>{const k=$('#kws'),h=k.classList.toggle('cvr');if(h){k.querySelectorAll('.cv').forEach(x=>x.classList.remove('on'));k.querySelectorAll('[data-kp]').forEach(x=>x.textContent='Show French')}e.target.textContent=h?'Show all French':'Hide French'};
+  app.onclick=e=>{const lb=e.target.closest('[data-lv]');if(lb){setlv(lb.dataset.lv);ls.s('lv',lb.dataset.lv);return}const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide '+KL:'Show '+KL;return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
+  $('#tm').onclick=e=>{const k=$('#kws'),h=k.classList.toggle('cvr');if(h){k.querySelectorAll('.cv').forEach(x=>x.classList.remove('on'));k.querySelectorAll('[data-kp]').forEach(x=>x.textContent='Show '+KL)}e.target.textContent=h?'Show all '+KL:'Hide '+KL};
   $('#ra2').onclick=e=>{const x=[...document.querySelectorAll('#al .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
   $('#ra').onclick=e=>{const x=[...document.querySelectorAll('#tr .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
 }

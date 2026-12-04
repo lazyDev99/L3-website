@@ -22,7 +22,7 @@ const FR={
 'No modules yet.':'Pas encore de module.','Done ✓':'Fait ✓','Mark as done':'Marquer comme fait','Next lesson':'Leçon suivante',
 'Draft, to be checked against the class version':'Brouillon, à vérifier avec la version du cours',
 'Source text':'Texte source','Text':'Texte','Text and translation':'Texte et traduction','Reveal all':'Tout révéler','Hide all':'Tout masquer',
-'Show French':'Afficher le français','Hide French':'Masquer le français','Show all French':'Tout afficher en français',
+'Show French':'Afficher le français','Show Arabic':'Afficher l’arabe','Hide Arabic':'Masquer l’arabe','Show all Arabic':'Tout afficher en arabe','The Arabic is hidden so you can test yourself. Tap a term, or use Show Arabic for a whole paragraph.':'L’arabe est masqué pour que vous puissiez vous tester. Touchez un terme, ou utilisez « Afficher l’arabe » pour tout un paragraphe.','Hide French':'Masquer le français','Show all French':'Tout afficher en français',
 'Keywords':'Mots-clés','Key points':'Points clés','Names and institutions':'Noms et institutions','Notes':'Notes','No notes yet.':'Pas encore de notes.',
 'Questions':'Questions','Test yourself':'Testez-vous','Answer out loud first, then open a question to check.':'Répondez d’abord à voix haute, puis ouvrez une question pour vérifier.',
 'The French is hidden so you can test yourself. Tap a term, or use Show French for a whole paragraph.':'Le français est masqué pour que vous puissiez vous tester. Touchez un terme, ou utilisez « Afficher le français » pour tout un paragraphe.',
