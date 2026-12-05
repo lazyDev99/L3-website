@@ -20,6 +20,8 @@ const rtl=l=>l==='ar'?' dir="rtl" lang="ar"':` lang="${l}"`;
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const find=id=>mods.find(m=>m.id===id);
 const TBC=s=>/^date tbc$/i.test(s);
+const gk=l=>l.grp?'g:'+l.grp:l.id,nu=m=>new Set(m.lessons.map(gk)).size,grp=(m,g)=>(m.groups||[]).find(x=>x.id===g);
+const ui=(m,l)=>{const s=[];for(const x of m.lessons){if(!s.includes(gk(x)))s.push(gk(x));if(x===l)break}return s.length};
 const EDIT=(()=>{try{if(/[?&]edit\b/.test(location.search))localStorage.setItem('edit','1');return localStorage.getItem('edit')==='1'}catch(e){return false}})();
 const dt=(s,n)=>{if(TBC(s))return `<span class="tile">Lesson<b>${n}</b></span>`;const p=s.split(' ');return `<span class="tile">${esc(p[0])}<b>${esc(p[1]||'')}</b>${esc(p[2]||'')}</span>`};
 const go=`<span class="go" aria-hidden="true">›</span>`;
@@ -29,28 +31,33 @@ async function route(){
   stop();P=null;app.onclick=null;app.onkeydown=null;clearInterval(TM);KB=null;GT++;document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');scrollTo(0,0);const h=location.hash.slice(2).split('/');if(h[0]!=='feedback')FB_FROM=location.hash||'#/';
   try{
     if(!mods.length){const ix=await j('content/modules.json');mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
-    const key=h[0]==='about'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l')?'c/'+(find(h[1])||{}).cat:'';
+    const key=h[0]==='about'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
-    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),l:()=>lesson(h[1],h[2]),about,play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},feedback}[h[0]]||home)();
-    const dp={c:1,about:1,play:1,feedback:1,quiz:2,vanish:2,m:2,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
+    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),l:()=>lesson(h[1],h[2]),about,play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},feedback}[h[0]]||home)();
+    const dp={c:1,about:1,play:1,feedback:1,quiz:2,vanish:2,m:2,g:2,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
   }catch(e){app.innerHTML='<h1>404</h1><p class="lede">This page got lost in translation.</p><a class="back" href="#/">‹ Home</a>'}
 }
 function home(){
-  const blk=c=>{const x=mods.filter(m=>m.cat===c),n=x.reduce((s,m)=>s+m.lessons.length,0);
+  const blk=c=>{const x=mods.filter(m=>m.cat===c&&!m.hide),n=x.reduce((s,m)=>s+nu(m),0);
     return `<a class="big ${c}" ${L('c/'+c)}><span class="glyph" aria-hidden="true">${GL[c]}</span><span class="bt">${CAT[c].n}</span><span class="bd">${CAT[c].d}</span><span class="bn">${pl(x.length,'module')}, ${pl(n,'lesson')}</span>${go}</a>`};
   const n=POOL().length;
   app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Ammar Theliji University, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">Games built from your own lessons: a term quiz and a memory drill. No clock.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a></div>`;
 }
 const code=m=>m.from?m.from.toUpperCase()+' → '+m.to.toUpperCase():LN[m.lang];
 function cat(c){
-  const x=mods.filter(m=>m.cat===c);if(!CAT[c])throw 0;
+  const x=mods.filter(m=>m.cat===c&&!m.hide);if(!CAT[c])throw 0;
   app.innerHTML=`<div class="${c}"><a class="back" ${L('')}>‹ Home</a><h1 class="ch">${CAT[c].n}</h1><p class="lede">${CAT[c].d}</p>`+
-  (x.map(m=>`<a class="mod" ${L('m/'+m.id)}><span class="chip">${code(m)}</span><span class="rt"><span class="mt">${esc(m.title)}</span>${m.prof?`<span class="pf">${esc(m.prof)}</span>`:''}<span class="sub">${pl(m.lessons.length,'lesson')}</span></span>${go}</a>`).join('')||'<p class="lede">No modules yet.</p>')+`</div>`;
+  (x.map(m=>`<a class="mod" ${L('m/'+m.id)}><span class="chip">${code(m)}</span><span class="rt"><span class="mt">${esc(m.title)}</span>${m.prof?`<span class="pf">${esc(m.prof)}</span>`:''}<span class="sub">${pl(nu(m),'lesson')}</span></span>${go}</a>`).join('')||'<p class="lede">No modules yet.</p>')+`</div>`;
 }
 function mpage(id){
   const m=find(id),d=store.get();
-  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${pl(m.lessons.length,'lesson')}</p></div><h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
-  m.lessons.map(l=>`<a class="row" ${L(`l/${m.id}/${l.id}`)}>${dt(l.date,m.lessons.indexOf(l)+1)}<span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(m.id+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`).join('')+`</div>`;
+  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${pl(nu(m),'lesson')}</p></div><h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
+  m.lessons.map(l=>{if(l.grp){const g=grp(m,l.grp),mem=m.lessons.filter(x=>x.grp===l.grp);if(mem[0]!==l)return'';const k=mem.filter(x=>d.includes(m.id+'/'+x.id)).length;return `<a class="row" ${L(`g/${m.id}/${g.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(g.title)}</span><span class="sub">${k===mem.length?'Done ✓':pl(mem.length,'part')+(k?` · ${k}/${mem.length} done`:'')}</span></span>${go}</a>`}
+    return `<a class="row" ${L(`l/${m.id}/${l.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(m.id+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`}).join('')+`</div>`;
+}
+function gpage(mid,gid){
+  const m=find(mid),g=grp(m,gid),mem=m.lessons.filter(x=>x.grp===gid),d=store.get();
+  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a><span class="pill">${code(m)}</span><h1>${esc(g.title)}</h1><p>${pl(mem.length,'part')}</p></div><h2>Parts</h2>`+mem.map((l,i)=>`<a class="row" ${L(`l/${mid}/${l.id}`)}><span class="tile">Part<b>${i+1}</b></span><span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(mid+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`).join('')+`</div>`;
 }
 
 function feedback(){
@@ -85,11 +92,11 @@ function feedback(){
     }catch(err){show('Could not send ('+(err.message||'error')+'). Check your connection and try again.');b.disabled=false;b.textContent='Send'}
   };
 }
-function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="txt">${esc(SITE.about)}</p></div>`}
+function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="txt">${esc(SITE.about)}</p><h2>A note on accuracy</h2><p class="txt">A friendly note: The Booth is a student-made companion to your courses. I do my best to keep it accurate, but the texts, translations and notes may be incomplete or contain mistakes, and they may differ from what your teachers present in class. Please treat it as a complementary resource and always rely on your lessons, your teachers and the official course materials first. I can’t take responsibility for how the site is used or for any course or exam results. If you spot an error, I would love to hear about it on the Feedback page.</p></div>`}
 
 function lesson(mid,lid){
-  const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid;
-  let h=`<div class="${m.cat} lp"><a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a><p class="meta">${TBC(l.date)?'Lesson '+(m.lessons.indexOf(l)+1):esc(l.date)}</p><h1>${esc(l.title)}</h1>`;
+  const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid,mem=l.grp?m.lessons.filter(x=>x.grp===l.grp):[];
+  let h=`<div class="${m.cat} lp">${l.grp?`<a class="back" ${L(`g/${mid}/${l.grp}`)}>‹ ${esc(grp(m,l.grp).title)}</a>`:`<a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a>`}<p class="meta">${l.grp?`Part ${mem.indexOf(l)+1} of ${mem.length}`:TBC(l.date)?'Lesson '+ui(m,l):esc(l.date)}</p><h1>${esc(l.title)}</h1>`;
   if(m.cat==='translation'||l.paras){KL=LN[m.to]||'French';
     const lab=[];let n=0;l.paras.forEach(p=>lab.push(p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n))));
     const bd=(p,i)=>p.h||p.m?'':`<span class="n">${lab[i]}</span>`;
@@ -135,8 +142,9 @@ function lesson(mid,lid){
     ${!l.audio?'<label>Voice <select id="voice"><option>Loading voices…</option></select></label>':''}
     <label>Chunk size <select id="lv"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>${l.audio&&EDIT?'<button class="btn" id="sy">Fix timing</button>':''}</aside></div>`+(l.extra&&l.extra.length?`<h2>Text without audio</h2><p class="sub">The recording ends before these lines.</p>`+l.extra.map(c=>`<p class="wp">${esc(c)}</p>`).join(''):'');
   }
-  const nx=m.lessons[m.lessons.indexOf(l)+1];
-  h+=`<p><button class="btn" id="dn"></button> <span class="sub" id="dm" aria-live="polite"></span></p>`+(nx?`<a class="row" ${L(`l/${mid}/${nx.id}`)}>${dt(nx.date,m.lessons.indexOf(nx)+1)}<span class="rt"><span class="sub">Next lesson</span><span class="rtitle">${esc(nx.title)}</span></span>${go}</a>`:'')+`</div>`;app.innerHTML=h;
+  const nx=m.lessons[m.lessons.indexOf(l)+1],ng=nx&&nx.grp&&nx.grp!==l.grp,np=nx&&nx.grp&&nx.grp===l.grp;
+  h+=`<p><button class="btn" id="dn"></button> <span class="sub" id="dm" aria-live="polite"></span></p>`+(nx?`<a class="row" ${L(ng?`g/${mid}/${nx.grp}`:`l/${mid}/${nx.id}`)}>${np?`<span class="tile">Part<b>${mem.indexOf(nx)+1}</b></span>`:dt(nx.date,ui(m,nx))}<span class="rt"><span class="sub">${np?'Next part':'Next lesson'}</span><span class="rtitle">${esc(ng?grp(m,nx.grp).title:nx.title)}</span></span>${go}</a>`:'')+`</div>`;app.innerHTML=h;
+  if(!l.audio){const t=$('.lp h1');if(t){t.insertAdjacentHTML('afterend','<button class="pdfb" id="pdf" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download this lesson as PDF</button>');$('#pdf').onclick=()=>window.print()}}
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};

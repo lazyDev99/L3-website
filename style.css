@@ -321,3 +321,21 @@ main[data-page=feedback]{padding-bottom:2.5rem}
 @media(min-width:900px){body:has(.lp[data-view=sbs]) :is(.in,main,footer){max-width:1120px}}
 
 .kr .alt{font-size:.88em;opacity:.65}
+
+/* PDF download */
+.pdfb{display:inline-flex;align-items:center;gap:.45rem;margin:.55rem 0 .2rem;font:600 .85rem var(--ui);color:var(--cx);background:var(--ct);border:1.5px solid var(--cx);border-radius:999px;padding:.4rem .95rem;min-height:40px;cursor:pointer;animation:pdfp 2.2s ease-out 2}
+.pdfb:hover,.pdfb:focus-visible{background:var(--cx);color:var(--bg)}
+@keyframes pdfp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--cx) 45%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+@media(prefers-reduced-motion:reduce){.pdfb{animation:none}}
+@media print{
+@page{margin:14mm}
+.top,footer,.back,.jump,.lv,.btn,.pdfb,.row,#dm,textarea,.att,.go{display:none!important}
+html,body{background:#fff!important}
+.lp,.lp *{color:#111!important;background:transparent!important;text-shadow:none!important;box-shadow:none!important;animation:none!important;filter:none!important}
+.lp .pill{border:1px solid #999}
+.alr,.kg,.kr,.note,.wp,li,tr{break-inside:avoid}
+.lp h1,.lp h2,.lp h3{break-after:avoid}
+body:has(.lp[data-view=sbs]) :is(.in,main){max-width:none}
+}
+
+.disc{margin:.9rem 0 0;font-size:.82rem;line-height:1.55;max-width:60ch}
