@@ -27,5 +27,16 @@ if(/FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(navigator.userAgent)){var ok=1;t
 if(ok){addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.className='iab';
 b.innerHTML='<p>You are in Messenger\u2019s built-in browser, so audio and downloads may not work. Tap <b>\u22EE</b> or <b>\u2022\u2022\u2022</b>, then <b>Open in browser</b>.<br>Vous \u00EAtes dans le navigateur int\u00E9gr\u00E9 de Messenger. Touchez <b>\u22EE</b>, puis <b>Ouvrir dans le navigateur</b>.</p><button type="button" aria-label="Close">\u00D7</button>';
 b.querySelector('button').onclick=function(){b.remove();try{localStorage.setItem('iab-x','1')}catch(e){}};document.body.insertBefore(b,document.body.firstChild)})}}})();</script>
+<script>(function(){function ev(n){var g=window.goatcounter;if(g&&g.count)try{g.count({path:n,title:n,event:true})}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a');if(!b)return;var n=null,id=b.id,a=b.dataset&&b.dataset.a;
+if(id==='go2')n='game: term quiz start';else if(id==='pdf')n='pdf download';
+else if(b.closest('.vgo')||b.classList.contains('vgo')){if(a==='go')n='game: vanishing begin';else if(a==='done')n='game: vanishing done';else if(a==='replay')n='game: vanishing replay'}
+else if(b.closest('.lang-switch')&&b.dataset.lang)n='study language: '+b.dataset.lang;
+else if(b.classList.contains('soc'))n='social: '+(b.getAttribute('aria-label')||'link');
+if(n)ev(n)},true);
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.matches&&d.matches('details.qa')&&d.open)ev('test question opened')},true);
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='fbf')ev('feedback sent')},true);
+})();</script>
+
 
  </body></html>
