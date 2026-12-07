@@ -69,6 +69,21 @@ new MutationObserver(function(){if(!pend){pend=1;requestAnimationFrame(scan)}}).
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ag');if(b)ev('game: term quiz replay')},true);
 })
 }catch(e){}})();</script>
+<script>(function(){try{
+function ev(n){var g=window.goatcounter;if(g&&g.count)try{g.count({path:n,title:n,event:true})}catch(e){}}
+// track "typed but never submitted" for known text boxes, no content captured
+var W={fbm:'feedback message',att:'translation practice box',vans:'vanishing sentence answer'},
+    state={}; // id -> {flagged, submitted}
+function isSubmit(id){return id==='fbm'} // feedback form has a real submit; others are just left on the page
+document.addEventListener('focusin',function(e){var t=e.target,id=t&&t.id;if(!W[id])return;
+if(!state[id])state[id]={sent:false}});
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='fbf'&&state.fbm)state.fbm.sent=true});
+function checkAbandon(id,el){var st=state[id];if(!st||st.sent||st.flagged)return;
+if(el&&el.value&&el.value.trim().length>0){st.flagged=true;ev('typed, not submitted: '+W[id])}}
+addEventListener('hashchange',function(){Object.keys(state).forEach(function(id){checkAbandon(id,document.getElementById(id))})});
+addEventListener('pagehide',function(){Object.keys(state).forEach(function(id){checkAbandon(id,document.getElementById(id))})});
+}catch(e){}})();</script>
+
 
 
 
