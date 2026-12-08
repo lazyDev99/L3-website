@@ -30,7 +30,7 @@ let mods=[],P=null,pd=0,TM=0,KB=null,GT=0,FB_FROM='#/';
 async function route(){
   stop();P=null;app.onclick=null;app.onkeydown=null;clearInterval(TM);KB=null;GT++;document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');scrollTo(0,0);const h=location.hash.slice(2).split('/');if(h[0]!=='feedback')FB_FROM=location.hash||'#/';
   try{
-    if(!mods.length){const ix=await j('content/modules.json');mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
+    if(!mods.length){const ix0=await j('content/modules.json'),ex=await fetch('content/modules-extra.json').then(r=>r.ok?r.json():[]).catch(()=>[]),ix=[...new Set([...ix0,...ex])];mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
     const key=h[0]==='about'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
     app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),l:()=>lesson(h[1],h[2]),about,play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},feedback}[h[0]]||home)();
