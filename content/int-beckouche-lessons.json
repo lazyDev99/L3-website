@@ -1,0 +1,284 @@
+{
+  "id": "int-beckouche-lessons",
+  "cat": "interpretation",
+  "title": "French to Arabic",
+  "lang": "fr",
+  "from": "fr",
+  "to": "ar",
+  "prof": "Pr Beckouche",
+  "lessons": [
+    {
+      "id": "l1",
+      "date": "Date TBC",
+      "title": "Débat des candidats, partie 1 : la sécurité régionale",
+      "info": [
+        "Debate",
+        "Regional security"
+      ],
+      "draft": true,
+      "paras": [
+        {
+          "h": 1,
+          "src": "Débat des candidats, partie 1 : la sécurité régionale",
+          "tr": "الجزء الأول من المناظرة: الأمن الإقليمي",
+          "kw": [
+            [
+              "Sécurité régionale",
+              "الأمن الإقليمي"
+            ]
+          ]
+        },
+        {
+          "lb": "Contexte",
+          "src": "Les deux candidats abordent la situation aux frontières sud et est, ainsi que les répercussions des crises dans la région du Sahel et en Libye sur la sécurité nationale.",
+          "tr": "يتحدث المترشحان عن الوضع في الحدود الجنوبية والشرقية، وتداعيات الأزمات في منطقة الساحل وليبيا على الأمن الوطني.",
+          "kw": [
+            [
+              "Frontières sud et est",
+              "الحدود الجنوبية والشرقية"
+            ],
+            [
+              "Répercussions",
+              "تداعيات",
+              "انعكاسات"
+            ],
+            [
+              "Crise",
+              "أزمة"
+            ],
+            [
+              "Sahel",
+              "الساحل"
+            ],
+            [
+              "Sécurité nationale",
+              "الأمن الوطني"
+            ]
+          ]
+        },
+        {
+          "lb": "Journaliste",
+          "src": "Les pays voisins, notamment le Mali et la Libye, connaissent une situation instable. Comment protégerez-vous les frontières nationales, et quel rôle voyez-vous pour l’Algérie dans la région ?",
+          "tr": "تعيش دول الجوار، لا سيما مالي وليبيا، أوضاعًا غير مستقرة. كيف ستحمون الحدود الوطنية، وما الدور الذي ترونه للجزائر في المنطقة؟",
+          "kw": [
+            [
+              "Pays voisins",
+              "دول الجوار"
+            ],
+            [
+              "Notamment",
+              "لا سيما",
+              "خاصةً"
+            ],
+            [
+              "Instable",
+              "غير مستقر"
+            ],
+            [
+              "Protéger les frontières",
+              "حماية الحدود"
+            ],
+            [
+              "Rôle",
+              "دور"
+            ]
+          ]
+        },
+        {
+          "lb": "Candidat 1",
+          "src": "La politique de défense de l’Algérie est claire : l’Armée nationale populaire est mobilisée pour défendre la souveraineté nationale et l’intégrité du territoire, et non pour s’immiscer dans les affaires des autres.",
+          "tr": "إن السياسة الدفاعية للجزائر واضحة: الجيش الوطني الشعبي مجنَّد للدفاع عن السيادة الوطنية وسلامة التراب الوطني، لا للتدخل في شؤون الآخرين.",
+          "kw": [
+            [
+              "Politique de défense",
+              "السياسة الدفاعية"
+            ],
+            [
+              "Armée nationale populaire",
+              "الجيش الوطني الشعبي"
+            ],
+            [
+              "Souveraineté nationale",
+              "السيادة الوطنية"
+            ],
+            [
+              "Intégrité du territoire",
+              "سلامة التراب الوطني",
+              "وحدة الأراضي"
+            ],
+            [
+              "S’immiscer dans les affaires des autres",
+              "التدخل في شؤون الآخرين"
+            ]
+          ]
+        },
+        {
+          "lb": "Candidat 1",
+          "src": "Je m’emploierai à renforcer la sécurisation des frontières par des moyens modernes, tout en restant attaché au principe de non-ingérence dans les affaires intérieures des États. Au Mali comme en Libye, nous veillons à maîtriser la situation militaire, et nous croyons que le dialogue inclusif est la seule voie vers la stabilité.",
+          "tr": "سأعمل على تعزيز التأمين الحدودي بالوسائل الحديثة، مع التمسك بمبدأ عدم التدخل في الشؤون الداخلية للدول. ففي مالي كما في ليبيا نضبط الحالة العسكرية، ونؤمن بأن الحوار الشامل هو السبيل الوحيد للاستقرار.",
+          "kw": [
+            [
+              "S’employer à",
+              "عمل على",
+              "سعى إلى"
+            ],
+            [
+              "Sécurisation des frontières",
+              "تأمين الحدود"
+            ],
+            [
+              "Moyens modernes",
+              "وسائل حديثة"
+            ],
+            [
+              "Non-ingérence",
+              "عدم التدخل"
+            ],
+            [
+              "Affaires intérieures",
+              "الشؤون الداخلية"
+            ],
+            [
+              "Dialogue inclusif",
+              "الحوار الشامل"
+            ],
+            [
+              "La seule voie",
+              "السبيل الوحيد"
+            ]
+          ]
+        },
+        {
+          "lb": "Candidat 2",
+          "src": "Je partage l’attachement de mon concurrent au principe de non-ingérence, mais la question ne se réduit pas à la seule sécurité. La bande frontalière sud souffre d’une fragilité économique, terreau favorable à la criminalité organisée transfrontalière et à la contrebande. Je propose une approche axée sur le développement, qui fasse des wilayas du Sud un pôle économique et relance les échanges commerciaux frontaliers avec les pays du Sahel, dans un cadre légal et transparent.",
+          "tr": "أشاطر المترشح الآخر تمسكه بمبدأ عدم التدخل، لكن الأمر لا يُختزَل في الأمن وحده، فالشريط الحدودي الجنوبي يعاني من الهشاشة الاقتصادية، وهي بيئة ملائمة للجريمة المنظمة العابرة للحدود والتهريب. أقترح مقاربة تنموية تجعل من ولايات الجنوب قطبًا اقتصاديًا، وتعيد إحياء التبادل التجاري الحدودي مع دول الساحل في إطار قانوني شفاف.",
+          "kw": [
+            [
+              "Partager l’attachement à",
+              "يشاطر التمسك بـ"
+            ],
+            [
+              "Se réduire à",
+              "يُختزَل في"
+            ],
+            [
+              "Bande frontalière",
+              "الشريط الحدودي"
+            ],
+            [
+              "Fragilité économique",
+              "الهشاشة الاقتصادية"
+            ],
+            [
+              "Terreau favorable",
+              "بيئة ملائمة",
+              "تربة خصبة"
+            ],
+            [
+              "Criminalité organisée transfrontalière",
+              "الجريمة المنظمة العابرة للحدود"
+            ],
+            [
+              "Contrebande",
+              "التهريب"
+            ],
+            [
+              "Approche axée sur le développement",
+              "مقاربة تنموية"
+            ],
+            [
+              "Pôle économique",
+              "قطب اقتصادي"
+            ],
+            [
+              "Relancer les échanges",
+              "إعادة إحياء التبادل"
+            ],
+            [
+              "Cadre légal",
+              "إطار قانوني"
+            ]
+          ]
+        },
+        {
+          "lb": "Candidat 1",
+          "src": "Le développement est nécessaire, mais il exige d’abord la stabilité. La diplomatie algérienne doit en outre retrouver son rôle de médiation, comme elle l’a fait avec l’accord pour la paix et la réconciliation au Mali en 2015, sans pour autant relâcher la vigilance aux frontières.",
+          "tr": "التنمية ضرورية لكنها تتطلب أولًا الاستقرار. كما أن الدبلوماسية الجزائرية يجب أن تستعيد دورها في الوساطة، كما فعلت مع اتفاق السلم والمصالحة في مالي سنة 2015، دون أن تتخلى عن اليقظة على الحدود.",
+          "kw": [
+            [
+              "Exiger",
+              "تتطلب",
+              "تستلزم"
+            ],
+            [
+              "Retrouver son rôle",
+              "استعادة الدور"
+            ],
+            [
+              "Médiation",
+              "الوساطة"
+            ],
+            [
+              "Accord pour la paix et la réconciliation",
+              "اتفاق السلم والمصالحة"
+            ],
+            [
+              "Relâcher la vigilance",
+              "التخلي عن اليقظة",
+              "التراخي في اليقظة"
+            ]
+          ]
+        },
+        {
+          "lb": "Candidat 2",
+          "src": "La médiation ne réussit que si nous préservons la confiance avec les pays voisins. C’est pourquoi j’appelle à une diplomatie du dialogue fondée sur le partenariat dans la lutte contre le terrorisme, et à associer le Parlement au débat sur la politique de défense, ses grandes lignes et les grands choix de la sécurité nationale.",
+          "tr": "الوساطة لا تنجح إلا إذا حافظنا على الثقة مع دول الجوار. لذلك أدعو إلى دبلوماسية حوار قائمة على الشراكة في مكافحة الإرهاب، وإلى إشراك البرلمان في النقاش حول سياسة دفاعية، الخطوط والخيارات الكبرى للأمن الوطني.",
+          "kw": [
+            [
+              "Préserver la confiance",
+              "الحفاظ على الثقة"
+            ],
+            [
+              "Diplomatie du dialogue",
+              "دبلوماسية الحوار"
+            ],
+            [
+              "Fondé sur le partenariat",
+              "قائم على الشراكة"
+            ],
+            [
+              "Lutte contre le terrorisme",
+              "مكافحة الإرهاب"
+            ],
+            [
+              "Associer le Parlement",
+              "إشراك البرلمان"
+            ],
+            [
+              "Grands choix",
+              "الخيارات الكبرى"
+            ]
+          ]
+        }
+      ],
+      "names": [
+        [
+          "Mali",
+          "مالي"
+        ],
+        [
+          "Libye",
+          "ليبيا"
+        ],
+        [
+          "Sahel",
+          "الساحل"
+        ],
+        [
+          "Algérie",
+          "الجزائر"
+        ]
+      ]
+    }
+  ]
+}
