@@ -14,7 +14,7 @@ const voiceLocale=l=>P&&P.key.startsWith('int-en-ar/')?'en-GB':VL[l];
 const CAT={translation:{n:'Translation',d:'Source texts, your own versions, and notes on every choice.'},interpretation:{n:'Interpretation',d:'Listen, shadow, and build your memory span.'},writing:{n:'Writing',d:'Techniques, models, and exercises for writing well.'}};
 const GL={translation:'A⇄ع',writing:'Aa¶',interpretation:'<svg viewBox="0 0 80 40"><g fill="currentColor"><rect x="2" y="14" width="6" height="12" rx="3"/><rect x="14" y="8" width="6" height="24" rx="3"/><rect x="26" y="2" width="6" height="36" rx="3"/><rect x="38" y="6" width="6" height="28" rx="3"/><rect x="50" y="12" width="6" height="16" rx="3"/><rect x="62" y="4" width="6" height="32" rx="3"/><rect x="74" y="15" width="6" height="10" rx="3"/></g></svg>'};
 const store={get(){try{return JSON.parse(localStorage.getItem('done')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('done',JSON.stringify(v))}catch(e){}}};
-const j=u=>window.BOOTH_DATA&&BOOTH_DATA[u]?Promise.resolve(BOOTH_DATA[u]):fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+const j=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(window.BOOTH_DATA&&BOOTH_DATA[u])return BOOTH_DATA[u];throw e});
 const L=p=>`href="#/${p}"`;
 const rtl=l=>l==='ar'?' dir="rtl" lang="ar"':` lang="${l}"`;
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
@@ -97,7 +97,7 @@ function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="
 function lesson(mid,lid){
   const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid,mem=l.grp?m.lessons.filter(x=>x.grp===l.grp):[];
   let h=`<div class="${m.cat} lp">${l.grp?`<a class="back" ${L(`g/${mid}/${l.grp}`)}>‹ ${esc(grp(m,l.grp).title)}</a>`:`<a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a>`}<p class="meta">${l.grp?`Part ${mem.indexOf(l)+1} of ${mem.length}`:TBC(l.date)?'Lesson '+ui(m,l):esc(l.date)}</p><h1>${esc(l.title)}</h1>`;
-  if(m.cat==='translation'||l.paras){KL=LN[m.to]||'French';
+  if(l.paras||(m.cat==='translation'&&!l.sections)){KL=LN[m.to]||'French';
     const lab=[];let n=0;l.paras.forEach(p=>lab.push(p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n))));
     const bd=(p,i)=>p.h||p.m?'':`<span class="n">${lab[i]}</span>`;
     const sd=x=>x==='ar'?'ka':'kf';
@@ -148,7 +148,7 @@ function lesson(mid,lid){
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};
-  if(m.cat==='translation'||l.paras)tw(key);
+  if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
   else if(m.cat==='writing'||l.sections)ww();
   else wire();
 }
