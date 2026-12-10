@@ -1,622 +1,347 @@
 {
- "id": "wr-redaction",
- "cat": "writing",
- "title": "Techniques de rédaction",
- "lang": "fr",
- "prof": "Pr Aina",
- "lessons": [
-  {
-   "id": "l1",
-   "date": "Date TBC",
-   "title": "Qu’est-ce que la rédaction ?",
-   "info": [
-    "Handout pp. 3–9 + class notes",
-    "Definitions, key techniques, strategy vs technique"
-   ],
-   "note": "Handout summary plus a classmate’s notes, to check against Pr Aina’s lecture",
-   "sections": [
+  "id": "wr-redaction",
+  "cat": "writing",
+  "title": "Techniques de rédaction",
+  "lang": "fr",
+  "prof": "Pr Aina",
+  "lessons": [
     {
-     "h": "L’essentiel",
-     "j": "Essentials",
-     "blocks": [
-      {
-       "k": "sum",
-       "items": [
-        "La **rédaction** est l’action d’écrire ou de composer un texte.",
-        "Une **technique de rédaction** est une méthode qui rend l’écriture plus claire, plus cohérente et plus convaincante.",
-        "Trois techniques à retenir : une **structure claire**, des **exemples et des preuves**, la **relecture**.",
-        "Ne confondez pas **stratégie** (*quoi, pourquoi* : le plan, la théorie) et **technique** (*comment* : le savoir-faire, l’outil)."
-       ]
-      }
-     ]
-    },
-    {
-     "h": "Définitions",
-     "j": "Definitions",
-     "blocks": [
-      {
-       "k": "def",
-       "term": "Rédaction",
-       "text": "Action de rédiger un texte, ou le texte rédigé lui-même. C’est aussi l’exercice scolaire qui apprend aux élèves à rédiger.",
-       "note": "Origine du mot : bas latin redactio, issu du latin classique redigere, « ramener »."
-      },
-      {
-       "k": "def",
-       "term": "Technique de rédaction",
-       "text": "Méthode ou approche utilisée pour améliorer la qualité et l’efficacité de l’écriture."
-      },
-      {
-       "k": "p",
-       "text": "Rédiger permet de produire des documents, des articles, des lettres, des rapports ou même des œuvres littéraires."
-      }
-     ]
-    },
-    {
-     "h": "Dissertation et construction",
-     "j": "Dissertation",
-     "blocks": [
-      {
-       "k": "def",
-       "term": "Dissertation",
-       "text": "Exercice écrit d’argumentation sur un sujet littéraire ou philosophique."
-      },
-      {
-       "k": "def",
-       "term": "Construction",
-       "text": "Manière d’organiser et de structurer des idées et des arguments, de façon logique, cohérente et facile à lire."
-      }
-     ]
-    },
-    {
-     "h": "Stratégie ou technique ?",
-     "j": "Strategy vs technique",
-     "blocks": [
-      {
-       "k": "tbl",
-       "head": [
-        "",
-        "Stratégie (méthode)",
-        "Technique"
-       ],
-       "rows": [
+      "id": "l1",
+      "date": "Date TBC",
+      "title": "Qu’est-ce que la rédaction ?",
+      "info": [
+        "Handout pp. 3–9",
+        "Definitions and key techniques"
+      ],
+      "note": "Summary of the handout, to check against Pr Aina’s lecture",
+      "sections": [
+        {
+          "h": "L’essentiel",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "La **rédaction** : écrire ou composer un texte pour communiquer.",
+                "Une **technique de rédaction** : une méthode qui rend l’écrit plus clair, cohérent et convaincant.",
+                "Trois techniques à retenir : **S**tructure, **E**xemples, **R**electure (**SER**)."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Définitions",
+          "j": "Definitions",
+          "blocks": [
+            {
+              "k": "def",
+              "term": "Rédaction",
+              "text": "Action de rédiger un texte, ou le texte rédigé. C’est aussi l’exercice scolaire qui apprend à rédiger.",
+              "note": "Du bas latin *redactio*, du latin *redigere* : « ramener »."
+            },
+            {
+              "k": "def",
+              "term": "Technique de rédaction",
+              "text": "Méthode ou approche qui améliore la qualité et l’efficacité de l’écriture."
+            },
+            {
+              "k": "p",
+              "text": "Rédiger, c’est choisir les **mots appropriés**, organiser les idées de façon **cohérente** et transmettre un **message**. On peut **informer**, **persuader** ou **émouvoir**."
+            },
+            {
+              "k": "tip",
+              "label": "Deux citations.",
+              "text": "« La rédaction est l’art de transformer la pensée en mots » (William Zinsser). « La rédaction est la peinture de la voix » (Voltaire)."
+            }
+          ]
+        },
+        {
+          "h": "Les trois techniques (SER)",
+          "j": "Techniques",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Technique",
+                "On fait quoi",
+                "Pourquoi"
+              ],
+              "rows": [
+                [
+                  "**S**tructure claire",
+                  "Introduction engageante (capte l’attention) · développement (arguments clairs et concis) · conclusion solide (résume, offre une perspective finale)",
+                  "Le lecteur suit le raisonnement"
+                ],
+                [
+                  "**E**xemples et preuves",
+                  "Statistiques, études de cas, témoignages, citations d’experts, expérience personnelle",
+                  "Arguments plus crédibles et convaincants"
+                ],
+                [
+                  "**R**electure et révision",
+                  "Repérer erreurs de grammaire, fautes d’orthographe, incohérences ; affiner le style et les phrases",
+                  "Mots plus précis, phrases plus percutantes"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "À ne pas oublier.",
+              "text": "Faire des recherches approfondies et **citer ses sources** pour éviter le plagiat."
+            }
+          ]
+        },
+        {
+          "h": "Les objectifs du guide",
+          "j": "Objectives",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Le guide vise surtout la **dissertation littéraire**."
+            },
+            {
+              "k": "tbl",
+              "head": [
+                "Objectifs",
+                "Ce qu’ils visent"
+              ],
+              "rows": [
+                [
+                  "Pédagogiques",
+                  "Comprendre les étapes de la recherche (collecte → rédaction finale), améliorer la rédaction scientifique."
+                ],
+                [
+                  "Opérationnels",
+                  "Outils pratiques : organiser son travail, gérer son temps, éviter les erreurs courantes."
+                ],
+                [
+                  "Académiques",
+                  "Normes claires pour la recherche et la rédaction universitaires."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
         [
-         "Question",
-         "**Quoi ? Pourquoi ?**",
-         "**Comment ?**"
+          "Qu’est-ce que la rédaction ?",
+          "Rédiger un texte, ou le texte rédigé ; aussi l’exercice scolaire qui apprend à rédiger. Du latin *redigere*, « ramener »."
         ],
         [
-         "Nature",
-         "Théorie, plan, parcours",
-         "Savoir-faire, pratique"
+          "Qu’est-ce qu’une technique de rédaction ?",
+          "Une méthode qui améliore la qualité et l’efficacité de l’écriture."
         ],
         [
-         "Rôle",
-         "Oriente vers l’objectif (la rédaction)",
-         "L’outil, la procédure pour l’atteindre"
+          "Citez les trois techniques clés (SER) et leur effet.",
+          "**Structure** : le lecteur suit le raisonnement. **Exemples et preuves** : arguments crédibles. **Relecture** : erreurs corrigées, style affiné."
+        ],
+        [
+          "Que contient une structure claire ?",
+          "Une introduction engageante, un développement d’arguments clairs et concis, une conclusion qui résume et offre une perspective finale."
+        ],
+        [
+          "Quels exemples renforcent une argumentation ?",
+          "Statistiques, études de cas, témoignages, citations d’experts."
+        ],
+        [
+          "Pourquoi citer ses sources ?",
+          "Pour éviter le plagiat et s’appuyer sur des sources fiables."
+        ],
+        [
+          "Quelles sont les trois familles d’objectifs du guide ?",
+          "Pédagogiques, opérationnels, académiques."
         ]
-       ]
-      },
-      {
-       "k": "tip",
-       "label": "Pour retenir.",
-       "text": "La stratégie **choisit la route**, la technique **fait avancer la voiture**."
-      }
-     ]
+      ]
     },
     {
-     "h": "Ce que demande une bonne rédaction",
-     "j": "Qualities",
-     "blocks": [
-      {
-       "k": "ul",
-       "items": [
-        "choisir les **mots appropriés** ;",
-        "organiser les idées de façon **cohérente** ;",
-        "transmettre un **message** de manière efficace."
-       ]
-      },
-      {
-       "k": "p",
-       "text": "C’est un moyen de communiquer : on peut ainsi **informer**, **persuader** ou **émouvoir** le lecteur."
-      }
-     ]
-    },
-    {
-     "h": "Les trois techniques clés",
-     "j": "Techniques",
-     "blocks": [
-      {
-       "k": "tbl",
-       "head": [
-        "Technique",
-        "En quoi elle consiste",
-        "Pourquoi elle compte"
-       ],
-       "rows": [
+      "id": "l2",
+      "date": "Date TBC",
+      "title": "Planifier avant d’écrire",
+      "info": [
+        "Handout pp. 10–16",
+        "Strategies and the 8 steps"
+      ],
+      "note": "Summary of the handout, to check against Pr Aina’s lecture",
+      "sections": [
+        {
+          "h": "L’essentiel",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "Avant d’écrire, on **élabore un plan** : une rédaction est une **construction**.",
+                "Trois discours : **narratif**, **argumentatif**, **explicatif**. Le choix dépend du **but**, du **destinataire** et du **message**.",
+                "Dissertation : **3 parties**, **8 étapes**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Une rédaction est une construction",
+          "j": "Principle",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "On ne construit pas une maison sans **plan** ni calcul des **matériaux**. De même, avant tout texte (lettre, thèse, mémoire, commentaire, résumé…), on établit un **plan ou schéma**. (Clas et Horguelin, 1991.)"
+            }
+          ]
+        },
+        {
+          "h": "Les trois discours",
+          "j": "Discourse",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Discours",
+                "L’auteur…"
+              ],
+              "rows": [
+                [
+                  "Narratif",
+                  "raconte une histoire"
+                ],
+                [
+                  "Argumentatif",
+                  "défend une idée par des arguments"
+                ],
+                [
+                  "Explicatif",
+                  "explique, s’adresse au destinataire"
+                ]
+              ]
+            },
+            {
+              "k": "p",
+              "text": "Le choix dépend du **but** de l’auteur, de **la personne à qui il s’adresse** et du **message** à transmettre."
+            },
+            {
+              "k": "tip",
+              "label": "Dans le polycopié.",
+              "text": "Pour l’explicatif, le guide écrit « interpeller le destinataire ». Si le professeur donne une autre formule, utilisez la sienne."
+            }
+          ]
+        },
+        {
+          "h": "La dissertation en 3 parties",
+          "j": "Structure",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Partie",
+                "Rôle"
+              ],
+              "rows": [
+                [
+                  "Introduction",
+                  "Présente le sujet, formule la problématique."
+                ],
+                [
+                  "Développement",
+                  "Expose les arguments, soutenus par des exemples et des références."
+                ],
+                [
+                  "Conclusion",
+                  "Récapitule les points clés, répond à la problématique (langage clair et précis)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Les 8 étapes",
+          "j": "8 steps",
+          "blocks": [
+            {
+              "k": "ol",
+              "items": [
+                "**Comprendre le sujet** : lire la question, saisir tous ses aspects.",
+                "**Rechercher** les informations : livres, articles, sites fiables.",
+                "**Formuler la problématique** : une question claire qui guide la réflexion.",
+                "**Planifier la structure** : ordre des idées, des arguments, des exemples.",
+                "**Rédiger l’introduction** : sujet, contexte, problématique, intérêt du lecteur, annonce du plan.",
+                "**Développer les arguments** : clairs, logiques, appuyés par exemples, preuves, références.",
+                "**Rédiger la conclusion** : récapituler, répondre à la problématique, ouvrir des perspectives.",
+                "**Réviser et corriger** : cohérence, clarté, orthographe."
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Astuce de mémorisation (pas dans le polycopié).",
+              "text": "**Avant** d’écrire (1 à 4) · **pendant** (5 à 7) · **après** (8)."
+            }
+          ]
+        },
+        {
+          "h": "Vocabulaire",
+          "j": "Glossary",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Terme",
+                "Sens"
+              ],
+              "rows": [
+                [
+                  "Thèse",
+                  "L’idée principale défendue."
+                ],
+                [
+                  "Problématique",
+                  "La question claire qui guide la réflexion et l’argumentation."
+                ],
+                [
+                  "Arguments",
+                  "Les raisons ou preuves qui soutiennent la thèse."
+                ],
+                [
+                  "Exemples",
+                  "Illustrations concrètes qui appuient les arguments."
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Piège classique.",
+              "text": "**Thèse** = l’idée défendue. **Problématique** = la question posée. La conclusion répond à la problématique."
+            }
+          ]
+        }
+      ],
+      "qa": [
         [
-         "Structure claire et logique",
-         "Une introduction engageante, des paragraphes bien construits, une conclusion solide.",
-         "Les idées se développent de façon cohérente et le lecteur suit le raisonnement."
+          "Pourquoi faut-il un plan avant d’écrire ?",
+          "Une rédaction est une construction : comme on ne bâtit pas une maison sans plan, on n’écrit pas un texte sans plan ni schéma."
         ],
         [
-         "Exemples concrets et preuves",
-         "Statistiques, études de cas, témoignages, citations d’experts, expérience personnelle.",
-         "Les arguments gagnent en crédibilité et le texte devient plus convaincant."
+          "Quels sont les trois discours ? De quoi dépend le choix ?",
+          "Narratif (raconter), argumentatif (défendre une idée), explicatif (expliquer). Il dépend du but, du destinataire et du message."
         ],
         [
-         "Relecture et révision",
-         "Repérer les fautes de grammaire et d’orthographe et les incohérences, puis affiner le style.",
-         "Le texte gagne en qualité : mots plus précis, phrases plus percutantes."
+          "Quelles sont les trois parties de la dissertation ?",
+          "Introduction (sujet + problématique), développement (arguments + exemples + références), conclusion (récapitulation + réponse)."
+        ],
+        [
+          "Citez dans l’ordre les huit étapes.",
+          "1 Comprendre le sujet, 2 Rechercher, 3 Formuler la problématique, 4 Planifier la structure, 5 Introduction, 6 Développer les arguments, 7 Conclusion, 8 Réviser et corriger."
+        ],
+        [
+          "Que contient l’introduction ?",
+          "Le sujet, le contexte, la problématique ; elle suscite l’intérêt et annonce le plan."
+        ],
+        [
+          "Que fait la conclusion ?",
+          "Elle récapitule les points clés, répond à la problématique et ouvre des perspectives."
+        ],
+        [
+          "Thèse ou problématique : quelle différence ?",
+          "La thèse est l’idée défendue ; la problématique est la question qui guide la réflexion."
         ]
-       ]
-      },
-      {
-       "k": "tip",
-       "label": "À ne pas oublier.",
-       "text": "Quand on s’appuie sur des sources, on les **cite correctement** pour éviter le plagiat."
-      }
-     ]
-    },
-    {
-     "h": "Les objectifs du guide",
-     "j": "Objectives",
-     "blocks": [
-      {
-       "k": "p",
-       "text": "L’introduction du guide range ses objectifs en trois familles. Le guide vise surtout la **dissertation littéraire**."
-      },
-      {
-       "k": "tbl",
-       "head": [
-        "Objectifs",
-        "Ce qu’ils visent"
-       ],
-       "rows": [
-        [
-         "Pédagogiques",
-         "Faire comprendre les étapes de la recherche universitaire, de la collecte des données à la rédaction finale, et améliorer les compétences en rédaction scientifique."
-        ],
-        [
-         "Opérationnels",
-         "Donner des outils pratiques pour organiser son travail, gérer son temps et éviter les erreurs courantes."
-        ],
-        [
-         "Académiques",
-         "Proposer des normes claires pour la recherche et la rédaction universitaires (qualité et rigueur attendues)."
-        ]
-       ]
-      }
-     ]
+      ]
     }
-   ],
-   "qa": [
-    [
-     "Qu’est-ce que la rédaction ?",
-     "L’action de rédiger un texte, ou le texte rédigé lui-même. C’est aussi l’exercice scolaire qui apprend à rédiger."
-    ],
-    [
-     "Qu’est-ce qu’une technique de rédaction ?",
-     "Une méthode ou une approche qui améliore la qualité et l’efficacité de l’écriture."
-    ],
-    [
-     "Citez trois techniques de rédaction et leur utilité.",
-     "**Structure claire** : le lecteur suit le raisonnement. **Exemples et preuves** : les arguments sont plus crédibles. **Relecture** : on corrige les erreurs et on améliore le style."
-    ],
-    [
-     "Pourquoi faut-il citer ses sources ?",
-     "Pour éviter le plagiat et appuyer ses arguments sur des sources fiables."
-    ],
-    [
-     "Que permet la relecture ?",
-     "Repérer les erreurs de grammaire et d’orthographe, les incohérences, et affiner le style (mots plus précis, phrases plus percutantes)."
-    ],
-    [
-     "Quelles sont les trois familles d’objectifs du guide ?",
-     "Les objectifs **pédagogiques**, **opérationnels** et **académiques**."
-    ],
-    [
-     "D’où vient le mot « rédaction » ?",
-     "Du bas latin redactio, issu du latin classique redigere, « ramener »."
-    ],
-    [
-     "Définissez la dissertation.",
-     "Un exercice écrit d’argumentation sur un sujet littéraire ou philosophique."
-    ],
-    [
-     "Qu’est-ce que la construction d’un texte ?",
-     "La manière d’organiser et de structurer les idées et les arguments, de façon logique, cohérente et facile à lire."
-    ],
-    [
-     "Quelle différence entre stratégie et technique ?",
-     "La **stratégie** répond à *quoi ? pourquoi ?* (plan, parcours, théorie). La **technique** répond à *comment ?* (savoir-faire, outil, procédure, pratique)."
-    ],
-    [
-     "Associez : « quoi ? », « comment ? », « plan », « savoir-faire », « théorie », « outil ».",
-     "Stratégie : quoi ?, plan, théorie. Technique : comment ?, savoir-faire, outil."
-    ]
-   ]
-  },
-  {
-   "id": "l2",
-   "date": "Date TBC",
-   "title": "Planifier avant d’écrire",
-   "info": [
-    "Handout pp. 10–16 + class notes",
-    "Overview in 3 stages, the 8 steps"
-   ],
-   "note": "Handout summary plus a classmate’s notes, to check against Pr Aina’s lecture",
-   "sections": [
-    {
-     "h": "L’essentiel",
-     "j": "Essentials",
-     "blocks": [
-      {
-       "k": "sum",
-       "items": [
-        "Avant d’écrire tout texte, on **élabore un plan** : une rédaction est une **construction**.",
-        "Le choix du discours (narratif, argumentatif, explicatif) dépend du **but**, du **destinataire** et du **message**.",
-        "Le schéma général se résume en **trois temps** : **comprendre** le sujet, **planifier**, puis **rédiger et réviser**.",
-        "La dissertation suit **trois parties** et se prépare en **huit étapes**."
-       ]
-      }
-     ]
-    },
-    {
-     "h": "Le principe : une rédaction est une construction",
-     "j": "Principle",
-     "blocks": [
-      {
-       "k": "p",
-       "text": "On ne construit pas une maison sans plan ni calcul des matériaux. Il en va de même pour un texte : lettre, thèse, mémoire, commentaire, résumé… On **établit un plan ou un schéma avant de rédiger**."
-      },
-      {
-       "k": "p",
-       "text": "Cette comparaison vient de Clas et Horguelin, *Le français, langue des affaires* (1991), cités par le guide."
-      }
-     ]
-    },
-    {
-     "h": "Les procédés d’organisation du discours",
-     "j": "Discours",
-     "blocks": [
-      {
-       "k": "p",
-       "text": "Un auteur peut organiser son texte de trois façons :"
-      },
-      {
-       "k": "tbl",
-       "head": [
-        "Discours",
-        "Ce que fait l’auteur"
-       ],
-       "rows": [
-        [
-         "Narratif",
-         "Raconter une histoire."
-        ],
-        [
-         "Argumentatif",
-         "Défendre une idée au moyen d’arguments."
-        ],
-        [
-         "Explicatif",
-         "Expliquer, faire comprendre."
-        ]
-       ]
-      },
-      {
-       "k": "p",
-       "text": "Le choix dépend de trois éléments : le **but** de l’auteur, la **personne à qui il s’adresse** et le **message** qu’il veut transmettre."
-      },
-      {
-       "k": "tip",
-       "label": "Dans le polycopié.",
-       "text": "Pour le discours explicatif, le guide écrit « interpeller le destinataire ». La définition habituelle est « expliquer, faire comprendre ». Si le professeur donne une formule précise, utilisez la sienne."
-      }
-     ]
-    },
-    {
-     "h": "La structure de la dissertation",
-     "j": "Structure",
-     "blocks": [
-      {
-       "k": "p",
-       "text": "La dissertation suit généralement **trois parties** :"
-      },
-      {
-       "k": "tbl",
-       "head": [
-        "Partie",
-        "Rôle"
-       ],
-       "rows": [
-        [
-         "Introduction",
-         "Présente le sujet et formule la problématique."
-        ],
-        [
-         "Développement",
-         "Expose les arguments, soutenus par des exemples et des références."
-        ],
-        [
-         "Conclusion",
-         "Récapitule les points clés et répond à la problématique, dans un langage clair et précis."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "h": "Le schéma général en trois temps",
-     "j": "3 stages",
-     "blocks": [
-      {
-       "k": "tbl",
-       "head": [
-        "Temps",
-        "Contenu"
-       ],
-       "rows": [
-        [
-         "1. Compréhension du sujet",
-         "Comprendre, puis assimiler le sujet. Collecter des informations et faire une recherche préliminaire."
-        ],
-        [
-         "2. Planification avant de rédiger",
-         "Décider de l’ordre des idées principales, après avoir formulé la problématique."
-        ],
-        [
-         "3. Relecture et révision",
-         "Vérifier, corriger, contrôler la cohérence."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "h": "Compléments des notes de cours",
-     "j": "Class notes",
-     "blocks": [
-      {
-       "k": "p",
-       "text": "**1. Comprendre le sujet** (étapes 1 et 2 de la méthode) :"
-      },
-      {
-       "k": "p",
-       "text": "Deux gestes : **comprendre** le sujet, puis l’**assimiler**. On **collecte** des informations et on fait une **recherche préliminaire** pour mieux cerner le sujet."
-      },
-      {
-       "k": "ul",
-       "items": [
-        "**Lecture rapide** pour repérer l’essentiel, puis lecture **intelligente et approfondie**.",
-        "Les sources peuvent être écrites ou audiovisuelles.",
-        "On **collecte les informations** utiles pour la suite."
-       ]
-      },
-      {
-       "k": "p",
-       "text": "**2. Planifier** (étapes 3 et 4) :"
-      },
-      {
-       "k": "p",
-       "text": "On formule la **problématique**, puis on décide de l’**ordre des idées principales**. Les **matériaux** de la rédaction sont les **idées** et les **informations** ; on repère leurs **points communs (convergence)** et leurs **différences (divergence)**, puis on **schématise le plan**."
-      },
-      {
-       "k": "p",
-       "text": "**3. Rédiger** (étapes 5 à 7), rôle de chaque partie d’après les notes :"
-      },
-      {
-       "k": "tbl",
-       "head": [
-        "Partie",
-        "Rôle selon les notes"
-       ],
-       "rows": [
-        [
-         "Introduction",
-         "**La clé de la rédaction** : présente le sujet, la problématique, la structure."
-        ],
-        [
-         "Arguments",
-         "Développés de façon **claire et logique**, avec des **exemples et des preuves**."
-        ],
-        [
-         "Conclusion",
-         "**Ferme** la problématique par des **synthèses** et des **solutions**."
-        ]
-       ]
-      },
-      {
-       "k": "tip",
-       "label": "Lien avec le polycopié.",
-       "text": "Ce sont les étapes 5, 6 et 7 des huit étapes. Le polycopié ajoute à la conclusion : *répondre à la problématique* et *ouvrir des perspectives*."
-      }
-     ]
-    },
-    {
-     "h": "Les huit étapes de la méthode",
-     "j": "8 steps",
-     "blocks": [
-      {
-       "k": "ol",
-       "items": [
-        "**Comprendre le sujet** : lire attentivement la question et saisir tous ses aspects.",
-        "**Rechercher et collecter** des informations pertinentes : livres, articles, sites, sources fiables.",
-        "**Formuler la problématique** : une question claire qui guide la réflexion et l’argumentation.",
-        "**Planifier la structure** : décider de l’ordre des idées, des arguments et des exemples.",
-        "**Rédiger l’introduction** : présenter le sujet, contextualiser le problème, poser la problématique, susciter l’intérêt et annoncer la structure.",
-        "**Développer les arguments** : chaque argument est clair et logique, appuyé par des exemples, des preuves ou des références.",
-        "**Rédiger la conclusion** : récapituler les points clés, répondre à la problématique, ouvrir si possible des perspectives.",
-        "**Réviser et corriger** : relire pour vérifier la cohérence, la clarté et l’orthographe."
-       ]
-      },
-      {
-       "k": "tip",
-       "label": "Astuce de mémorisation (pas dans le polycopié).",
-       "text": "Regroupez les étapes en trois temps : **avant** d’écrire (1 à 4), **pendant** (5 à 7), **après** (8)."
-      }
-     ]
-    },
-    {
-     "h": "Du schéma en 3 temps aux 8 étapes",
-     "j": "3 stages vs 8",
-     "blocks": [
-      {
-       "k": "tbl",
-       "head": [
-        "Schéma (notes)",
-        "Les 8 étapes (polycopié)"
-       ],
-       "rows": [
-        [
-         "1. Compréhension du sujet",
-         "Étapes 1 et 2 : comprendre le sujet, rechercher et collecter"
-        ],
-        [
-         "2. Planification",
-         "Étapes 3 et 4 : formuler la problématique, planifier la structure"
-        ],
-        [
-         "3. Rédaction (A, B, C)",
-         "Étapes 5, 6, 7 : introduction, arguments, conclusion"
-        ],
-        [
-         "4. Révision",
-         "Étape 8 : réviser et corriger"
-        ]
-       ]
-      },
-      {
-       "k": "tip",
-       "label": "Astuce.",
-       "text": "Si l’examen demande « les étapes de la rédaction », donnez la version courte (3 temps) puis détaillez avec les 8 étapes."
-      }
-     ]
-    },
-    {
-     "h": "Vocabulaire à retenir",
-     "j": "Glossary",
-     "blocks": [
-      {
-       "k": "def",
-       "term": "Introduction",
-       "text": "Premier paragraphe d’une dissertation : il présente le sujet et la problématique."
-      },
-      {
-       "k": "def",
-       "term": "Problématique",
-       "text": "Question claire et pertinente qui guide la réflexion et l’argumentation."
-      },
-      {
-       "k": "def",
-       "term": "Thèse",
-       "text": "L’idée principale ou l’argument central d’une dissertation."
-      },
-      {
-       "k": "def",
-       "term": "Arguments",
-       "text": "Les raisons ou les preuves utilisées pour soutenir la thèse."
-      },
-      {
-       "k": "def",
-       "term": "Exemples",
-       "text": "Des illustrations concrètes qui appuient les arguments et renforcent la compréhension."
-      },
-      {
-       "k": "def",
-       "term": "Conclusion",
-       "text": "Dernier paragraphe d’une dissertation : il récapitule les points clés et répond à la problématique."
-      },
-      {
-       "k": "tip",
-       "label": "Piège classique.",
-       "text": "Ne confondez pas la **thèse** (l’idée défendue) et la **problématique** (la question posée). La conclusion répond à la problématique."
-      }
-     ]
-    }
-   ],
-   "qa": [
-    [
-     "Pourquoi faut-il un plan avant d’écrire ?",
-     "Parce qu’une rédaction est une construction : comme on ne bâtit pas une maison sans plan, on n’écrit pas un texte (lettre, thèse, mémoire, résumé…) sans en avoir établi la structure."
-    ],
-    [
-     "Quels sont les trois procédés d’organisation du discours ? De quoi dépend le choix ?",
-     "Narratif (raconter), argumentatif (défendre une idée par des arguments), explicatif (expliquer). Le choix dépend du but de l’auteur, du destinataire et du message."
-    ],
-    [
-     "Quelles sont les trois parties de la dissertation et leur rôle ?",
-     "**Introduction** : présenter le sujet et formuler la problématique. **Développement** : exposer les arguments avec exemples et références. **Conclusion** : récapituler et répondre à la problématique."
-    ],
-    [
-     "Citez dans l’ordre les huit étapes de la méthode.",
-     "1 Comprendre le sujet, 2 Rechercher et collecter, 3 Formuler la problématique, 4 Planifier la structure, 5 Rédiger l’introduction, 6 Développer les arguments, 7 Rédiger la conclusion, 8 Réviser et corriger."
-    ],
-    [
-     "Que doit contenir l’introduction ?",
-     "Le sujet, le contexte du problème, la problématique ; elle doit susciter l’intérêt du lecteur et annoncer la structure."
-    ],
-    [
-     "Que doit faire la conclusion ?",
-     "Récapituler les points clés, répondre à la problématique et, si possible, ouvrir des perspectives ou inviter à la réflexion."
-    ],
-    [
-     "Quelle différence entre thèse et problématique ?",
-     "La **thèse** est l’idée principale défendue. La **problématique** est la question qui guide la réflexion, à laquelle la conclusion répond."
-    ],
-    [
-     "Que vérifie-t-on à l’étape de révision ?",
-     "La cohérence, la clarté et l’orthographe."
-    ],
-    [
-     "Citez les trois temps mnémotechniques des huit étapes.",
-     "Avant d’écrire (1 à 4), pendant (5 à 7), après (8)."
-    ],
-    [
-     "Citez les trois parties de la dissertation et un mot-clé pour chacune.",
-     "Introduction : sujet + problématique. Développement : arguments + exemples. Conclusion : récapitulation + réponse."
-    ],
-    [
-     "La conclusion répond-elle à la thèse ou à la problématique ?",
-     "À la problématique. La thèse est l’idée défendue."
-    ],
-    [
-     "Quels sont les trois temps du schéma général de la rédaction ?",
-     "Comprendre le sujet, planifier avant d’écrire, relire et réviser."
-    ],
-    [
-     "Que fait-on à l’étape de compréhension du sujet ?",
-     "On comprend puis on assimile le sujet, on collecte des informations et on fait une recherche préliminaire (lecture rapide, puis approfondie)."
-    ],
-    [
-     "Que décide-t-on à l’étape de planification, et dans quel ordre ?",
-     "D’abord on formule la problématique, ensuite on décide de l’ordre des idées principales."
-    ],
-    [
-     "Quels sont les « matériaux » de la rédaction ?",
-     "Les idées et les informations."
-    ],
-    [
-     "Pourquoi l’introduction est-elle « la clé » de la rédaction ?",
-     "Parce qu’elle présente le sujet, la problématique et la structure : elle annonce tout le texte."
-    ],
-    [
-     "Comment développe-t-on les arguments ?",
-     "De façon claire et logique, avec des exemples et des preuves."
-    ],
-    [
-     "Vrai ou faux : on peut rédiger d’abord et chercher un plan ensuite. Justifiez.",
-     "**Faux.** Une rédaction est une construction : on planifie avant d’écrire."
-    ],
-    [
-     "Reliez le schéma en trois temps aux huit étapes.",
-     "Temps 1 = étapes 1-2. Temps 2 = étapes 3-4. Rédaction (intro, arguments, conclusion) = étapes 5-7. Révision = étape 8."
-    ],
-    [
-     "Un étudiant écrit directement sans problématique. Quelles étapes a-t-il sautées et quel risque court-il ?",
-     "Les étapes 3 et 4 (problématique et plan). Risque : un texte sans fil conducteur, incohérent, qui ne répond à aucune question."
-    ]
-   ]
-  }
- ]
+  ]
 }

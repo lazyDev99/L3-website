@@ -1,0 +1,1283 @@
+{
+  "id": "seddiki-translation",
+  "cat": "translation",
+  "title": "English and Arabic",
+  "lang": "en",
+  "from": "en",
+  "to": "ar",
+  "prof": "Dr. Seddiki",
+  "lessons": [
+    {
+      "id": "s1",
+      "date": "Date TBC",
+      "title": "Translation methods and procedures",
+      "info": [
+        "Handout p. 1",
+        "Newmark and Vinay-Darbelnet"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "A **method** governs the **whole text**. A **procedure** (technique) solves a problem in a **word, phrase or sentence**.",
+                "Newmark (1988) lists **8 methods**, from source-language emphasis to target-language emphasis. **Semantic** and **communicative** best meet the goals of **accuracy and economy**.",
+                "Vinay and Darbelnet: **7 procedures** = **3 direct** + **4 oblique**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Newmark’s 8 methods",
+          "j": "Methods",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Emphasis",
+                "Method",
+                "What it does"
+              ],
+              "rows": [
+                [
+                  "Source language",
+                  "Word-for-word",
+                  "SL order kept, words rendered one by one."
+                ],
+                [
+                  "Source language",
+                  "Literal",
+                  "TL grammar used, words still translated singly."
+                ],
+                [
+                  "Source language",
+                  "Faithful",
+                  "Contextual meaning kept within TL grammatical limits."
+                ],
+                [
+                  "Source language",
+                  "Semantic",
+                  "Like faithful, with more attention to aesthetic value."
+                ],
+                [
+                  "Target language",
+                  "Adaptation",
+                  "The freest form: setting or culture may be changed."
+                ],
+                [
+                  "Target language",
+                  "Free",
+                  "Content kept, form largely changed."
+                ],
+                [
+                  "Target language",
+                  "Idiomatic",
+                  "Message kept, natural TL idioms preferred."
+                ],
+                [
+                  "Target language",
+                  "Communicative",
+                  "Contextual meaning made acceptable and clear to readers."
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "Source side: **W-L-F-S** (Word-for-word, Literal, Faithful, Semantic). Target side: **A-F-I-C** (Adaptation, Free, Idiomatic, Communicative). Newmark’s two best: **semantic** and **communicative**."
+            }
+          ]
+        },
+        {
+          "h": "Vinay and Darbelnet’s 7 procedures",
+          "j": "Procedures",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Procedure",
+                "Type",
+                "What you do",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Borrowing",
+                  "Direct",
+                  "Take the SL word",
+                  "radar → رادار"
+                ],
+                [
+                  "Calque",
+                  "Direct",
+                  "Translate the parts of an expression",
+                  "skyscraper → ناطحة سحاب"
+                ],
+                [
+                  "Literal translation",
+                  "Direct",
+                  "Direct transfer that is correct in the TL",
+                  "The student reads the book → يقرأ الطالب الكتاب"
+                ],
+                [
+                  "Transposition",
+                  "Oblique",
+                  "Change the word class",
+                  "after his arrival → بعد أن وصل"
+                ],
+                [
+                  "Modulation",
+                  "Oblique",
+                  "Change the point of view",
+                  "It is not difficult → إنه سهل"
+                ],
+                [
+                  "Equivalence",
+                  "Oblique",
+                  "Same situation, different wording",
+                  "Like father, like son → من شابه أباه فما ظلم"
+                ],
+                [
+                  "Adaptation",
+                  "Oblique",
+                  "Replace a cultural situation",
+                  "as welcome as the flowers in May → على الرحب والسعة"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "**B-C-L** = direct (stay close to the source). **T-M-E-A** = oblique (change the form). **T**ransposition changes the **T**ype of word."
+            },
+            {
+              "k": "tip",
+              "label": "Careful.",
+              "text": "Modulation and adaptation always depend on context. “It is not difficult” does not always mean “it is easy”."
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "No smoking."
+                ],
+                [
+                  "Weak or literal draft",
+                  "لا تدخين"
+                ],
+                [
+                  "Improved version",
+                  "ممنوع التدخين"
+                ],
+                [
+                  "Why",
+                  "Both are understandable. ممنوع التدخين is the conventional wording on signs: an example of **equivalence**."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "Method or procedure: what is the difference?",
+          "A method governs the whole text. A procedure (technique) solves a problem in a particular word, phrase or sentence."
+        ],
+        [
+          "Name Newmark’s eight methods.",
+          "Source emphasis: word-for-word, literal, faithful, semantic. Target emphasis: adaptation, free, idiomatic, communicative."
+        ],
+        [
+          "Which two methods does Newmark prefer, and why?",
+          "Semantic and communicative: they best meet the goals of accuracy and economy."
+        ],
+        [
+          "Which procedures are direct, which are oblique?",
+          "Direct: borrowing, calque, literal translation. Oblique: transposition, modulation, equivalence, adaptation."
+        ],
+        [
+          "Define transposition and modulation, with an example each.",
+          "Transposition = changing word class (after his arrival → بعد أن وصل). Modulation = changing point of view (It is not difficult → إنه سهل)."
+        ],
+        [
+          "What is a calque? Give an example.",
+          "Translating the parts of an expression: skyscraper → ناطحة سحاب."
+        ],
+        [
+          "Give an example of equivalence and one of adaptation.",
+          "Equivalence: Like father, like son → من شابه أباه فما ظلم. Adaptation: as welcome as the flowers in May → على الرحب والسعة."
+        ],
+        [
+          "Why translate “No smoking” as ممنوع التدخين?",
+          "It is the conventional wording on signs (equivalence), not a literal rendering."
+        ]
+      ]
+    },
+    {
+      "id": "s2",
+      "date": "Date TBC",
+      "title": "The question of equivalence",
+      "info": [
+        "Handout p. 2",
+        "Nida, Koller, Baker"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "**Equivalence** = the relationship that lets a target text count as a translation of a source text. It is **rarely complete**: the translator **ranks what matters most**.",
+                "**Nida**: formal vs dynamic (functional) equivalence.",
+                "**Koller**: 5 types. **Baker**: 5 levels, from the bottom up."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "The test question",
+          "j": "Question",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Is the Arabic meal wish the same as “Enjoy your meal”? When is each one said? The two are **not identical word for word**, yet they do the **same job in the same situation**. That is the idea of equivalence."
+            }
+          ]
+        },
+        {
+          "h": "Nida: formal and dynamic",
+          "j": "Nida",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Type",
+                "Concentrates on"
+              ],
+              "rows": [
+                [
+                  "Formal equivalence",
+                  "The **form and content** of the source message."
+                ],
+                [
+                  "Dynamic equivalence (later: functional)",
+                  "Making the relationship between **target readers and message** resemble the one between **original readers and the original**."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Koller’s five types",
+          "j": "Koller",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Type",
+                "Concerned with"
+              ],
+              "rows": [
+                [
+                  "Denotative",
+                  "The things and facts referred to"
+                ],
+                [
+                  "Connotative",
+                  "Associations, register, style"
+                ],
+                [
+                  "Text-normative",
+                  "Conventions of the text type"
+                ],
+                [
+                  "Pragmatic",
+                  "The effect on the receiver"
+                ],
+                [
+                  "Formal",
+                  "Aesthetic and formal features"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "**D-C-T-P-F**: Denotative, Connotative, Text-normative, Pragmatic, Formal."
+            }
+          ]
+        },
+        {
+          "h": "Baker’s levels",
+          "j": "Baker",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Mona Baker organises equivalence problems **from the bottom up**:"
+            },
+            {
+              "k": "ol",
+              "items": [
+                "**Word** level",
+                "**Above word** level",
+                "**Grammatical** equivalence",
+                "**Textual** equivalence",
+                "**Pragmatic** equivalence"
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "Small to large: **W**ord → **A**bove word → **G**rammar → **T**ext → **P**ragmatics."
+            }
+          ]
+        },
+        {
+          "h": "Connotation in practice",
+          "j": "Connotation",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Word",
+                "Near-synonym",
+                "Difference"
+              ],
+              "rows": [
+                [
+                  "slim (رشيق)",
+                  "skinny (هزيل)",
+                  "positive / often negative"
+                ],
+                [
+                  "firm (حازم)",
+                  "stubborn (عنيد)",
+                  "approving / disapproving"
+                ],
+                [
+                  "توفّي",
+                  "هلك",
+                  "neutral / usually pejorative in modern usage"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Key idea.",
+              "text": "Near-synonyms share denotation but differ in **connotation**: always check the attitude, not only the meaning."
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "Yours faithfully,"
+                ],
+                [
+                  "Weak or literal draft",
+                  "لك بإخلاص،"
+                ],
+                [
+                  "Improved version",
+                  "وتفضلوا بقبول فائق الاحترام والتقدير،"
+                ],
+                [
+                  "Why",
+                  "The priority is **text-normative** equivalence: Arabic formal letters have their own closing formulas."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "What is equivalence?",
+          "The relationship that allows a target text to count as a translation of a source text. It is rarely complete; the translator ranks what matters most."
+        ],
+        [
+          "Formal vs dynamic equivalence (Nida)?",
+          "Formal: concentrates on form and content of the source message. Dynamic (functional): target readers relate to the message as the original readers did."
+        ],
+        [
+          "List Koller’s five types.",
+          "Denotative, connotative, text-normative, pragmatic, formal."
+        ],
+        [
+          "What does each Koller type concern?",
+          "Facts; associations/register/style; text-type conventions; effect on the receiver; aesthetic and formal features."
+        ],
+        [
+          "List Baker’s levels from the bottom.",
+          "Word, above word, grammatical, textual, pragmatic."
+        ],
+        [
+          "Give two near-synonym pairs with different connotations.",
+          "slim / skinny (positive / negative); firm / stubborn (approving / disapproving). In Arabic: توفّي (neutral) / هلك (usually pejorative)."
+        ],
+        [
+          "Why is “Yours faithfully” not rendered لك بإخلاص؟",
+          "Text-normative equivalence: Arabic formal letters use their own closing formulas (وتفضلوا بقبول فائق الاحترام والتقدير)."
+        ]
+      ]
+    },
+    {
+      "id": "s3",
+      "date": "Date TBC",
+      "title": "Lexical problems: non-equivalence and collocation",
+      "info": [
+        "Handout p. 3",
+        "Baker (2018), chs. 2–3"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "A word often has **no ready equivalent**: choose a **strategy** by the type of problem.",
+                "A **collocation** is the habitual company a word keeps. A translation can be **grammatical yet sound foreign** if the collocations are wrong.",
+                "Beware of **false friends**: words that look or sound alike but differ."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Opening question",
+          "j": "Question",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Complete each verb with a noun: **ارتكب**, **أبرم**; **commit**, **pay**. The verbs cannot be swapped because each one **collocates** only with certain nouns: ارتكب جريمة, أبرم عقدًا; commit a crime, pay attention."
+            }
+          ]
+        },
+        {
+          "h": "Why no ready equivalent?",
+          "j": "Non-equivalence",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Problem",
+                "Example",
+                "Possible strategy"
+              ],
+              "rows": [
+                [
+                  "Culture-specific concept",
+                  "سحور",
+                  "Borrowing plus explanation: suhoor, the pre-dawn meal"
+                ],
+                [
+                  "Concept not lexicalised in the TL",
+                  "jet lag",
+                  "Established Arabic paraphrase: اضطراب الرحلات الجوية الطويلة"
+                ],
+                [
+                  "Different semantic division",
+                  "عم / خال",
+                  "uncle, specifying paternal or maternal only if relevant"
+                ],
+                [
+                  "More specific SL word",
+                  "stroll",
+                  "Verb plus adverbial: يتمشى على مهل"
+                ],
+                [
+                  "Different expressive meaning",
+                  "regime",
+                  "نظام (neutral) or a marked term, according to context"
+                ]
+              ]
+            },
+            {
+              "k": "p",
+              "text": "**Baker’s common strategies (7):** a more general word · a more neutral word · cultural substitution · a loan word with explanation · paraphrase · omission · illustration."
+            }
+          ]
+        },
+        {
+          "h": "Collocations",
+          "j": "Collocations",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "English",
+                "Natural Arabic",
+                "Avoid"
+              ],
+              "rows": [
+                [
+                  "make a decision",
+                  "يتخذ قرارًا",
+                  "يصنع قرارًا (in everyday use)"
+                ],
+                [
+                  "pay attention",
+                  "ينتبه / يولي اهتمامًا",
+                  "يدفع انتباهًا"
+                ],
+                [
+                  "heavy rain",
+                  "أمطار غزيرة",
+                  "أمطار ثقيلة"
+                ],
+                [
+                  "strong tea",
+                  "شاي ثقيل",
+                  "شاي قوي (in many varieties)"
+                ],
+                [
+                  "commit a crime",
+                  "يرتكب جريمة",
+                  "يلتزم جريمة"
+                ],
+                [
+                  "sign a contract / conclude a treaty",
+                  "يوقع عقدًا / يبرم معاهدة",
+                  "—"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Rule.",
+              "text": "Translate each collocation **as a unit**, never word by word."
+            }
+          ]
+        },
+        {
+          "h": "False friends",
+          "j": "False friends",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "English",
+                "Use",
+                "Do not use"
+              ],
+              "rows": [
+                [
+                  "actually",
+                  "في الواقع",
+                  "حاليًا (false friend for speakers influenced by French *actuellement*)"
+                ],
+                [
+                  "eventually",
+                  "في نهاية المطاف",
+                  "—"
+                ],
+                [
+                  "sensible",
+                  "عاقل / معقول",
+                  "حساس (= sensitive)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "The minister paid a visit to the flood-stricken areas after heavy rain."
+                ],
+                [
+                  "Weak or literal draft",
+                  "دفع الوزير زيارة إلى المناطق المضرورة بالفيضان بعد مطر ثقيل"
+                ],
+                [
+                  "Improved version",
+                  "قام الوزير بزيارة إلى المناطق المتضررة من الفيضانات إثر أمطار غزيرة"
+                ],
+                [
+                  "Why",
+                  "Each collocation is translated as a unit. أدى الوزير زيارة is also found in some regional media styles."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "Why can ارتكب / أبرم / commit / pay not be swapped?",
+          "Each verb collocates only with certain nouns (collocation)."
+        ],
+        [
+          "Give the five non-equivalence problems and a strategy for each.",
+          "Culture-specific (borrow + explain); not lexicalised (paraphrase); different semantic division (uncle, specify only if relevant); more specific SL word (verb + adverbial); different expressive meaning (neutral or marked term)."
+        ],
+        [
+          "List Baker’s common strategies.",
+          "More general word, more neutral word, cultural substitution, loan word with explanation, paraphrase, omission, illustration."
+        ],
+        [
+          "What is a collocation?",
+          "The habitual company a word keeps. A translation can be grammatical and still sound foreign if collocations are wrong."
+        ],
+        [
+          "Translate: heavy rain, strong tea, commit a crime.",
+          "أمطار غزيرة, شاي ثقيل, يرتكب جريمة."
+        ],
+        [
+          "Which verb for “make a decision” and “pay attention”?",
+          "يتخذ قرارًا; ينتبه / يولي اهتمامًا."
+        ],
+        [
+          "Translate actually, eventually, sensible.",
+          "في الواقع (not حاليًا); في نهاية المطاف; عاقل / معقول (not حساس)."
+        ]
+      ]
+    },
+    {
+      "id": "s4",
+      "date": "Date TBC",
+      "title": "Idioms, proverbs and figurative language",
+      "info": [
+        "Handout p. 4",
+        "Baker’s strategies"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "An **idiom** is a relatively fixed expression whose meaning **cannot be fully predicted from its parts**. Order of work: **recognise** it, **interpret** it, then **render** it.",
+                "Baker’s strategies for idioms, from closest to freest: **same meaning and form**, **same meaning different form**, **borrow the image**, **paraphrase**, **omission**.",
+                "For **metaphor**: **keep** the image, **replace** it, or **convert** it to plain sense."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "The test question",
+          "j": "Question",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "A word-for-word version of “it’s raining cats and dogs” would puzzle an Arabic reader, because the **literal image** has no meaning in Arabic. The idiom must be **recognised and interpreted first**."
+            }
+          ]
+        },
+        {
+          "h": "Strategies for idioms (after Baker)",
+          "j": "Strategies",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Strategy",
+                "English",
+                "Arabic"
+              ],
+              "rows": [
+                [
+                  "Similar meaning and form",
+                  "play with fire",
+                  "يلعب بالنار"
+                ],
+                [
+                  "Similar meaning, different form",
+                  "carry coals to Newcastle",
+                  "كناقل التمر إلى هجر"
+                ],
+                [
+                  "Borrowing the SL image",
+                  "crocodile tears (now established)",
+                  "دموع التماسيح"
+                ],
+                [
+                  "Paraphrase",
+                  "spill the beans",
+                  "يفشي السر"
+                ],
+                [
+                  "Omission",
+                  "—",
+                  "Only when no acceptable option exists and the meaning is not essential"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Compensation.",
+              "text": "Recover a lost stylistic effect **elsewhere in the text**."
+            }
+          ]
+        },
+        {
+          "h": "Proverbs",
+          "j": "Proverbs",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Arabic",
+                "English equivalent"
+              ],
+              "rows": [
+                [
+                  "الوقاية خير من العلاج",
+                  "Prevention is better than cure."
+                ],
+                [
+                  "عصفور في اليد خير من عشرة على الشجرة",
+                  "A bird in the hand is worth two in the bush."
+                ],
+                [
+                  "ربّ ضارة نافعة",
+                  "Every cloud has a silver lining."
+                ],
+                [
+                  "من جدّ وجد",
+                  "Where there’s a will, there’s a way (approximate)."
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Metaphor: three options",
+          "j": "Metaphor",
+          "blocks": [
+            {
+              "k": "ol",
+              "items": [
+                "**Keep** the image.",
+                "**Replace** it with a TL image.",
+                "**Convert** it into plain sense."
+              ]
+            },
+            {
+              "k": "p",
+              "text": "Choose by **frequency, register, text type**, and whether **later sentences extend the image**."
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "**K-R-C**: Keep, Replace, Convert."
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "After months of silence, the manager finally spilled the beans."
+                ],
+                [
+                  "Weak or literal draft",
+                  "بعد أشهر من الصمت، سكب المدير الفاصوليا أخيرًا"
+                ],
+                [
+                  "Improved version",
+                  "بعد أشهر من الصمت، أفشى المدير السر أخيرًا"
+                ],
+                [
+                  "Why",
+                  "Arabic has no matching image here, so **paraphrase** protects the meaning."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "What is an idiom?",
+          "A relatively fixed expression whose meaning cannot be fully predicted from its parts."
+        ],
+        [
+          "What must the translator do first?",
+          "Recognise the idiom, then interpret it, then render it."
+        ],
+        [
+          "List Baker’s strategies in order.",
+          "Similar meaning and form; similar meaning, different form; borrowing the image; paraphrase; omission."
+        ],
+        [
+          "Give an example for each of the first three.",
+          "play with fire → يلعب بالنار; carry coals to Newcastle → كناقل التمر إلى هجر; crocodile tears → دموع التماسيح."
+        ],
+        [
+          "When is omission acceptable?",
+          "Only when no acceptable option exists and the meaning is not essential."
+        ],
+        [
+          "What is compensation?",
+          "Recovering a lost stylistic effect elsewhere in the text."
+        ],
+        [
+          "What are the three options for metaphor?",
+          "Keep the image, replace it with a TL image, or convert it into plain sense."
+        ],
+        [
+          "Why paraphrase “spill the beans”?",
+          "Arabic has no matching image there, so paraphrase (أفشى السر) protects the meaning."
+        ]
+      ]
+    },
+    {
+      "id": "s5",
+      "date": "Date TBC",
+      "title": "Grammatical problems I: tense, aspect and sentence structure",
+      "info": [
+        "Handout p. 5",
+        "Dickins et al. (2017); Baker (2018)"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "English marks **many time and aspect distinctions** in the verb phrase. Arabic combines **two basic verb forms** (past, present) with **particles, auxiliaries, adverbials and context**.",
+                "These are **tendencies, not automatic rules**: **context decides**.",
+                "Word order: English is **SVO**; Arabic allows **verbal** (often **VSO**) and **nominal** sentences. Noun strings: **read from the head, at the end**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "The test question",
+          "j": "Question",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Translate “I have lived here for ten years.” Does your Arabic show that you **still live there**? (Use a form such as منذ + present: أعيش هنا منذ عشر سنوات.)"
+            }
+          ]
+        },
+        {
+          "h": "Tense and aspect: typical Arabic renderings",
+          "j": "Tense",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "English",
+                "Typical Arabic rendering",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "Simple present (habit)",
+                  "Present",
+                  "يدرس كل مساء"
+                ],
+                [
+                  "Present continuous",
+                  "Present (+ الآن)",
+                  "يكتب الآن"
+                ],
+                [
+                  "Present perfect (result)",
+                  "قد + past",
+                  "قد وصل القطار"
+                ],
+                [
+                  "Present perfect continuous",
+                  "ما زال / منذ + present",
+                  "أعيش هنا منذ عشر سنوات"
+                ],
+                [
+                  "Past continuous",
+                  "كان + present",
+                  "كان يقرأ"
+                ],
+                [
+                  "Past perfect",
+                  "كان قد + past",
+                  "كان قد غادر"
+                ],
+                [
+                  "Future",
+                  "سـ / سوف + present",
+                  "سيسافر غدًا"
+                ],
+                [
+                  "Future perfect",
+                  "سيكون قد + past",
+                  "سيكون قد أنهى عمله"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Reminder.",
+              "text": "Tendencies only. **Context decides.** Arabic often shows duration with **words** (منذ, لمدة) rather than a tense."
+            }
+          ]
+        },
+        {
+          "h": "Word order",
+          "j": "Word order",
+          "blocks": [
+            {
+              "k": "ul",
+              "items": [
+                "English favours **Subject–Verb–Object**.",
+                "Arabic allows both the **verbal sentence** (often **Verb–Subject–Object**) and the **nominal sentence**.",
+                "A verbal sentence is a frequent **unmarked choice** in narrative and news.",
+                "A nominal sentence may **foreground the topic**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Noun strings",
+          "j": "Noun strings",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "Read English noun strings **from the head, usually at the end**, and rebuild in Arabic with idāfa."
+            },
+            {
+              "k": "tbl",
+              "head": [
+                "English",
+                "Arabic"
+              ],
+              "rows": [
+                [
+                  "water resource management policy",
+                  "سياسة إدارة الموارد المائية"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "How.",
+              "text": "Head = **policy** → then **management** → then **water resources**."
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "The committee had been studying the proposal for two weeks when the funding was cut."
+                ],
+                [
+                  "Weak or literal draft",
+                  "(a copy of the English tense chain)"
+                ],
+                [
+                  "Improved version",
+                  "كانت اللجنة تدرس المقترح منذ أسبوعين عندما قُطع التمويل"
+                ],
+                [
+                  "Why",
+                  "Arabic expresses **duration lexically** (منذ أسبوعين) instead of a dedicated tense."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "Does “I have lived here for ten years” show you still live there in Arabic?",
+          "Yes, if you use a present form with منذ: أعيش هنا منذ عشر سنوات."
+        ],
+        [
+          "How does Arabic render English tense and aspect?",
+          "By combining its two basic verb forms with particles, auxiliaries, adverbials and context."
+        ],
+        [
+          "Give the Arabic form for present perfect and past perfect.",
+          "قد + past; كان قد + past."
+        ],
+        [
+          "Past continuous and future?",
+          "كان + present; سـ / سوف + present."
+        ],
+        [
+          "Are these rules?",
+          "No: tendencies. Context decides."
+        ],
+        [
+          "Which word orders does Arabic allow?",
+          "Verbal (often VSO) and nominal. The verbal sentence is a frequent unmarked choice in narrative and news."
+        ],
+        [
+          "How do you read an English noun string?",
+          "From the head, usually at the end: water resource management policy → سياسة إدارة الموارد المائية."
+        ]
+      ]
+    },
+    {
+      "id": "s6",
+      "date": "Date TBC",
+      "title": "Grammatical problems II: voice, modality, gender and number",
+      "info": [
+        "Handout p. 6",
+        "Baker (2018), ch. 4; Dickins et al. (2017)"
+      ],
+      "note": "Summary of the handout, to check against Dr Seddiki’s lecture",
+      "sections": [
+        {
+          "h": "Essentials",
+          "j": "Essentials",
+          "blocks": [
+            {
+              "k": "sum",
+              "items": [
+                "**Passive**: four Arabic options. When English names the agent with **“by”**, an **Arabic active** sentence is often clearest. Avoid the calque **من قِبل**.",
+                "**Modality**: match the **strength** (obligation, recommendation, permission, possibility, deduction, unfulfilled duty).",
+                "**Gender and number**: Arabic marks gender widely and has a **dual**. When English is open, **look for clues, ask the client or rephrase**."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "The test question",
+          "j": "Question",
+          "blocks": [
+            {
+              "k": "p",
+              "text": "“The doctor said the results were ready.” Is the doctor a man or a woman? Arabic **forces you to decide** (قال الطبيب / قالت الطبيبة)."
+            }
+          ]
+        },
+        {
+          "h": "The passive: four options",
+          "j": "Passive",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Option",
+                "English",
+                "Arabic"
+              ],
+              "rows": [
+                [
+                  "Arabic passive",
+                  "The thief was arrested.",
+                  "قُبض على اللص"
+                ],
+                [
+                  "تمّ + verbal noun (use sparingly)",
+                  "The agreement was signed.",
+                  "تمّ توقيع الاتفاقية"
+                ],
+                [
+                  "Active with known agent",
+                  "The law was passed by parliament.",
+                  "أقرّ البرلمان القانون"
+                ],
+                [
+                  "Reflexive-type verb form",
+                  "The glass broke / was broken.",
+                  "انكسر الزجاج"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Rule.",
+              "text": "With an agent (“by”), prefer the **active**. Style guides discourage the calque **من قِبل**."
+            }
+          ]
+        },
+        {
+          "h": "Modality",
+          "j": "Modality",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "English",
+                "Strength",
+                "Arabic"
+              ],
+              "rows": [
+                [
+                  "must / shall (legal duty)",
+                  "Obligation",
+                  "يجب أن / يتعين على / يلتزم"
+                ],
+                [
+                  "should",
+                  "Recommendation",
+                  "ينبغي أن"
+                ],
+                [
+                  "may (permission)",
+                  "Permission",
+                  "يجوز / يحق لـ"
+                ],
+                [
+                  "may, might (possibility)",
+                  "Possibility",
+                  "قد / ربما / من المحتمل أن"
+                ],
+                [
+                  "must have + past participle",
+                  "Deduction",
+                  "لا بد أنه قد"
+                ],
+                [
+                  "should have + past participle",
+                  "Unfulfilled duty",
+                  "كان ينبغي أن"
+                ]
+              ]
+            },
+            {
+              "k": "tip",
+              "label": "Memory aid.",
+              "text": "Ladder of strength: **obligation → recommendation → permission → possibility**. Past forms: **must have** = deduction, **should have** = unfulfilled duty."
+            }
+          ]
+        },
+        {
+          "h": "Gender and number",
+          "j": "Gender",
+          "blocks": [
+            {
+              "k": "ul",
+              "items": [
+                "Arabic marks **gender** widely and has a **dual**.",
+                "English often **leaves gender open**.",
+                "If the text gives no clue: **ask the client or rephrase**; look for clues in the wider text.",
+                "**Non-human plurals** usually take **feminine singular** agreement in Standard Arabic: الكتبُ الجديدةُ."
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Worked example",
+          "j": "Practice",
+          "blocks": [
+            {
+              "k": "tbl",
+              "head": [
+                "Step",
+                "Text"
+              ],
+              "rows": [
+                [
+                  "Source (EN→AR)",
+                  "Applications may be rejected if the documents are not submitted by candidates on time."
+                ],
+                [
+                  "Weak or literal draft",
+                  "الطلبات ربما تُرفض إذا الوثائق لم تُقدّم من قبل المرشحين على الوقت"
+                ],
+                [
+                  "Improved version",
+                  "قد تُرفض الطلبات إذا لم يقدّم المرشحون الوثائق في الآجال المحددة"
+                ],
+                [
+                  "Why",
+                  "“May” expresses **possibility** here (قد). The second passive becomes **active** because the agent is known."
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "qa": [
+        [
+          "What does Arabic force you to decide in “The doctor said…”?",
+          "Whether the doctor is a man or a woman (gender)."
+        ],
+        [
+          "Name the four ways to render the passive.",
+          "Arabic passive; تمّ + verbal noun (sparingly); active with known agent; reflexive-type verb form."
+        ],
+        [
+          "What do you do when English names the agent with “by”?",
+          "Often use an Arabic active sentence. Avoid the calque من قِبل."
+        ],
+        [
+          "Give the Arabic for must, should, may (permission), may (possibility).",
+          "يجب أن; ينبغي أن; يجوز / يحق لـ; قد / ربما / من المحتمل أن."
+        ],
+        [
+          "Which modal expresses deduction and which unfulfilled duty?",
+          "must have + participle = deduction (لا بد أنه قد); should have + participle = unfulfilled duty (كان ينبغي أن)."
+        ],
+        [
+          "What if English leaves gender open?",
+          "Look for clues in the wider text; if none, ask the client or rephrase."
+        ],
+        [
+          "How do non-human plurals agree in Standard Arabic?",
+          "With feminine singular: الكتبُ الجديدةُ."
+        ]
+      ]
+    }
+  ]
+}
