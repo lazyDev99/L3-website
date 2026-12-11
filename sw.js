@@ -1,16 +1,16 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v1';
+const CACHE='booth-v2';
 const ASSETS=[
   './',
   './index.html',
-  './style.css?v=11',
+  './style.css?v=12',
   './vanish.css?v=5',
   './content/bundle.js?v=11',
   './voice.js?v=1',
   './vanish.js?v=9',
-  './app.js?v=13',
-  './i18n.js?v=10'
+  './app.js?v=14',
+  './i18n.js?v=11'
 ];
 
 self.addEventListener('install',e=>{
@@ -29,6 +29,14 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(e.request.method!=='GET'||url.origin!==location.origin)return;
+  if(e.request.mode==='navigate'){
+    // The page itself: always try the network first so updates show up on the next open.
+    e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{
+      if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c))}
+      return r;
+    }).catch(()=>caches.match('./index.html').then(r=>r||caches.match('./'))));
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(cached=>{
       const fetchPromise=fetch(e.request).then(resp=>{

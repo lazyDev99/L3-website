@@ -4,6 +4,11 @@
 (function(){
 'use strict';
 const FR={
+'Open it in your main browser':'Ouvrez-le dans votre navigateur principal',
+'We strongly recommend opening The Booth in your phone’s main browser (Chrome or Safari), not inside Messenger or Facebook.':'Nous recommandons fortement d’ouvrir The Booth dans le navigateur principal de votre téléphone (Chrome ou Safari), et non dans Messenger ou Facebook.',
+'Links opened from Messenger or Facebook show up in a small built-in browser, where audio, downloads and saving often break, and offline mode may not work. To switch, tap ⋮ or •••, then Open in browser.':'Les liens ouverts depuis Messenger ou Facebook s’affichent dans un petit navigateur intégré, où l’audio, les téléchargements et la sauvegarde échouent souvent, et où le mode hors ligne peut ne pas fonctionner. Pour changer, touchez ⋮ ou •••, puis Ouvrir dans le navigateur.',
+'Add it to your home screen (optional)':'Ajoutez-le à votre écran d’accueil (facultatif)',
+'If you like, you can put The Booth on your home screen so it opens in one tap, without the browser bar. Do this from your main browser, not from Messenger.':'Si vous le souhaitez, vous pouvez ajouter The Booth à votre écran d’accueil pour l’ouvrir en un geste, sans la barre du navigateur. Faites-le depuis votre navigateur principal, pas depuis Messenger.',
 'Why are keywords and translations hidden?':'Pourquoi les mots-clés et les traductions sont-ils cachés ?',
 'Reading a translation feels like learning, but it is easy to recognise something and still not be able to produce it. Trying to recall the answer first, even if you get it wrong, helps you remember far better than re-reading. Researchers call this the testing effect (Roediger and Karpicke, 2006).':'Lire une traduction donne l’impression d’apprendre, mais on peut reconnaître quelque chose sans être capable de le produire. Essayer de retrouver la réponse d’abord, même en se trompant, aide bien plus à retenir que relire. Les chercheurs appellent cela l’effet de test (Roediger et Karpicke, 2006).',
 'So the translation and the keywords start blurred or hidden. Try to translate or remember first, then tap to check. If you would rather just read, the Reveal all button shows everything at once.':'C’est pourquoi la traduction et les mots-clés sont d’abord floutés ou cachés. Essayez de traduire ou de vous rappeler d’abord, puis touchez pour vérifier. Si vous préférez simplement lire, le bouton Tout révéler affiche tout d’un coup.',
@@ -16,16 +21,12 @@ const FR={
 'Short answers to the things people ask most.':'Des réponses courtes aux questions les plus fréquentes.',
 'Found a mistake or have an idea?':'Une erreur ou une idée ?',
 'Open the Feedback page':'Ouvrir la page de retours',
-'Use it like an app':'Utiliser le site comme une application',
-'Put The Booth on your home screen and it opens in one tap, without the browser bar.':'Ajoutez The Booth à votre écran d’accueil : il s’ouvre en un geste, sans la barre du navigateur.',
 'Android (Chrome): tap ⋮, then Add to Home screen.':'Android (Chrome) : touchez ⋮, puis Ajouter à l’écran d’accueil.',
 'iPhone (Safari): tap the Share button, then Add to Home Screen.':'iPhone (Safari) : touchez le bouton Partager, puis Sur l’écran d’accueil.',
 'Does it work without internet?':'Fonctionne-t-il sans internet ?',
 'Mostly, yes. The first time you open the site with internet, your phone saves the lessons and texts by itself. There is nothing to download or install. After that, they open even with no connection.':'En grande partie, oui. La première fois que vous ouvrez le site avec internet, votre téléphone enregistre tout seul les leçons et les textes. Il n’y a rien à télécharger ni à installer. Ensuite, ils s’ouvrent même sans connexion.',
 'Audio files and read-aloud voices may still need internet.':'Les fichiers audio et les voix de lecture peuvent encore nécessiter internet.',
 'Updates arrive by themselves too: when you open the site with internet, it refreshes in the background. If something looks outdated, close the site completely and open it again.':'Les mises à jour arrivent aussi toutes seules : quand vous ouvrez le site avec internet, il se met à jour en arrière-plan. Si quelque chose semble ancien, fermez complètement le site et rouvrez-le.',
-'Open it in your real browser':'Ouvrez-le dans votre vrai navigateur',
-'Links opened from Messenger or Facebook show up in a small built-in browser, where audio, downloads and saving often break. Tap ⋮ or •••, then Open in browser. Offline mode also works best from a real browser.':'Les liens ouverts depuis Messenger ou Facebook s’affichent dans un petit navigateur intégré, où l’audio, les téléchargements et la sauvegarde échouent souvent. Touchez ⋮ ou •••, puis Ouvrir dans le navigateur. Le mode hors ligne fonctionne aussi mieux depuis un vrai navigateur.',
 'Your progress stays on your phone':'Votre progression reste sur votre téléphone',
 'Lessons you mark as done, your timings and the text you type are saved on this device only. They do not follow you to another phone or browser, and they disappear if you clear your browser data or use a private tab.':'Les leçons que vous marquez comme terminées, vos temps et le texte que vous saisissez sont enregistrés uniquement sur cet appareil. Ils ne vous suivent pas sur un autre téléphone ou navigateur, et ils disparaissent si vous effacez les données du navigateur ou utilisez un onglet privé.',
 'Listening in a lesson':'Écouter dans une leçon',
