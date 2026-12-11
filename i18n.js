@@ -4,6 +4,34 @@
 (function(){
 'use strict';
 const FR={
+'Why are keywords and translations hidden?':'Pourquoi les mots-clés et les traductions sont-ils cachés ?',
+'Reading a translation feels like learning, but it is easy to recognise something and still not be able to produce it. Trying to recall the answer first, even if you get it wrong, helps you remember far better than re-reading. Researchers call this the testing effect (Roediger and Karpicke, 2006).':'Lire une traduction donne l’impression d’apprendre, mais on peut reconnaître quelque chose sans être capable de le produire. Essayer de retrouver la réponse d’abord, même en se trompant, aide bien plus à retenir que relire. Les chercheurs appellent cela l’effet de test (Roediger et Karpicke, 2006).',
+'So the translation and the keywords start blurred or hidden. Try to translate or remember first, then tap to check. If you would rather just read, the Reveal all button shows everything at once.':'C’est pourquoi la traduction et les mots-clés sont d’abord floutés ou cachés. Essayez de traduire ou de vous rappeler d’abord, puis touchez pour vérifier. Si vous préférez simplement lire, le bouton Tout révéler affiche tout d’un coup.',
+'Which layout should I use?':'Quelle disposition choisir ?',
+'In translation lessons, the Layout buttons above the text change how the source and the translation are arranged. The site remembers your choice.':'Dans les leçons de traduction, les boutons Disposition au-dessus du texte changent la façon dont le texte source et la traduction sont organisés. Le site se souvient de votre choix.',
+'Side by side: the source and its translation sit next to each other, paragraph by paragraph. Good for comparing how each language expresses the same idea.':'Côte à côte : le texte source et sa traduction sont l’un à côté de l’autre, paragraphe par paragraphe. Pratique pour comparer comment chaque langue exprime la même idée.',
+'Paired: each source paragraph is followed by its translation underneath. Easier to read on a narrow phone screen, where two columns get tight.':'Par paires : chaque paragraphe source est suivi de sa traduction juste en dessous. Plus facile à lire sur un écran de téléphone étroit, où deux colonnes sont à l’étroit.',
+'Separate: the source text comes alone, with a box where you write your own translation first (it is saved on your phone). The translation is further down. Best for real practice.':'Séparé : le texte source est seul, avec une zone où vous écrivez d’abord votre propre traduction (elle est enregistrée sur votre téléphone). La traduction se trouve plus bas. Idéal pour s’entraîner vraiment.',
+'Help':'Aide',
+'Short answers to the things people ask most.':'Des réponses courtes aux questions les plus fréquentes.',
+'Found a mistake or have an idea?':'Une erreur ou une idée ?',
+'Open the Feedback page':'Ouvrir la page de retours',
+'Use it like an app':'Utiliser le site comme une application',
+'Put The Booth on your home screen and it opens in one tap, without the browser bar.':'Ajoutez The Booth à votre écran d’accueil : il s’ouvre en un geste, sans la barre du navigateur.',
+'Android (Chrome): tap ⋮, then Add to Home screen.':'Android (Chrome) : touchez ⋮, puis Ajouter à l’écran d’accueil.',
+'iPhone (Safari): tap the Share button, then Add to Home Screen.':'iPhone (Safari) : touchez le bouton Partager, puis Sur l’écran d’accueil.',
+'Does it work without internet?':'Fonctionne-t-il sans internet ?',
+'Mostly, yes. The first time you open the site with internet, your phone saves the lessons and texts by itself. There is nothing to download or install. After that, they open even with no connection.':'En grande partie, oui. La première fois que vous ouvrez le site avec internet, votre téléphone enregistre tout seul les leçons et les textes. Il n’y a rien à télécharger ni à installer. Ensuite, ils s’ouvrent même sans connexion.',
+'Audio files and read-aloud voices may still need internet.':'Les fichiers audio et les voix de lecture peuvent encore nécessiter internet.',
+'Updates arrive by themselves too: when you open the site with internet, it refreshes in the background. If something looks outdated, close the site completely and open it again.':'Les mises à jour arrivent aussi toutes seules : quand vous ouvrez le site avec internet, il se met à jour en arrière-plan. Si quelque chose semble ancien, fermez complètement le site et rouvrez-le.',
+'Open it in your real browser':'Ouvrez-le dans votre vrai navigateur',
+'Links opened from Messenger or Facebook show up in a small built-in browser, where audio, downloads and saving often break. Tap ⋮ or •••, then Open in browser. Offline mode also works best from a real browser.':'Les liens ouverts depuis Messenger ou Facebook s’affichent dans un petit navigateur intégré, où l’audio, les téléchargements et la sauvegarde échouent souvent. Touchez ⋮ ou •••, puis Ouvrir dans le navigateur. Le mode hors ligne fonctionne aussi mieux depuis un vrai navigateur.',
+'Your progress stays on your phone':'Votre progression reste sur votre téléphone',
+'Lessons you mark as done, your timings and the text you type are saved on this device only. They do not follow you to another phone or browser, and they disappear if you clear your browser data or use a private tab.':'Les leçons que vous marquez comme terminées, vos temps et le texte que vous saisissez sont enregistrés uniquement sur cet appareil. Ils ne vous suivent pas sur un autre téléphone ou navigateur, et ils disparaissent si vous effacez les données du navigateur ou utilisez un onglet privé.',
+'Listening in a lesson':'Écouter dans une leçon',
+'Press play to listen. You can change the speed and the voice. If you hear no voice at all, try Chrome or Safari.':'Appuyez sur lecture pour écouter. Vous pouvez changer la vitesse et la voix. Si vous n’entendez aucune voix, essayez Chrome ou Safari.',
+'Two different languages':'Deux langues différentes',
+'EN | FR at the top changes the menus and buttons. Some lessons also let you pick a study language (English or Arabic) for the texts you read.':'EN | FR en haut change les menus et les boutons. Certaines leçons permettent aussi de choisir une langue d’étude (anglais ou arabe) pour les textes que vous lisez.',
 /* header, home, categories */
 'Translation':'Traduction','Interpretation':'Interprétation','Writing':'Rédaction','About':'À propos','Feedback':'Avis',
 'L3 translation and interpretation':'Traduction et interprétation L3',
@@ -68,7 +96,7 @@ const FR={
 'Names cannot be deduced from meaning. Note an initial the moment you read one.':'Les noms ne se déduisent pas du sens. Notez une initiale dès que vous en lisez un.',
 'Logical links carry the argument. Jot down a word or two for each one instead of a full sentence.':'Les liens logiques portent l’argument. Notez un mot ou deux pour chacun plutôt qu’une phrase entière.',
 'Lists overload memory. Note them as a short column and group the items by meaning rather than memorising their order.':'Les énumérations surchargent la mémoire. Notez-les en une courte colonne et regroupez les éléments par sens plutôt que de mémoriser leur ordre.'};
-const NAV={Play:'Jouer'};
+const NAV={Play:'Jouer',Help:'Aide'};
 const WD={Mon:'lun.',Tue:'mar.',Wed:'mer.',Thu:'jeu.',Fri:'ven.',Sat:'sam.',Sun:'dim.'},MO={Jan:'janv.',Feb:'févr.',Mar:'mars',Apr:'avr.',May:'mai',Jun:'juin',Jul:'juil.',Aug:'août',Sep:'sept.',Oct:'oct.',Nov:'nov.',Dec:'déc.'};
 Object.assign(FR,WD,MO);
 const LN={Arabic:'arabe',French:'français',English:'anglais'},cap=s=>s[0].toUpperCase()+s.slice(1),s_=n=>n>1?'s':'';
