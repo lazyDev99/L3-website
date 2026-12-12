@@ -4,6 +4,11 @@
 (function(){
 'use strict';
 const FR={
+'Words that traveled':'Des mots qui ont voyagé',
+'Inside the booth':'Dans la cabine',
+'Read':'Lire',
+'Arabic words hiding in French and English, and the route each one took.':'Des mots arabes cachés en français et en anglais, et la route prise par chacun.',
+'Arabic · French · English':'Arabe · français · anglais',
 'Open it in your main browser':'Ouvrez-le dans votre navigateur principal',
 'We strongly recommend opening The Booth in your phone’s main browser (Chrome or Safari), not inside Messenger or Facebook.':'Nous recommandons fortement d’ouvrir The Booth dans le navigateur principal de votre téléphone (Chrome ou Safari), et non dans Messenger ou Facebook.',
 'Links opened from Messenger or Facebook show up in a small built-in browser, where audio, downloads and saving often break, and offline mode may not work. To switch, tap ⋮ or •••, then Open in browser.':'Les liens ouverts depuis Messenger ou Facebook s’affichent dans un petit navigateur intégré, où l’audio, les téléchargements et la sauvegarde échouent souvent, et où le mode hors ligne peut ne pas fonctionner. Pour changer, touchez ⋮ ou •••, puis Ouvrir dans le navigateur.',

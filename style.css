@@ -350,3 +350,75 @@ body:has(.lp[data-view=sbs]) :is(.in,main){max-width:none}
 .help .txt{font-size:1.06rem;line-height:1.75;margin:.9rem 0;max-width:62ch;white-space:normal}
 .help .note{font-family:var(--ui);font-weight:600;line-height:1.6;padding:1.1rem 1.25rem;background:var(--ct);border-left:4px solid var(--cx);border-radius:0 14px 14px 0}
 .help a{text-underline-offset:3px}
+
+/* ===== Words that traveled (own look: a travel-document page) ===== */
+:root{--wt-paper:#fbf3e4;--wt-card:#fffaf0;--wt-stub:#f3e3c3;--wt-ink:#2b2118;--wt-mut:#5e5043;--wt-line:#d9c7a3;--wt-acc:#a3401f;
+--wt-ok-t:#1d5c3a;--wt-ok-b:#dff0e3;--wt-pt-t:#7a4a00;--wt-pt-b:#fbe9c4;--wt-db-t:#8a1f3a;--wt-db-b:#f8dde3}
+@media(prefers-color-scheme:dark){:root{--wt-paper:#141a2e;--wt-card:#1c2440;--wt-stub:#252f55;--wt-ink:#f2ead8;--wt-mut:#bdb6a6;--wt-line:#3b4772;--wt-acc:#f0c36a;
+--wt-ok-t:#9fe0b5;--wt-ok-b:#16382a;--wt-pt-t:#f5cf86;--wt-pt-b:#3d2f0f;--wt-db-t:#ffb3c1;--wt-db-b:#4a1b2a}}
+html[lang="fr"] .bi-en{display:none}
+html:not([lang="fr"]) .bi-fr{display:none}
+body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:var(--wt-mut);--line:var(--wt-line)}
+.wt{padding-bottom:2rem}
+.wt-kick{margin:1.4rem 0 .5rem;font:800 .78rem var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--wt-acc)}
+.wt h1{margin:0;font:800 italic clamp(2.5rem,10vw,3.8rem)/1.02 Literata,Georgia,serif;letter-spacing:-.025em}
+.wt .lede{max-width:36em;margin:1rem 0 0;color:var(--wt-mut);font-family:Literata,Georgia,serif;line-height:1.65}
+.wt a{text-underline-offset:3px}
+.wt-key{list-style:none;margin:1.6rem 0 2.2rem;padding:1rem 0 0;border-top:2px dashed var(--wt-line);display:grid;gap:.7rem}
+.wt-key li{display:flex;gap:.8rem;align-items:center;font-size:.95rem;line-height:1.4;color:var(--wt-mut)}
+.wt-stamp{display:inline-block;flex:none;padding:.22rem .6rem;border:2px solid currentColor;border-radius:6px;background:var(--b);color:var(--t);font:800 .7rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.wt-stamp.ok{--t:var(--wt-ok-t);--b:var(--wt-ok-b)}
+.wt-stamp.part{--t:var(--wt-pt-t);--b:var(--wt-pt-b)}
+.wt-stamp.deb{--t:var(--wt-db-t);--b:var(--wt-db-b)}
+.wt-list{list-style:none;margin:0;padding:0;display:grid;gap:1.6rem}
+.wt-card{overflow:hidden;color:var(--wt-ink);background:var(--wt-card);border:1.5px solid var(--wt-line);border-radius:20px;box-shadow:0 14px 28px -20px rgba(60,40,10,.55)}
+.wt-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:44px;padding:1.5rem 1rem 1.4rem;background:var(--wt-stub);border-bottom:2px dashed var(--wt-line);text-align:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.wt-stub::before,.wt-stub::after{content:"";position:absolute;bottom:-11px;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1.5px solid var(--wt-line)}
+.wt-stub::before{left:-11px}.wt-stub::after{right:-11px}
+.wt-ar{font:400 clamp(2.4rem,11vw,3.3rem)/1.7 "Noto Naskh Arabic",serif;color:var(--wt-ink)}
+.wt-tr{font:700 1.05rem var(--ui);letter-spacing:.02em;color:var(--wt-acc)}
+.wt-lab{margin-top:.3rem;font:600 .8rem/1.35 var(--ui);color:var(--wt-mut);max-width:16em}
+.wt-body{display:grid;gap:1rem;padding:1.2rem 1.3rem 1.4rem}
+.wt-forms{margin:0;display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font:800 1.5rem/1.2 Literata,Georgia,serif}
+.wt-forms small{margin-right:.5rem;font:700 .68rem var(--ui);letter-spacing:.12em;color:var(--wt-mut)}
+.wt-route{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem .3rem}
+.wt-route li{display:flex;align-items:center;gap:.3rem}
+.wt-route li:not(:last-child)::after{content:"›";content:"›"/"";color:var(--wt-acc);font:800 1.3rem var(--ui)}
+.wt-c{display:flex;flex-direction:column;padding:.35rem .7rem;border:1.5px dashed var(--wt-line);border-radius:10px;font:600 .95rem/1.3 var(--ui)}
+.wt-c b{font:700 .64rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--wt-mut)}
+.wt-story{margin:0;max-width:60ch;font:400 1.04rem/1.75 Literata,Georgia,serif}
+.wt-note{margin:0;display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:flex-start;font-size:.95rem;line-height:1.6}
+.wt-note>span:not(.wt-stamp){flex:1 1 16rem;min-width:0}
+.wt-root{margin:0;padding:.85rem 1rem;border-left:4px solid var(--wt-acc);border-radius:0 12px 12px 0;background:var(--wt-stub);font-size:.98rem;line-height:1.6}
+.wt-src{max-width:60ch;margin:2.6rem 0 0;font-size:.9rem;line-height:1.6;color:var(--wt-mut)}
+@media(min-width:720px){
+.wt-card{display:grid;grid-template-columns:14rem 1fr}
+.wt-stub{border-bottom:0;border-right:2px dashed var(--wt-line)}
+.wt-stub::before{left:auto;right:-11px;top:-11px;bottom:auto}
+.wt-stub::after{right:-11px;bottom:-11px}
+}
+.xbig.wtc{--xb:var(--wt-card);--xf:var(--wt-ink);--xa:var(--wt-acc);border-color:var(--wt-line)}
+.xbig.wtc .hearts{letter-spacing:0;font:400 1.7rem/1 "Noto Naskh Arabic",serif}
+.xbig.wtc .tag{color:var(--wt-card)}
+.xbig.wtc .go{color:var(--wt-card)}
+
+/* ===== The booth (secret page, always dark) ===== */
+body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:#2c3566}
+.bo{padding-bottom:2rem}
+.bo h1{margin:.9rem 0 0;font:800 clamp(2.4rem,9vw,3.4rem)/1.05 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.04em;color:#ffd77a}
+.bo h2{margin:2.6rem 0 1rem;font:800 1.5rem/1.2 var(--ui);letter-spacing:-.02em}
+.bo-air{display:inline-flex;gap:.5rem;align-items:center;margin:1.3rem 0 0;padding:.25rem .7rem;border:1.5px solid #ff8a8a;border-radius:6px;color:#ffd6d6;font:800 .75rem var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.bo-air span{color:#ff5c5c}
+.bo-list{display:grid;gap:.8rem;margin:0}
+.bo-e{margin:0;padding:1rem 1.2rem;border:1.5px solid #2c3566;border-radius:14px;background:#171d3b}
+.bo-e dt{font:700 1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#ffd77a}
+.bo-e dd{margin:.35rem 0 0;line-height:1.6;color:#fff1cf}
+.bo-cnt{margin:2rem 0 .3rem;font:800 1rem var(--ui);color:#ffd77a}
+.bo-hint{margin:0;color:#c9cdea;line-height:1.6;max-width:44ch}
+
+/* ===== Little toasts for the easter eggs ===== */
+.egg-live{position:fixed;left:0;right:0;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;padding:0 .8rem;pointer-events:none}
+.egg-toast{pointer-events:auto;display:flex;align-items:center;gap:.4rem;max-width:28rem;padding:.4rem .4rem .4rem 1.1rem;background:#1d2140;color:#f4f5ff;border:2px solid #ffd77a;border-radius:16px;font:600 .95rem/1.4 var(--ui);box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
+.egg-toast a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 .5rem;color:#ffd77a;font-weight:800}
+.egg-toast button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.egg-toast{animation:eggin .25s ease-out}@keyframes eggin{from{opacity:0;transform:translateY(10px)}}}

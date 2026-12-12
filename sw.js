@@ -4,13 +4,15 @@ const CACHE='booth-v2';
 const ASSETS=[
   './',
   './index.html',
-  './style.css?v=12',
+  './style.css?v=13',
   './vanish.css?v=5',
   './content/bundle.js?v=11',
   './voice.js?v=1',
   './vanish.js?v=9',
-  './app.js?v=14',
-  './i18n.js?v=11'
+  './words.js?v=1',
+  './eggs.js?v=1',
+  './app.js?v=15',
+  './i18n.js?v=12'
 ];
 
 self.addEventListener('install',e=>{
