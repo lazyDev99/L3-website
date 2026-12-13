@@ -39,9 +39,6 @@ function build(mods){const runs=[];
   mods.forEach(m=>m.lessons.forEach(l=>{const lg=m.from||m.lang,tl=m.to||(lg==='ar'?'fr':'ar');
     if(m.cat==='interpretation'&&l.chunks&&l.chunks.length){let r=[];
       l.chunks.forEach((c,i)=>{if(i&&l.who&&l.who[i]!==l.who[i-1]){add(r,m,l);r=[]}r.push({t:c.trim(),l:lg,tl,ref:(l.refs&&l.refs[i])||null})});add(r,m,l)}
-    else if(m.cat==='translation'&&l.paras){let r=[];const fl=()=>{add(r,m,l);r=[]};
-      l.paras.forEach(p=>{if(p.h||p.m||!p.src){fl();return}const ss=sent(p.src).map(x=>x.trim()).filter(Boolean),tt=p.tr?sent(p.tr).map(x=>x.trim()).filter(Boolean):[],al=tt.length===ss.length;
-        ss.forEach((x,i)=>r.push({t:x,l:lg,tl,ref:al?tt[i]:null,refAll:al?null:(p.tr||null)}))});fl()}
   }));return runs}
 /* slight variations so you cannot just memorise the wording: paired substitutions applied to the source and the reference together */
 function vary(seg,vr){if(!vr||!vr.length)return seg;const sl=seg[0].l,tl=seg[0].tl,ch=vr.map(g=>Math.random()*g[sl].length|0);
