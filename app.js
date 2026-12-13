@@ -1,5 +1,5 @@
 // ---- Edit these ----
-const SITE={name:'M. Djedir',about:'I’m M. Djedir, a third-year student of translation and interpreting at Ammar Theliji University, with a passion for web and game development. I created The Booth as a practical, welcoming study space where students can learn, revise and prepare for their exams. I hope you enjoy using it as much as I enjoyed building it.',
+const SITE={name:'M. Djedir',about:'I’m M. Djedir, a third-year student of translation and interpreting at Amar Telidji University of Laghouat, with a passion for web and game development. I created The Booth as a practical, welcoming study space where students can learn, revise and prepare for their exams. I hope you enjoy using it as much as I enjoyed building it.',
 socials:[['Facebook','https://web.facebook.com/djedir.mou'],['GitHub','https://github.com/lazyDev99']],
 formKey:'b8316e96-9b45-4299-a33f-2c77107a2e20'};
 // --------------------
@@ -41,7 +41,7 @@ function home(){
   const blk=c=>{const x=mods.filter(m=>m.cat===c&&!m.hide),n=x.reduce((s,m)=>s+nu(m),0);
     return `<a class="big ${c}" ${L('c/'+c)}><span class="glyph" aria-hidden="true">${GL[c]}</span><span class="bt">${CAT[c].n}</span><span class="bd">${CAT[c].d}</span><span class="bn">${pl(x.length,'module')}, ${pl(n,'lesson')}</span>${go}</a>`};
   const n=POOL().length;
-  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Ammar Theliji University, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">Games built from your own lessons: a term quiz and a memory drill. No clock.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a><a class="xbig wtc" ${L('words')}><span class="hearts" lang="ar" dir="rtl" aria-hidden="true">كلمات</span><span class="tag">Read</span><span class="bt">Words that traveled</span><span class="bd">Arabic words hiding in French and English, and the route each one took.</span><span class="bn">Arabic · French · English</span>${go}</a></div>`;
+  app.innerHTML=`<h1>L3 translation and interpretation</h1><p class="lede">Course texts and exercises for L3 students at Amar Telidji University of Laghouat, organised by module.</p><div class="bigs b3">${blk('translation')+blk('interpretation')+blk('writing')}</div><div class="sec">Extras</div><div class="bigs"><a class="xbig" ${L('play')}><span class="hearts" aria-hidden="true">♥♥♥</span><span class="tag">Game</span><span class="bt">Learn by Playing</span><span class="bd">Games built from your own lessons: a term quiz and a memory drill. No clock.</span><span class="bn">${pl(n,'term')} to play with</span>${go}</a><a class="xbig wtc" ${L('words')}><span class="hearts" lang="ar" dir="rtl" aria-hidden="true">كلمات</span><span class="tag">Read</span><span class="bt">Words that traveled</span><span class="bd">Arabic words hiding in French and English, and the route each one took.</span><span class="bn">Arabic · French · English</span>${go}</a></div>`;
 }
 const code=m=>m.from?m.from.toUpperCase()+' → '+m.to.toUpperCase():LN[m.lang];
 function cat(c){
@@ -339,6 +339,14 @@ onkeydown=e=>{
   else if(e.key==='ArrowLeft')$('#pv').click();
   else if(e.key==='r')$('#lp').click();
 };
-$('#uni').textContent='The Booth · Ammar Theliji University';
+$('#uni').textContent='The Booth · Amar Telidji University of Laghouat';
 $('#soc').innerHTML=SITE.socials.map(([n,u])=>`<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${ICON[n]||esc(n)}</a>`).join('');
 addEventListener('hashchange',route);route();
+
+/* first-visit / every-15-days accuracy notice */
+(function(){var K='discSeen',D=15*864e5;try{var t=+localStorage.getItem(K)||0;if(t&&Date.now()-t<D)return}catch(e){}
+var b=document.createElement('div');b.id='discb';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','discbt');
+b.innerHTML='<div class="discc"><h2 id="discbt">Before you start</h2><p>These materials are a study aid made by a fellow student. They may contain mistakes or gaps, so please use them alongside your course notes and your teachers’ guidance, never instead of them.</p><a href="#/about">Read the full note</a><button type="button" class="discgo">Got it</button></div>';
+function done(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}b.remove()}
+b.querySelector('.discgo').onclick=done;b.querySelector('a').onclick=done;
+document.body.appendChild(b);b.querySelector('.discgo').focus()})();

@@ -422,3 +422,10 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .egg-toast a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 .5rem;color:#ffd77a;font-weight:800}
 .egg-toast button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.egg-toast{animation:eggin .25s ease-out}@keyframes eggin{from{opacity:0;transform:translateY(10px)}}}
+
+#discb{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,26,.62);padding:0 .8rem calc(.8rem + env(safe-area-inset-bottom,0px))}
+.discc{background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:1.2rem;max-width:520px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.discc h2{margin:0 0 .5rem;font-size:1.15rem}.discc p{margin:0 0 .8rem;color:var(--mut);line-height:1.5}
+.discc a{display:inline-block;margin-bottom:1rem;color:var(--trx);font-weight:600;padding:.3rem 0}
+.discgo{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--tr);color:var(--tro);font:700 1.1rem var(--ui);cursor:pointer}
+.discgo:focus-visible{outline:3px solid var(--ink);outline-offset:2px}

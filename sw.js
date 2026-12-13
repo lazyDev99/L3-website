@@ -1,18 +1,18 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v5';
+const CACHE='booth-v6';
 const ASSETS=[
   './',
   './index.html',
-  './style.css?v=13',
+  './style.css?v=14',
   './vanish.css?v=5',
-  './content/bundle.js?v=14',
+  './content/bundle.js?v=15',
   './voice.js?v=1',
   './vanish.js?v=10',
   './words.js?v=1',
   './eggs.js?v=1',
-  './app.js?v=15',
-  './i18n.js?v=12'
+  './app.js?v=16',
+  './i18n.js?v=13'
 ];
 
 self.addEventListener('install',e=>{
