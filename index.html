@@ -21,6 +21,20 @@
 <script src="content/bundle.js?v=15"></script><script src="voice.js?v=1"></script><script src="vanish.js?v=10"></script><script src="words.js?v=1"></script><script src="eggs.js?v=1"></script><script src="app.js?v=16"></script><script src="i18n.js?v=13"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script> <script data-goatcounter="https://lazydev-goatcounter.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}'
         async src="//gc.zgo.at/count.js"></script>
+<script>
+window.addEventListener('load', function () {
+  try {
+    if (sessionStorage.getItem('gc_mode')) return;
+    var app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    var inApp = /FBAN|FBAV|Instagram|Messenger/i.test(navigator.userAgent);
+    var mode = app ? 'installed-app' : inApp ? 'in-app-browser' : 'browser';
+    if (window.goatcounter && goatcounter.count) {
+      goatcounter.count({path: 'mode/' + mode, title: 'Mode: ' + mode, event: true});
+      sessionStorage.setItem('gc_mode', '1');
+    }
+  } catch (e) {}
+});
+</script>
 <script>(function(){var last;
 function hit(n){var g=window.goatcounter;if(!g||!g.count){if((n||0)<25)setTimeout(function(){hit((n||0)+1)},300);return}
 var p=location.hash.replace(/^#/,'')||'/';if(p===last)return;last=p;g.count({path:p,title:document.title})}
