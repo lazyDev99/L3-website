@@ -1,6 +1,6 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v6';
+const CACHE='booth-v7';
 const ASSETS=[
   './',
   './index.html',
@@ -12,11 +12,28 @@ const ASSETS=[
   './words.js?v=1',
   './eggs.js?v=1',
   './app.js?v=16',
-  './i18n.js?v=13'
+  './i18n.js?v=13',
+  './content/modules.json',
+  './content/modules-extra.json',
+  './content/tr-ar-fr.json',
+  './content/tr-fr-ar.json',
+  './content/int-fr-ar.json',
+  './content/int-beckouche-fr-ar.json',
+  './content/int-beckouche-ar-fr.json',
+  './content/int-en-ar.json',
+  './content/int-ar-en.json',
+  './content/wr-redaction.json',
+  './content/int-beckouche-lessons.json',
+  './content/seddiki-translation.json'
 ];
 
+// One missing file must not block the whole install (addAll is all-or-nothing).
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{}))))
+      .then(()=>self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate',e=>{
@@ -26,29 +43,28 @@ self.addEventListener('activate',e=>{
   );
 });
 
-// Cache-first for the site's own files (so the lesson content works offline).
-// Everything else (fonts, GoatCounter) just goes to the network and is ignored if it fails.
+// Network-first (with a 4 s timeout) for the site's own files, cache as fallback.
+// Only good (200) answers are cached, so a failed or half-deployed load can never be
+// served again later. Fonts and GoatCounter are cross-origin and left alone.
+const TIMEOUT=4000;
 self.addEventListener('fetch',e=>{
-  const url=new URL(e.request.url);
-  if(e.request.method!=='GET'||url.origin!==location.origin)return;
-  if(e.request.mode==='navigate'){
-    // The page itself: always try the network first so updates show up on the next open.
-    e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{
-      if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c))}
-      return r;
-    }).catch(()=>caches.match('./index.html').then(r=>r||caches.match('./'))));
-    return;
-  }
+  const req=e.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==location.origin)return;
+  if(req.headers.has('range'))return; // audio seeking: let the browser handle it
+  const key=req.mode==='navigate'?'./index.html':req;
+  const net=fetch(req,req.mode==='navigate'?{cache:'no-cache'}:undefined).then(r=>{
+    if(r&&r.status===200){const c=r.clone();caches.open(CACHE).then(x=>x.put(key,c)).catch(()=>{})}
+    return r;
+  });
+  const fallback=()=>caches.match(key).then(r=>r||(req.mode==='navigate'?caches.match('./'):undefined));
   e.respondWith(
-    caches.match(e.request).then(cached=>{
-      const fetchPromise=fetch(e.request).then(resp=>{
-        if(resp&&resp.ok){
-          const copy=resp.clone();
-          caches.open(CACHE).then(c=>c.put(e.request,copy));
-        }
-        return resp;
-      }).catch(()=>cached);
-      return cached||fetchPromise;
+    new Promise(res=>{
+      const t=setTimeout(()=>fallback().then(r=>{if(r)res(r)}),TIMEOUT);
+      net.then(r=>{
+        clearTimeout(t);
+        if(r.status===200)res(r);
+        else fallback().then(c=>res(c||r)); // 404/5xx: prefer the cached good copy
+      }).catch(()=>{clearTimeout(t);fallback().then(c=>c?res(c):res(Response.error()))});
     })
   );
 });
