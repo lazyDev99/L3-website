@@ -1,6 +1,6 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v7';
+const CACHE='booth-v8';
 const ASSETS=[
   './',
   './index.html',
@@ -24,7 +24,9 @@ const ASSETS=[
   './content/int-ar-en.json',
   './content/wr-redaction.json',
   './content/int-beckouche-lessons.json',
-  './content/seddiki-translation.json'
+  './content/seddiki-translation.json',
+  './content/tr-en-ar.json',
+  './content/tr-ar-en.json'
 ];
 
 // One missing file must not block the whole install (addAll is all-or-nothing).
