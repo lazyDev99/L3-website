@@ -1,0 +1,924 @@
+{
+ "id": "tr-ar-en",
+ "cat": "translation",
+ "title": "Arabic to English",
+ "from": "ar",
+ "to": "en",
+ "prof": "Mr Ben Aicha",
+ "lessons": [
+  {
+   "id": "l1",
+   "date": "Sun 25 Oct",
+   "title": "France Faces a New Wave of Protests",
+   "info": [
+    "Class text of 25 Oct 2026",
+    "News report (events of 24 Oct 2026)"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "فرنسا تواجه موجة جديدة من المظاهرات",
+     "tr": "France Faces a New Wave of Protests",
+     "kw": [
+      [
+       "موجة جديدة",
+       "a new wave",
+       "a fresh wave / a new round"
+      ],
+      [
+       "المظاهرات",
+       "protests",
+       "demonstrations / rallies"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "خرج مئات الآلاف من الأشخاص إلى الشوارع في مختلف أنحاء فرنسا يوم السبت 24 أكتوبر 2026، احتجاجًا على ارتفاع تكاليف المعيشة وعدم المساواة والمشكلات التي يعاني منها نظام التعليم. وفي باريس، طالب المتظاهرون بتوفير المزيد من المعلمين وتحسين مرافق المدارس وتعزيز الخدمات العامة. ووفقًا لوزارة الداخلية، شارك نحو 410 آلاف شخص في المظاهرات على مستوى البلاد، بينما أعلنت النقابات العمالية عن عدد أكبر.",
+     "tr": "Hundreds of thousands of people took to the streets across France on Saturday, 24 October 2026, to protest rising living costs, inequality and the problems facing the education system. In Paris, demonstrators called for more teachers, better school facilities and stronger public services. According to the Interior Ministry, around 410,000 people took part in the demonstrations nationwide, while trade unions announced a higher figure.",
+     "kw": [
+      [
+       "خرج … إلى الشوارع",
+       "took to the streets",
+       "poured onto the streets / marched / turned out"
+      ],
+      [
+       "مئات الآلاف",
+       "hundreds of thousands"
+      ],
+      [
+       "في مختلف أنحاء فرنسا",
+       "across France",
+       "throughout France / all over France / nationwide"
+      ],
+      [
+       "احتجاجًا على",
+       "to protest",
+       "in protest at / in protest against / protesting"
+      ],
+      [
+       "ارتفاع تكاليف المعيشة",
+       "rising living costs",
+       "the rising cost of living / soaring living expenses"
+      ],
+      [
+       "عدم المساواة",
+       "inequality",
+       "inequalities / disparities"
+      ],
+      [
+       "المشكلات التي يعاني منها",
+       "the problems facing",
+       "the problems besetting / the woes of"
+      ],
+      [
+       "نظام التعليم",
+       "the education system",
+       "the school system"
+      ],
+      [
+       "طالب المتظاهرون بـ",
+       "demonstrators called for",
+       "protesters demanded / demonstrators urged"
+      ],
+      [
+       "توفير المزيد من المعلمين",
+       "more teachers",
+       "hiring more teachers / the provision of more teachers"
+      ],
+      [
+       "مرافق المدارس",
+       "school facilities",
+       "school infrastructure / school premises"
+      ],
+      [
+       "تعزيز الخدمات العامة",
+       "stronger public services",
+       "bolstering public services / improving public services"
+      ],
+      [
+       "وفقًا لوزارة الداخلية",
+       "according to the Interior Ministry",
+       "the Interior Ministry said / Interior Ministry figures show"
+      ],
+      [
+       "شارك نحو 410 آلاف",
+       "around 410,000 took part",
+       "some 410,000 joined / roughly 410,000 participated"
+      ],
+      [
+       "على مستوى البلاد",
+       "nationwide",
+       "across the country / countrywide"
+      ],
+      [
+       "النقابات العمالية",
+       "trade unions",
+       "labour unions / workers' unions"
+      ],
+      [
+       "أعلنت عن عدد أكبر",
+       "announced a higher figure",
+       "put the number higher / reported a larger turnout"
+      ]
+     ],
+     "notes": [
+      "Date: BrE “Saturday, 24 October 2026” or AmE “Saturday, October 24, 2026”. Pick one and stay consistent.",
+      "أعلنت عن عدد أكبر: the natural collocation is “put the figure higher / reported a higher turnout”, not “declared a bigger number”."
+     ]
+    },
+    {
+     "src": "وعلى الرغم من أن العديد من المسيرات بدأت بصورة سلمية، اندلعت اشتباكات بين الشرطة ومجموعات من المتظاهرين في باريس وعدة مدن أخرى. واستخدمت قوات الأمن الغاز المسيل للدموع وخراطيم المياه لتفريق الحشود. كما نشرت السلطات نحو 70 ألف شرطي لمنع تجدد أعمال العنف التي شهدتها البلاد في عطلة نهاية الأسبوع السابقة.",
+     "tr": "Although many of the marches began peacefully, clashes broke out between the police and groups of demonstrators in Paris and several other cities. Security forces used tear gas and water cannon to disperse the crowds. The authorities also deployed around 70,000 police officers to prevent a recurrence of the violence the country witnessed the previous weekend.",
+     "kw": [
+      [
+       "على الرغم من أن",
+       "although",
+       "even though / despite the fact that / while"
+      ],
+      [
+       "المسيرات",
+       "marches",
+       "rallies / processions"
+      ],
+      [
+       "بدأت بصورة سلمية",
+       "began peacefully",
+       "started off peacefully"
+      ],
+      [
+       "اندلعت اشتباكات",
+       "clashes broke out",
+       "confrontations erupted / skirmishes flared up / scuffles broke out"
+      ],
+      [
+       "مجموعات من المتظاهرين",
+       "groups of demonstrators",
+       "groups of protesters"
+      ],
+      [
+       "قوات الأمن",
+       "security forces",
+       "law-enforcement officers"
+      ],
+      [
+       "الغاز المسيل للدموع",
+       "tear gas"
+      ],
+      [
+       "خراطيم المياه",
+       "water cannon",
+       "water hoses / water cannons"
+      ],
+      [
+       "تفريق الحشود",
+       "to disperse the crowds",
+       "to break up the crowds"
+      ],
+      [
+       "نشرت السلطات",
+       "the authorities deployed",
+       "the authorities mobilised / put out"
+      ],
+      [
+       "شرطي",
+       "police officers",
+       "policemen"
+      ],
+      [
+       "منع تجدد أعمال العنف",
+       "to prevent a recurrence of violence",
+       "to prevent renewed violence / to stop violence flaring up again"
+      ],
+      [
+       "شهدتها البلاد",
+       "the country witnessed",
+       "the country saw / the country experienced"
+      ],
+      [
+       "عطلة نهاية الأسبوع السابقة",
+       "the previous weekend",
+       "last weekend / the weekend before"
+      ]
+     ],
+     "notes": [
+      "اندلعت: for clashes / fighting use “broke out / erupted”, not “ignited”.",
+      "“Water cannon” is usually the same form in singular and plural in BrE; AmE often says “water cannons”."
+     ]
+    },
+    {
+     "src": "وزادت المظاهرات الضغوط على حكومة الرئيس إيمانويل ماكرون. ولا يزال المتظاهرون يطالبون بإصلاحات اجتماعية وتحسين ظروف المعيشة وتعزيز مساءلة الحكومة. وقد تشهد البلاد مظاهرات أخرى مع تزايد الاستياء الشعبي.",
+     "tr": "The demonstrations increased pressure on the government of President Emmanuel Macron. Protesters continue to demand social reforms, better living conditions and greater government accountability. The country may see further demonstrations as public discontent grows.",
+     "kw": [
+      [
+       "زادت … الضغوط على",
+       "increased pressure on",
+       "heightened / piled pressure on / added to the pressure on"
+      ],
+      [
+       "حكومة الرئيس",
+       "the government of President",
+       "President X's government"
+      ],
+      [
+       "لا يزال … يطالبون",
+       "continue to demand",
+       "are still calling for / keep demanding"
+      ],
+      [
+       "إصلاحات اجتماعية",
+       "social reforms"
+      ],
+      [
+       "تحسين ظروف المعيشة",
+       "better living conditions",
+       "improved living standards"
+      ],
+      [
+       "مساءلة الحكومة",
+       "government accountability",
+       "holding the government to account"
+      ],
+      [
+       "قد تشهد البلاد",
+       "the country may see",
+       "the country could witness / further unrest may follow"
+      ],
+      [
+       "الاستياء الشعبي",
+       "public discontent",
+       "popular discontent / public anger / public dissatisfaction"
+      ],
+      [
+       "تزايد",
+       "grows",
+       "mounts / increases"
+      ]
+     ],
+     "notes": [
+      "مساءلة الحكومة is best rendered with the verb phrase “hold the government to account”."
+     ]
+    }
+   ],
+   "names": [
+    [
+     "إيمانويل ماكرون",
+     "Emmanuel Macron"
+    ],
+    [
+     "فرنسا",
+     "France"
+    ],
+    [
+     "باريس",
+     "Paris"
+    ],
+    [
+     "وزارة الداخلية",
+     "Interior Ministry",
+     "Ministry of the Interior"
+    ]
+   ]
+  },
+  {
+   "id": "l2",
+   "date": "Date TBC",
+   "title": "German Industry Faces Growing Competition from China",
+   "info": [
+    "Class text, undated",
+    "Economic news text"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "الصناعة الألمانية تواجه منافسة متزايدة من الصين",
+     "tr": "German Industry Faces Growing Competition from China",
+     "kw": [
+      [
+       "منافسة متزايدة",
+       "growing competition",
+       "mounting / increasing / intensifying competition"
+      ],
+      [
+       "الصناعة الألمانية",
+       "German industry",
+       "Germany's industrial sector"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "يواجه القطاع الصناعي الألماني ضغوطًا متزايدة مع تحول الشركات الصينية المصنِّعة إلى منافسين أقوياء في الأسواق العالمية. فعلى مدى عقود، هيمنت الشركات الألمانية على صناعات مثل السيارات والآلات والمواد الكيميائية، معتمدةً على جودة الهندسة والصادرات. أما اليوم، فتنتج الشركات الصينية سلعًا متطورة بشكل متزايد، وغالبًا بأسعار أقل، مما يهدد المزايا التقليدية لألمانيا.",
+     "tr": "The German industrial sector is facing growing pressure as Chinese manufacturers turn into powerful competitors in global markets. For decades, German companies dominated industries such as cars, machinery and chemicals, relying on engineering quality and exports. Today, however, Chinese companies are producing increasingly sophisticated goods, often at lower prices, which threatens Germany's traditional advantages.",
+     "kw": [
+      [
+       "القطاع الصناعي",
+       "the industrial sector",
+       "industry / the manufacturing sector"
+      ],
+      [
+       "ضغوطًا متزايدة",
+       "growing pressure",
+       "mounting / increasing pressure"
+      ],
+      [
+       "تحول … إلى منافسين أقوياء",
+       "turn into powerful competitors",
+       "become formidable rivals / emerge as strong competitors"
+      ],
+      [
+       "الشركات الصينية المصنِّعة",
+       "Chinese manufacturers",
+       "Chinese manufacturing companies / Chinese producers"
+      ],
+      [
+       "الأسواق العالمية",
+       "global markets",
+       "world markets / international markets"
+      ],
+      [
+       "على مدى عقود",
+       "for decades",
+       "over several decades / for many decades"
+      ],
+      [
+       "هيمنت على",
+       "dominated",
+       "held sway over / led"
+      ],
+      [
+       "الآلات",
+       "machinery",
+       "machines / industrial equipment"
+      ],
+      [
+       "المواد الكيميائية",
+       "chemicals",
+       "chemical products"
+      ],
+      [
+       "معتمدةً على",
+       "relying on",
+       "depending on / drawing on / banking on"
+      ],
+      [
+       "جودة الهندسة",
+       "engineering quality",
+       "engineering excellence"
+      ],
+      [
+       "الصادرات",
+       "exports"
+      ],
+      [
+       "سلعًا متطورة بشكل متزايد",
+       "increasingly sophisticated goods",
+       "ever more advanced products"
+      ],
+      [
+       "بأسعار أقل",
+       "at lower prices",
+       "at cheaper prices / at a lower cost"
+      ],
+      [
+       "يهدد",
+       "threatens",
+       "undermines / jeopardises / puts at risk"
+      ],
+      [
+       "المزايا التقليدية",
+       "traditional advantages",
+       "long-standing advantages / traditional strengths"
+      ],
+      [
+       "أما اليوم",
+       "today, however",
+       "but today / now, by contrast"
+      ]
+     ],
+     "notes": [
+      "أما … ف… sets up a contrast: “Today, however,” / “Now, by contrast,”. Don't just write “but”."
+     ]
+    },
+    {
+     "src": "ويظهر هذا الضغط بشكل خاص في صناعة السيارات. إذ تتوسع شركات السيارات الكهربائية الصينية بسرعة، مقدّمةً تكنولوجيا حديثة وأسعارًا تنافسية. ويتعين على شركات صناعة السيارات الألمانية الاستثمار بشكل كبير في النماذج الكهربائية والبرمجيات وكفاءة الإنتاج للحفاظ على حصتها في السوق. كما تؤثر المنافسة في صناعة الآلات وغيرها من القطاعات الصناعية، حيث تكتسب المنتجات الصينية مكانة متزايدة.",
+     "tr": "This pressure is particularly evident in the automotive industry. Chinese electric-vehicle makers are expanding rapidly, offering modern technology and competitive prices. German carmakers must invest heavily in electric models, software and production efficiency in order to maintain their market share. Competition is also affecting the machinery industry and other industrial sectors, where Chinese products are gaining increasing ground.",
+     "kw": [
+      [
+       "يظهر هذا الضغط بشكل خاص",
+       "this pressure is particularly evident",
+       "is especially visible / shows up most clearly"
+      ],
+      [
+       "صناعة السيارات",
+       "the automotive industry",
+       "the car industry / carmaking"
+      ],
+      [
+       "شركات السيارات الكهربائية",
+       "electric-vehicle makers",
+       "EV manufacturers / electric carmakers"
+      ],
+      [
+       "تتوسع بسرعة",
+       "are expanding rapidly",
+       "are growing fast / are scaling up quickly"
+      ],
+      [
+       "تكنولوجيا حديثة",
+       "modern technology",
+       "cutting-edge technology / advanced technology"
+      ],
+      [
+       "أسعارًا تنافسية",
+       "competitive prices",
+       "competitive pricing"
+      ],
+      [
+       "يتعين على",
+       "must",
+       "have to / are obliged to / need to"
+      ],
+      [
+       "الاستثمار بشكل كبير",
+       "invest heavily",
+       "make substantial investments / invest on a large scale"
+      ],
+      [
+       "النماذج الكهربائية",
+       "electric models",
+       "EV models"
+      ],
+      [
+       "كفاءة الإنتاج",
+       "production efficiency",
+       "manufacturing efficiency / productivity"
+      ],
+      [
+       "الحفاظ على حصتها في السوق",
+       "maintain their market share",
+       "retain / defend / hold on to their market share"
+      ],
+      [
+       "تؤثر المنافسة في",
+       "competition is affecting",
+       "competition is weighing on / is hitting"
+      ],
+      [
+       "تكتسب … مكانة متزايدة",
+       "are gaining ground",
+       "are making headway / are winning a growing share"
+      ]
+     ]
+    },
+    {
+     "src": "وترتب على هذا التحدي عواقب اقتصادية. فبعض الشركات الألمانية تعمل على خفض التكاليف وإعادة هيكلة عملياتها أو تفكر في تسريح العمال. وقد دعت مجموعات الأعمال إلى وضع قواعد تجارية أكثر عدلًا واعتماد استجابة أوروبية منسقة.",
+     "tr": "This challenge has had economic consequences. Some German companies are cutting costs and restructuring their operations, or considering laying off workers. Business groups have called for fairer trade rules and a coordinated European response.",
+     "kw": [
+      [
+       "ترتب على … عواقب اقتصادية",
+       "has had economic consequences",
+       "has led to economic repercussions / has had economic fallout"
+      ],
+      [
+       "خفض التكاليف",
+       "cutting costs",
+       "reducing costs / slashing costs"
+      ],
+      [
+       "إعادة هيكلة عملياتها",
+       "restructuring their operations",
+       "reorganising their operations"
+      ],
+      [
+       "تسريح العمال",
+       "laying off workers",
+       "job cuts / making workers redundant"
+      ],
+      [
+       "مجموعات الأعمال",
+       "business groups",
+       "business associations / industry lobbies"
+      ],
+      [
+       "قواعد تجارية أكثر عدلًا",
+       "fairer trade rules",
+       "more equitable trading rules"
+      ],
+      [
+       "استجابة أوروبية منسقة",
+       "a coordinated European response",
+       "a concerted / joint European response"
+      ],
+      [
+       "دعت … إلى",
+       "called for",
+       "urged / called on"
+      ]
+     ],
+     "notes": [
+      "Last words of the third line of the photo are cut at the margin: “أو تفكر في تسريح العمال” is my reading. Check against the original."
+     ]
+    },
+    {
+     "src": "ومع ذلك، فإن سياسة الحماية التجارية وحدها قد لا تحل المشكلة. يجب على ألمانيا أيضًا تحسين البنية التحتية، وتقليل البيروقراطية، وضمان طاقة بأسعار معقولة، وتعزيز البحث والابتكار. وستعتمد قدرتها التنافسية المستقبلية على سرعة التكيف مع الحفاظ على إمكانية الوصول إلى الأسواق الدولية.",
+     "tr": "However, trade protection policy alone may not solve the problem. Germany must also improve its infrastructure, reduce bureaucracy, secure energy at reasonable prices and strengthen research and innovation. Its future competitiveness will depend on how quickly it can adapt while preserving access to international markets.",
+     "kw": [
+      [
+       "سياسة الحماية التجارية",
+       "trade protection policy",
+       "protectionist policies / protectionism"
+      ],
+      [
+       "وحدها",
+       "alone",
+       "on its own / by itself"
+      ],
+      [
+       "قد لا تحل المشكلة",
+       "may not solve the problem",
+       "might not resolve the problem / may fall short"
+      ],
+      [
+       "البنية التحتية",
+       "infrastructure"
+      ],
+      [
+       "تقليل البيروقراطية",
+       "reducing bureaucracy",
+       "cutting red tape / streamlining bureaucracy"
+      ],
+      [
+       "ضمان طاقة بأسعار معقولة",
+       "securing energy at reasonable prices",
+       "ensuring affordable energy"
+      ],
+      [
+       "تعزيز البحث والابتكار",
+       "strengthening research and innovation",
+       "boosting / fostering research and innovation"
+      ],
+      [
+       "قدرتها التنافسية",
+       "its competitiveness",
+       "its competitive edge"
+      ],
+      [
+       "سرعة التكيف",
+       "how quickly it adapts",
+       "the speed of adaptation"
+      ],
+      [
+       "الحفاظ على إمكانية الوصول إلى",
+       "preserving access to",
+       "maintaining / keeping access to"
+      ]
+     ]
+    }
+   ],
+   "names": [
+    [
+     "ألمانيا",
+     "Germany"
+    ],
+    [
+     "الصين",
+     "China"
+    ],
+    [
+     "أوروبا",
+     "Europe"
+    ]
+   ]
+  },
+  {
+   "id": "l3",
+   "date": "Date TBC",
+   "title": "The US–Iran Conflict",
+   "info": [
+    "Class text, undated",
+    "Political news text"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "الصراع الأمريكي الإيراني: أزمة إقليمية بأبعاد دولية",
+     "tr": "The US–Iran Conflict: A Regional Crisis with International Dimensions",
+     "kw": [
+      [
+       "الصراع",
+       "conflict",
+       "confrontation / standoff"
+      ],
+      [
+       "أزمة إقليمية بأبعاد دولية",
+       "a regional crisis with international dimensions",
+       "a regional crisis with global ramifications / of international scope"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "يشهد الشرق الأوسط تصعيدًا سياسيًا وعسكريًا متواصلًا بين الولايات المتحدة الأمريكية وإيران، في ظل تعثر المفاوضات وتضارب المصالح الاستراتيجية. فمنذ اندلاع المواجهة العسكرية في فبراير 2026، اتسع نطاق الأزمة، وأصبحت تهدد أمن المنطقة واستقرار الاقتصاد العالمي، خصوصًا بسبب اضطراب الملاحة في مضيق هرمز، الذي يعد ممرًا حيويًا لنقل النفط والغاز.",
+     "tr": "The Middle East is witnessing a continuing political and military escalation between the United States of America and Iran, amid stalled negotiations and conflicting strategic interests. Since the outbreak of the military confrontation in February 2026, the crisis has widened in scope and has come to threaten regional security and the stability of the global economy, particularly because of the disruption to navigation in the Strait of Hormuz, a vital passage for oil and gas transport.",
+     "kw": [
+      [
+       "يشهد",
+       "is witnessing",
+       "is experiencing / is seeing"
+      ],
+      [
+       "تصعيدًا سياسيًا وعسكريًا متواصلًا",
+       "a continuing political and military escalation",
+       "an ongoing / continued escalation"
+      ],
+      [
+       "في ظل",
+       "amid",
+       "against a backdrop of / in light of"
+      ],
+      [
+       "تعثر المفاوضات",
+       "stalled negotiations",
+       "faltering / deadlocked talks"
+      ],
+      [
+       "تضارب المصالح الاستراتيجية",
+       "conflicting strategic interests",
+       "clashing / competing strategic interests"
+      ],
+      [
+       "اندلاع المواجهة العسكرية",
+       "the outbreak of the military confrontation",
+       "the eruption / onset of the military confrontation"
+      ],
+      [
+       "اتسع نطاق الأزمة",
+       "the crisis has widened in scope",
+       "the crisis has expanded / spread"
+      ],
+      [
+       "تهدد أمن المنطقة",
+       "threaten regional security",
+       "endanger / jeopardise the region's security"
+      ],
+      [
+       "استقرار الاقتصاد العالمي",
+       "the stability of the global economy",
+       "global economic stability"
+      ],
+      [
+       "اضطراب الملاحة",
+       "disruption to navigation",
+       "disruption to shipping / disrupted maritime traffic"
+      ],
+      [
+       "مضيق هرمز",
+       "the Strait of Hormuz"
+      ],
+      [
+       "ممرًا حيويًا",
+       "a vital passage",
+       "a vital waterway / a crucial artery"
+      ],
+      [
+       "نقل النفط والغاز",
+       "the transport of oil and gas",
+       "oil and gas shipments"
+      ],
+      [
+       "خصوصًا",
+       "particularly",
+       "especially / notably / in particular"
+      ]
+     ],
+     "notes": [
+      "تعثر (stumbling, losing momentum) is weaker than انهيار: “stalled / faltering”, not “collapsed”."
+     ]
+    },
+    {
+     "src": "وتسعى واشنطن إلى ممارسة الضغط على طهران من خلال العقوبات والحصار البحري والتهديد باستخدام القوة العسكرية، بينما تؤكد إيران رفضها الخضوع للضغوط الأمريكية، وتطالب بتلبية شروطها قبل التوصل إلى اتفاق جديد. وقد تعثرت الجهود الدبلوماسية رغم الوساطات التي تقودها دول إقليمية، من بينها قطر، بهدف إعادة فتح المضيق ووقف الأعمال العدائية.",
+     "tr": "Washington seeks to pressure Tehran through sanctions, a naval blockade and the threat of military force, while Iran insists it will not yield to American pressure and demands that its conditions be met before any new agreement is reached. Diplomatic efforts have faltered despite mediation led by regional states, including Qatar, aimed at reopening the strait and ending hostilities.",
+     "kw": [
+      [
+       "تسعى إلى",
+       "seeks to",
+       "is trying to / aims to / is endeavouring to"
+      ],
+      [
+       "ممارسة الضغط على",
+       "to put pressure on",
+       "to exert pressure on / to pressure"
+      ],
+      [
+       "العقوبات",
+       "sanctions"
+      ],
+      [
+       "الحصار البحري",
+       "a naval blockade",
+       "a maritime / sea blockade"
+      ],
+      [
+       "التهديد باستخدام القوة العسكرية",
+       "the threat of military force",
+       "threatening to use military force"
+      ],
+      [
+       "تؤكد … رفضها الخضوع",
+       "insists it will not yield",
+       "reaffirms its refusal to bow / stresses its refusal to give in"
+      ],
+      [
+       "الخضوع للضغوط",
+       "yield to pressure",
+       "bow / give in / succumb to pressure"
+      ],
+      [
+       "تطالب بتلبية شروطها",
+       "demands that its conditions be met",
+       "calls for its terms to be met"
+      ],
+      [
+       "التوصل إلى اتفاق جديد",
+       "reach a new agreement",
+       "strike / conclude a new deal"
+      ],
+      [
+       "تعثرت الجهود الدبلوماسية",
+       "diplomatic efforts have faltered",
+       "have stalled / have hit a wall"
+      ],
+      [
+       "الوساطات",
+       "mediation",
+       "mediation efforts / brokering"
+      ],
+      [
+       "دول إقليمية",
+       "regional states",
+       "regional countries / regional powers"
+      ],
+      [
+       "إعادة فتح المضيق",
+       "reopening the strait"
+      ],
+      [
+       "وقف الأعمال العدائية",
+       "ending hostilities",
+       "a halt / cessation of hostilities"
+      ]
+     ],
+     "notes": [
+      "وقف الأعمال العدائية: “cessation of hostilities” is the formal term; “ceasefire” is looser and more political."
+     ]
+    },
+    {
+     "src": "ولا تقتصر تداعيات هذا الصراع على الطرفين، بل تمتد إلى دول الخليج واليمن وأسواق الطاقة العالمية، حيث يؤدي استمرار التوتر إلى ارتفاع التكاليف الاقتصادية وزيادة المخاوف الأمنية.",
+     "tr": "The repercussions of this conflict are not limited to the two sides; they extend to the Gulf states, Yemen and global energy markets, as continued tension leads to higher economic costs and heightened security concerns.",
+     "kw": [
+      [
+       "تداعيات",
+       "repercussions",
+       "implications / fallout / ramifications"
+      ],
+      [
+       "لا تقتصر على",
+       "are not limited to",
+       "are not confined to / do not stop at"
+      ],
+      [
+       "الطرفين",
+       "the two sides",
+       "both parties / the parties to the conflict"
+      ],
+      [
+       "تمتد إلى",
+       "extend to",
+       "spill over into / reach"
+      ],
+      [
+       "دول الخليج",
+       "the Gulf states",
+       "the Gulf countries"
+      ],
+      [
+       "أسواق الطاقة العالمية",
+       "global energy markets"
+      ],
+      [
+       "استمرار التوتر",
+       "continued tension",
+       "ongoing / persistent tension"
+      ],
+      [
+       "ارتفاع التكاليف الاقتصادية",
+       "higher economic costs",
+       "rising economic costs"
+      ],
+      [
+       "المخاوف الأمنية",
+       "security concerns",
+       "security fears / worries"
+      ]
+     ]
+    },
+    {
+     "src": "وفي ظل هذه الظروف، يبقى الحل الدبلوماسي ضرورة ملحة لتجنب اتساع الحرب. فالحوار المتبادل، واحترام القانون الدولي، وضمان حرية الملاحة، تمثل ركائز أساسية لتحقيق الاستقرار الإقليمي وحماية المدنيين من آثار النزاعات المسلحة.",
+     "tr": "In these circumstances, a diplomatic solution remains an urgent necessity to prevent the war from widening. Mutual dialogue, respect for international law and the guarantee of freedom of navigation are fundamental pillars for achieving regional stability and protecting civilians from the effects of armed conflicts.",
+     "kw": [
+      [
+       "في ظل هذه الظروف",
+       "in these circumstances",
+       "under these conditions / given this situation"
+      ],
+      [
+       "الحل الدبلوماسي",
+       "a diplomatic solution",
+       "a diplomatic settlement / a negotiated solution"
+      ],
+      [
+       "ضرورة ملحة",
+       "an urgent necessity",
+       "a pressing need / an urgent imperative"
+      ],
+      [
+       "تجنب اتساع الحرب",
+       "to prevent the war from widening",
+       "to avoid a wider war / to keep the war from spreading"
+      ],
+      [
+       "الحوار المتبادل",
+       "mutual dialogue",
+       "reciprocal dialogue / dialogue based on mutual respect"
+      ],
+      [
+       "احترام القانون الدولي",
+       "respect for international law",
+       "adherence to / compliance with international law"
+      ],
+      [
+       "ضمان حرية الملاحة",
+       "the guarantee of freedom of navigation",
+       "safeguarding / ensuring freedom of navigation"
+      ],
+      [
+       "ركائز أساسية",
+       "fundamental pillars",
+       "key pillars / cornerstones"
+      ],
+      [
+       "الاستقرار الإقليمي",
+       "regional stability"
+      ],
+      [
+       "حماية المدنيين",
+       "protecting civilians",
+       "the protection of civilians"
+      ],
+      [
+       "آثار النزاعات المسلحة",
+       "the effects of armed conflicts",
+       "the impact / toll of armed conflicts"
+      ]
+     ]
+    }
+   ],
+   "names": [
+    [
+     "الولايات المتحدة الأمريكية",
+     "the United States of America",
+     "the US / the USA"
+    ],
+    [
+     "إيران",
+     "Iran"
+    ],
+    [
+     "واشنطن",
+     "Washington"
+    ],
+    [
+     "طهران",
+     "Tehran"
+    ],
+    [
+     "مضيق هرمز",
+     "the Strait of Hormuz"
+    ],
+    [
+     "قطر",
+     "Qatar"
+    ],
+    [
+     "اليمن",
+     "Yemen"
+    ],
+    [
+     "الشرق الأوسط",
+     "the Middle East"
+    ]
+   ]
+  }
+ ]
+}

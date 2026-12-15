@@ -1,0 +1,924 @@
+{
+ "id": "tr-en-ar",
+ "cat": "translation",
+ "title": "English to Arabic",
+ "from": "en",
+ "to": "ar",
+ "prof": "Mr Ben Aicha",
+ "lessons": [
+  {
+   "id": "l1",
+   "date": "Date TBC",
+   "title": "Fashion: More Than Just a Trend",
+   "info": [
+    "Class text, undated",
+    "General text"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "Fashion: More Than Just a Trend",
+     "tr": "الموضة: أكثر من مجرد صيحة",
+     "kw": [
+      [
+       "Fashion",
+       "الموضة",
+       "الأزياء / عالم الموضة"
+      ],
+      [
+       "More than just a trend",
+       "أكثر من مجرد صيحة",
+       "ليست مجرد موضة عابرة"
+      ],
+      [
+       "Trend",
+       "صيحة",
+       "اتجاه / توجّه / موضة"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "Fashion is an important part of modern society. It is not simply about wearing beautiful clothes or following the latest trends; it is also a way for people to express their personalities, identities, and cultural backgrounds. Throughout history, fashion has changed according to social, economic, and cultural developments.",
+     "tr": "الموضة جزء مهم من المجتمع الحديث. فهي ليست مجرد ارتداء ملابس جميلة أو اتباع أحدث الصيحات، بل هي أيضًا وسيلة يعبّر بها الناس عن شخصياتهم وهوياتهم وخلفياتهم الثقافية. وعلى مرّ التاريخ، تغيّرت الموضة بحسب التطورات الاجتماعية والاقتصادية والثقافية.",
+     "kw": [
+      [
+       "modern society",
+       "المجتمع الحديث",
+       "المجتمع المعاصر"
+      ],
+      [
+       "It is not simply about wearing",
+       "ليست مجرد ارتداء",
+       "لا تقتصر على ارتداء / ليست مسألة ارتداء فحسب"
+      ],
+      [
+       "the latest trends",
+       "أحدث الصيحات",
+       "آخر صيحات الموضة / أحدث الاتجاهات"
+      ],
+      [
+       "a way for people to express",
+       "وسيلة يعبّر بها الناس عن",
+       "طريقة يُظهر بها الناس / سبيل للتعبير عن"
+      ],
+      [
+       "personalities, identities",
+       "شخصياتهم وهوياتهم",
+       "ذواتهم وهويّاتهم"
+      ],
+      [
+       "cultural backgrounds",
+       "خلفياتهم الثقافية",
+       "مرجعياتهم الثقافية / أصولهم الثقافية"
+      ],
+      [
+       "Throughout history",
+       "على مرّ التاريخ",
+       "عبر التاريخ / على امتداد العصور"
+      ],
+      [
+       "according to",
+       "بحسب",
+       "تبعًا لـ / وفقًا لـ / تماشيًا مع"
+      ],
+      [
+       "developments",
+       "التطورات",
+       "المستجدات / التحولات"
+      ]
+     ],
+     "notes": [
+      "“Not simply X; it is also Y” = ليست مجرد X، بل هي أيضًا Y. Keep the contrast frame instead of translating word for word.",
+      "“Throughout history” is idiomatic as على مرّ التاريخ or عبر العصور, not طوال التاريخ."
+     ]
+    },
+    {
+     "src": "Today, the fashion industry is one of the most influential industries in the world. Famous designers and international brands introduce new collections every season, while social media platforms play a major role in spreading fashion trends among young people. Celebrities and influencers also influence the way people dress and choose their styles.",
+     "tr": "تُعدّ صناعة الأزياء اليوم من أكثر الصناعات تأثيرًا في العالم. فيطرح مصمّمو الأزياء المشهورون والعلامات التجارية العالمية مجموعات جديدة في كل موسم، بينما تؤدي منصات التواصل الاجتماعي دورًا كبيرًا في نشر صيحات الموضة بين الشباب. كما يؤثر المشاهير والمؤثرون في طريقة لباس الناس واختيارهم لأساليبهم.",
+     "kw": [
+      [
+       "the fashion industry",
+       "صناعة الأزياء",
+       "قطاع الموضة / صناعة الموضة"
+      ],
+      [
+       "one of the most influential",
+       "من أكثر … تأثيرًا",
+       "من أبرز … وأوسعها نفوذًا"
+      ],
+      [
+       "Famous designers",
+       "مصمّمو الأزياء المشهورون",
+       "كبار المصمّمين / مصمّمون مرموقون"
+      ],
+      [
+       "international brands",
+       "العلامات التجارية العالمية",
+       "الماركات العالمية / العلامات الدولية"
+      ],
+      [
+       "introduce new collections",
+       "يطرحون مجموعات جديدة",
+       "يعرضون مجموعات جديدة / يكشفون عن مجموعات جديدة"
+      ],
+      [
+       "every season",
+       "في كل موسم",
+       "كل موسم"
+      ],
+      [
+       "social media platforms",
+       "منصات التواصل الاجتماعي",
+       "وسائل التواصل الاجتماعي / مواقع التواصل الاجتماعي"
+      ],
+      [
+       "play a major role",
+       "تؤدي دورًا كبيرًا",
+       "تلعب دورًا رئيسيًا / تضطلع بدور محوري"
+      ],
+      [
+       "spreading",
+       "نشر",
+       "ترويج / إشاعة"
+      ],
+      [
+       "Celebrities",
+       "المشاهير",
+       "النجوم / أصحاب الشهرة"
+      ],
+      [
+       "influencers",
+       "المؤثرون",
+       "المؤثرون الرقميون / مشاهير مواقع التواصل"
+      ],
+      [
+       "choose their styles",
+       "اختيار أساليبهم",
+       "اختيار أنماط لباسهم / تحديد إطلالتهم"
+      ]
+     ],
+     "notes": [
+      "Formal Arabic prefers يؤثر في to يؤثر على."
+     ]
+    },
+    {
+     "src": "However, the fashion industry faces several challenges. One of the most serious problems is fast fashion, which encourages people to buy large quantities of inexpensive clothing, creating environmental pollution and textile waste. In recent years, many designers and brands have started promoting sustainable fashion by using recycled materials and environmentally friendly production methods.",
+     "tr": "غير أن صناعة الأزياء تواجه عدة تحديات. ومن أخطر هذه المشكلات الموضة السريعة، التي تشجّع الناس على شراء كميات كبيرة من الملابس الرخيصة، مما يتسبب في التلوث البيئي ونفايات المنسوجات. وفي السنوات الأخيرة، بدأ كثير من المصممين والعلامات التجارية الترويج للموضة المستدامة عبر استخدام مواد مُعاد تدويرها وأساليب إنتاج صديقة للبيئة.",
+     "kw": [
+      [
+       "However",
+       "غير أن",
+       "لكن / إلا أن / ومع ذلك"
+      ],
+      [
+       "faces several challenges",
+       "تواجه عدة تحديات",
+       "تواجه جملة من التحديات / تعترضها تحديات عدة"
+      ],
+      [
+       "One of the most serious problems",
+       "من أخطر المشكلات",
+       "من أبرز المشكلات / من أشد المشكلات خطورة"
+      ],
+      [
+       "fast fashion",
+       "الموضة السريعة",
+       "الأزياء السريعة"
+      ],
+      [
+       "encourages people to buy",
+       "تشجّع الناس على شراء",
+       "تحثّ الناس على شراء / تدفع الناس إلى شراء"
+      ],
+      [
+       "large quantities",
+       "كميات كبيرة",
+       "كميات ضخمة"
+      ],
+      [
+       "inexpensive clothing",
+       "ملابس رخيصة",
+       "ملابس زهيدة الثمن / ملابس بأسعار منخفضة"
+      ],
+      [
+       "environmental pollution",
+       "التلوث البيئي",
+       "تلوث البيئة"
+      ],
+      [
+       "textile waste",
+       "نفايات المنسوجات",
+       "مخلفات النسيج / نفايات الأقمشة"
+      ],
+      [
+       "In recent years",
+       "في السنوات الأخيرة",
+       "في الأعوام الأخيرة / خلال السنوات الماضية"
+      ],
+      [
+       "started promoting",
+       "بدؤوا الترويج لـ",
+       "شرعوا في الترويج لـ / أخذوا يروّجون لـ"
+      ],
+      [
+       "sustainable fashion",
+       "الموضة المستدامة",
+       "الأزياء المستدامة"
+      ],
+      [
+       "recycled materials",
+       "مواد مُعاد تدويرها",
+       "خامات مُعاد تدويرها"
+      ],
+      [
+       "environmentally friendly",
+       "صديقة للبيئة",
+       "غير ضارة بالبيئة / مراعية للبيئة"
+      ],
+      [
+       "production methods",
+       "أساليب الإنتاج",
+       "طرق الإنتاج"
+      ]
+     ],
+     "notes": [
+      "recycled ≠ recyclable: مُعاد تدويرها (already recycled) vs قابلة لإعادة التدوير (can be recycled)."
+     ]
+    },
+    {
+     "src": "Moreover, fashion has become a symbol of creativity, freedom, and diversity. People can choose different styles regardless of their age, nationality, or social background. Ultimately, fashion is not only about appearance; it is also a reflection of society, personal identity, and cultural change.",
+     "tr": "علاوة على ذلك، أصبحت الموضة رمزًا للإبداع والحرية والتنوع. إذ يمكن للناس اختيار أساليب مختلفة بغضّ النظر عن أعمارهم أو جنسياتهم أو خلفياتهم الاجتماعية. وفي نهاية المطاف، لا تقتصر الموضة على المظهر الخارجي فحسب، بل هي أيضًا انعكاس للمجتمع والهوية الشخصية والتغيّر الثقافي.",
+     "kw": [
+      [
+       "Moreover",
+       "علاوة على ذلك",
+       "فضلًا عن ذلك / زِد على ذلك / كما أنّ"
+      ],
+      [
+       "a symbol of",
+       "رمز لـ",
+       "دليل على / رمز يعبّر عن"
+      ],
+      [
+       "diversity",
+       "التنوع",
+       "التعددية / الاختلاف"
+      ],
+      [
+       "regardless of",
+       "بغضّ النظر عن",
+       "بصرف النظر عن / دون اعتبار لـ"
+      ],
+      [
+       "social background",
+       "الخلفية الاجتماعية",
+       "الأصل الاجتماعي / الوسط الاجتماعي"
+      ],
+      [
+       "Ultimately",
+       "في نهاية المطاف",
+       "في المحصلة / في الأخير"
+      ],
+      [
+       "not only about appearance",
+       "لا تقتصر على المظهر",
+       "ليست مسألة مظهر فحسب"
+      ],
+      [
+       "a reflection of",
+       "انعكاس لـ",
+       "مرآة لـ / تجسيد لـ"
+      ],
+      [
+       "personal identity",
+       "الهوية الشخصية",
+       "الهوية الفردية"
+      ],
+      [
+       "cultural change",
+       "التغيّر الثقافي",
+       "التحوّل الثقافي"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "date": "Date TBC",
+   "title": "The Rise of China’s Automotive Industry",
+   "info": [
+    "Class text, undated",
+    "News-based text (AP data, Sept 2026)"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "The Rise of China's Automotive Industry",
+     "tr": "صعود صناعة السيارات في الصين",
+     "kw": [
+      [
+       "The Rise of",
+       "صعود",
+       "نهوض / بروز / ازدهار"
+      ],
+      [
+       "Automotive industry",
+       "صناعة السيارات",
+       "قطاع السيارات / صناعة المركبات"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "China's automotive industry has experienced remarkable growth over the past decade, becoming a major force in the global car market. Chinese manufacturers have invested heavily in electric vehicles, battery technology, and intelligent driving systems, allowing them to compete with established international brands.",
+     "tr": "شهدت صناعة السيارات في الصين نموًا لافتًا خلال العقد الماضي، لتصبح قوة رئيسية في سوق السيارات العالمية. وقد استثمرت الشركات المصنِّعة الصينية بكثافة في المركبات الكهربائية وتقنيات البطاريات وأنظمة القيادة الذكية، مما مكّنها من منافسة العلامات التجارية الدولية الراسخة.",
+     "kw": [
+      [
+       "has experienced remarkable growth",
+       "شهدت نموًا لافتًا",
+       "حققت نموًا ملحوظًا / سجّلت نموًا لافتًا"
+      ],
+      [
+       "over the past decade",
+       "خلال العقد الماضي",
+       "على مدى العقد الأخير / في العشرية الأخيرة"
+      ],
+      [
+       "a major force",
+       "قوة رئيسية",
+       "قوة كبرى / لاعب رئيسي"
+      ],
+      [
+       "the global car market",
+       "سوق السيارات العالمية",
+       "سوق السيارات الدولية"
+      ],
+      [
+       "Chinese manufacturers",
+       "الشركات المصنِّعة الصينية",
+       "المصنّعون الصينيون / الصانعون الصينيون"
+      ],
+      [
+       "invested heavily in",
+       "استثمرت بكثافة في",
+       "ضخّت استثمارات ضخمة في / استثمرت بشكل كبير في"
+      ],
+      [
+       "electric vehicles",
+       "المركبات الكهربائية",
+       "السيارات الكهربائية"
+      ],
+      [
+       "battery technology",
+       "تقنيات البطاريات",
+       "تكنولوجيا البطاريات"
+      ],
+      [
+       "intelligent driving systems",
+       "أنظمة القيادة الذكية",
+       "منظومات القيادة الذكية"
+      ],
+      [
+       "compete with",
+       "منافسة",
+       "التنافس مع / مزاحمة"
+      ],
+      [
+       "established international brands",
+       "العلامات التجارية الدولية الراسخة",
+       "الماركات العالمية العريقة / الشركات العالمية الراسخة"
+      ]
+     ],
+     "notes": [
+      "“allowing them to compete” is a result clause: مما مكّنها من منافسة. Avoid a literal participle."
+     ]
+    },
+    {
+     "src": "According to the Associated Press, China's passenger-car exports surged by 64% in September 2026 compared with the same month in 2025, reaching approximately 919,000 vehicles. This growth reflects increasing international demand for Chinese electric and hybrid cars.",
+     "tr": "وفقًا لوكالة أسوشيتد برس، قفزت صادرات الصين من سيارات الركاب بنسبة 64% في سبتمبر 2026 مقارنةً بالشهر نفسه من عام 2025، لتبلغ نحو 919 ألف سيارة. ويعكس هذا النمو تزايد الطلب الدولي على السيارات الصينية الكهربائية والهجينة.",
+     "kw": [
+      [
+       "According to",
+       "وفقًا لـ",
+       "حسب / طبقًا لـ / بحسب ما ذكرته"
+      ],
+      [
+       "Associated Press",
+       "وكالة أسوشيتد برس",
+       "وكالة الأسوشيتد برس"
+      ],
+      [
+       "passenger-car exports",
+       "صادرات سيارات الركاب",
+       "صادرات السيارات السياحية / صادرات سيارات الركوب"
+      ],
+      [
+       "surged by 64%",
+       "قفزت بنسبة 64%",
+       "ارتفعت بنسبة 64% / سجّلت ارتفاعًا حادًا بنسبة 64%"
+      ],
+      [
+       "compared with the same month in 2025",
+       "مقارنةً بالشهر نفسه من عام 2025",
+       "بالمقارنة مع الشهر ذاته من 2025"
+      ],
+      [
+       "reaching approximately",
+       "لتبلغ نحو",
+       "لتصل إلى ما يقارب / لتناهز"
+      ],
+      [
+       "This growth reflects",
+       "يعكس هذا النمو",
+       "يدل هذا النمو على / يعبّر هذا النمو عن"
+      ],
+      [
+       "increasing international demand",
+       "تزايد الطلب الدولي",
+       "ارتفاع الطلب العالمي / الطلب المتنامي"
+      ],
+      [
+       "hybrid cars",
+       "السيارات الهجينة",
+       "السيارات المختلطة / سيارات الهايبرد"
+      ]
+     ],
+     "notes": [
+      "In Algerian usage، “passenger car” is often السيارة السياحية (véhicule de tourisme); سيارات الركاب is the pan-Arab alternative.",
+      "64% can be written 64% or 64 في المائة / 64 بالمائة."
+     ]
+    },
+    {
+     "src": "However, the industry faces significant challenges. Fierce domestic competition, price wars, and trade restrictions in foreign markets are putting pressure on manufacturers. Despite these obstacles, Chinese companies continue expanding into Europe, Africa, Southeast Asia, and Latin America. Their future success will depend on innovation, quality, competitive prices, and their ability to adapt to international regulations.",
+     "tr": "غير أن القطاع يواجه تحديات كبيرة. فالمنافسة المحلية الشرسة وحروب الأسعار والقيود التجارية في الأسواق الأجنبية تضغط على المصنّعين. ورغم هذه العقبات، تواصل الشركات الصينية التوسع في أوروبا وإفريقيا وجنوب شرق آسيا وأمريكا اللاتينية. وسيعتمد نجاحها في المستقبل على الابتكار والجودة والأسعار التنافسية وقدرتها على التكيّف مع اللوائح الدولية.",
+     "kw": [
+      [
+       "significant challenges",
+       "تحديات كبيرة",
+       "تحديات جسيمة / تحديات جوهرية"
+      ],
+      [
+       "Fierce domestic competition",
+       "المنافسة المحلية الشرسة",
+       "المنافسة الداخلية الحادة / منافسة محلية ضارية"
+      ],
+      [
+       "price wars",
+       "حروب الأسعار",
+       "حرب الأسعار"
+      ],
+      [
+       "trade restrictions",
+       "القيود التجارية",
+       "القيود على التجارة / الحواجز التجارية"
+      ],
+      [
+       "foreign markets",
+       "الأسواق الأجنبية",
+       "الأسواق الخارجية"
+      ],
+      [
+       "putting pressure on",
+       "تضغط على",
+       "تمارس ضغوطًا على / تثقل كاهل"
+      ],
+      [
+       "Despite these obstacles",
+       "رغم هذه العقبات",
+       "على الرغم من هذه العوائق / برغم هذه العراقيل"
+      ],
+      [
+       "continue expanding into",
+       "تواصل التوسع في",
+       "لا تزال تتوسع في / تواصل الانتشار في"
+      ],
+      [
+       "Southeast Asia",
+       "جنوب شرق آسيا"
+      ],
+      [
+       "depend on",
+       "تعتمد على",
+       "تتوقف على / ترتهن بـ"
+      ],
+      [
+       "innovation",
+       "الابتكار",
+       "التجديد"
+      ],
+      [
+       "competitive prices",
+       "الأسعار التنافسية",
+       "أسعار منافسة"
+      ],
+      [
+       "adapt to",
+       "التكيّف مع",
+       "التأقلم مع / مواءمة أوضاعها مع"
+      ],
+      [
+       "international regulations",
+       "اللوائح الدولية",
+       "القوانين والأنظمة الدولية"
+      ]
+     ],
+     "notes": [
+      "trade restrictions (limits imposed) ≠ trade barriers (obstacles): القيود vs الحواجز."
+     ]
+    }
+   ],
+   "names": [
+    [
+     "Associated Press (AP)",
+     "وكالة أسوشيتد برس"
+    ],
+    [
+     "China",
+     "الصين"
+    ],
+    [
+     "Europe",
+     "أوروبا"
+    ],
+    [
+     "Africa",
+     "إفريقيا",
+     "أفريقيا"
+    ],
+    [
+     "Southeast Asia",
+     "جنوب شرق آسيا"
+    ],
+    [
+     "Latin America",
+     "أمريكا اللاتينية"
+    ]
+   ]
+  },
+  {
+   "id": "l3",
+   "date": "Sun 6 Dec",
+   "title": "Official Authorization",
+   "info": [
+    "Class text, document dated 6 Dec 2026",
+    "Administrative and legal text"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "src": "Official Authorization",
+     "tr": "تفويض رسمي",
+     "kw": [
+      [
+       "Authorization",
+       "تفويض",
+       "وكالة / توكيل / إذن"
+      ],
+      [
+       "Official",
+       "رسمي",
+       "إداري / رسمي موثّق"
+      ]
+     ],
+     "h": 1
+    },
+    {
+     "src": "REPUBLIC OF [COUNTRY] — MINISTRY OF JUSTICE",
+     "tr": "جمهورية [اسم البلد] — وزارة العدل",
+     "lb": "Header",
+     "kw": [
+      [
+       "Republic of [COUNTRY]",
+       "جمهورية [اسم البلد]",
+       "جمهورية [الدولة]"
+      ],
+      [
+       "Ministry of Justice",
+       "وزارة العدل"
+      ]
+     ],
+     "m": 1
+    },
+    {
+     "src": "Document Reference No.:",
+     "tr": "رقم مرجع الوثيقة:",
+     "lb": "Reference",
+     "kw": [
+      [
+       "Document Reference No.",
+       "رقم مرجع الوثيقة",
+       "رقم الوثيقة / الرقم المرجعي"
+      ]
+     ],
+     "m": 1
+    },
+    {
+     "src": "I, the undersigned: Full Name: · Date of Birth: · Place of Birth: · Nationality: Algerian · Identity Card No.:",
+     "tr": "أنا الموقّع أدناه: الاسم الكامل: · تاريخ الميلاد: · مكان الميلاد: · الجنسية: جزائرية · رقم بطاقة التعريف:",
+     "lb": "Declarant",
+     "kw": [
+      [
+       "I, the undersigned",
+       "أنا الموقّع أدناه",
+       "أنا الموقّع أسفله / الموقّعة أدناه (fém.)"
+      ],
+      [
+       "Full Name",
+       "الاسم الكامل",
+       "الاسم واللقب / الاسم الثلاثي"
+      ],
+      [
+       "Date of Birth",
+       "تاريخ الميلاد",
+       "تاريخ الازدياد / تاريخ الولادة"
+      ],
+      [
+       "Place of Birth",
+       "مكان الميلاد",
+       "مكان الازدياد / محل الميلاد"
+      ],
+      [
+       "Nationality",
+       "الجنسية"
+      ],
+      [
+       "Identity Card No.",
+       "رقم بطاقة التعريف",
+       "رقم بطاقة التعريف الوطنية / رقم بطاقة الهوية"
+      ]
+     ],
+     "notes": [
+      "Arabic forces a gender choice: الموقّع / الموقّعة. In Algerian forms the usual wording is الاسم واللقب، تاريخ ومكان الازدياد، بطاقة التعريف الوطنية."
+     ]
+    },
+    {
+     "src": "Hereby authorize: Full Name: · Date of Birth: · Place of Birth: · Nationality: Algerian · Identity Card No.:",
+     "tr": "أفوّض بموجب هذا: الاسم الكامل: · تاريخ الميلاد: · مكان الميلاد: · الجنسية: جزائرية · رقم بطاقة التعريف:",
+     "lb": "Representative",
+     "kw": [
+      [
+       "Hereby",
+       "بموجب هذا",
+       "بمقتضى هذه الوثيقة / بهذا"
+      ],
+      [
+       "authorize",
+       "أفوّض",
+       "أوكّل / أمنح تفويضًا إلى"
+      ]
+     ],
+     "notes": [
+      "تفويض (delegation) vs وكالة / توكيل (power of attorney): check which one the class used for “authorization”."
+     ]
+    },
+    {
+     "src": "To act on my behalf and represent me before the relevant administrative authorities for the purpose of submitting, collecting, and signing documents related to my personal and administrative affairs.",
+     "tr": "للتصرف نيابةً عني وتمثيلي أمام السلطات الإدارية المختصة بغرض إيداع الوثائق المتعلقة بشؤوني الشخصية والإدارية واستلامها والتوقيع عليها.",
+     "kw": [
+      [
+       "To act on my behalf",
+       "للتصرف نيابةً عني",
+       "للعمل باسمي / ليقوم مقامي"
+      ],
+      [
+       "represent me before",
+       "تمثيلي أمام",
+       "النيابة عني أمام"
+      ],
+      [
+       "the relevant administrative authorities",
+       "السلطات الإدارية المختصة",
+       "الجهات الإدارية المعنية / الهيئات الإدارية ذات الصلة"
+      ],
+      [
+       "for the purpose of",
+       "بغرض",
+       "لغرض / قصد / بهدف"
+      ],
+      [
+       "submitting",
+       "إيداع",
+       "تقديم / تسليم"
+      ],
+      [
+       "collecting",
+       "استلام",
+       "تسلّم / سحب"
+      ],
+      [
+       "signing",
+       "التوقيع على",
+       "الإمضاء على"
+      ],
+      [
+       "personal and administrative affairs",
+       "شؤوني الشخصية والإدارية",
+       "أموري الشخصية والإدارية"
+      ]
+     ]
+    },
+    {
+     "src": "The authorized representative is also empowered to complete the necessary administrative procedures, provide the required supporting documents, and receive official correspondence on my behalf.",
+     "tr": "كما يخوَّل الوكيل المفوَّض استكمال الإجراءات الإدارية اللازمة، وتقديم الوثائق الثبوتية المطلوبة، واستلام المراسلات الرسمية نيابةً عني.",
+     "kw": [
+      [
+       "authorized representative",
+       "الوكيل المفوَّض",
+       "الممثل المفوَّض / المفوَّض"
+      ],
+      [
+       "is empowered to",
+       "يخوَّل",
+       "له صلاحية / يملك صلاحية / مخوَّل بـ"
+      ],
+      [
+       "complete the necessary … procedures",
+       "استكمال الإجراءات … اللازمة",
+       "إتمام الإجراءات الضرورية / إنجاز الإجراءات المطلوبة"
+      ],
+      [
+       "administrative procedures",
+       "الإجراءات الإدارية",
+       "المساعي الإدارية"
+      ],
+      [
+       "supporting documents",
+       "الوثائق الثبوتية",
+       "المستندات الداعمة / الوثائق المؤيدة"
+      ],
+      [
+       "official correspondence",
+       "المراسلات الرسمية",
+       "المراسلات الإدارية / المكاتبات الرسمية"
+      ],
+      [
+       "on my behalf",
+       "نيابةً عني",
+       "باسمي / بالنيابة عني"
+      ]
+     ],
+     "notes": [
+      "Supporting documents is usually الوثائق الثبوتية (pièces justificatives) in Algerian administrative Arabic."
+     ]
+    },
+    {
+     "src": "This authorization shall remain valid for a period of six months from the date of signature, unless revoked earlier in writing by the undersigned.",
+     "tr": "تظل هذه الوكالة سارية المفعول لمدة ستة أشهر ابتداءً من تاريخ التوقيع، ما لم يلغِها الموقّع أدناه كتابيًا قبل ذلك.",
+     "kw": [
+      [
+       "shall remain valid",
+       "تظل سارية المفعول",
+       "تبقى سارية / تبقى صالحة"
+      ],
+      [
+       "for a period of",
+       "لمدة",
+       "لفترة / مدة"
+      ],
+      [
+       "from the date of signature",
+       "ابتداءً من تاريخ التوقيع",
+       "اعتبارًا من تاريخ التوقيع / من تاريخ الإمضاء"
+      ],
+      [
+       "unless revoked",
+       "ما لم يلغِها",
+       "ما لم تُسحب / ما لم يُرجع عنها"
+      ],
+      [
+       "earlier",
+       "قبل ذلك",
+       "قبل انقضائها"
+      ],
+      [
+       "in writing",
+       "كتابيًا",
+       "كتابةً / بمحرر كتابي"
+      ],
+      [
+       "the undersigned",
+       "الموقّع أدناه",
+       "الموقّع أسفله"
+      ]
+     ]
+    },
+    {
+     "src": "I hereby declare that all actions carried out by the authorized representative within the scope of this authorization shall be deemed to have been performed on my behalf.",
+     "tr": "وأقرّ بموجب هذه الوثيقة بأن جميع الأعمال التي يقوم بها الوكيل المفوَّض في حدود هذا التفويض تُعدّ بمثابة أعمال تمت نيابةً عني.",
+     "kw": [
+      [
+       "I hereby declare",
+       "أُقرّ بموجب هذه الوثيقة",
+       "أُصرّح بموجب هذا / أُعلن بموجب هذا"
+      ],
+      [
+       "actions carried out by",
+       "الأعمال التي يقوم بها",
+       "التصرفات التي يجريها / الإجراءات التي ينجزها"
+      ],
+      [
+       "within the scope of",
+       "في حدود",
+       "ضمن نطاق / في إطار"
+      ],
+      [
+       "shall be deemed",
+       "تُعدّ بمثابة",
+       "تُعتبر / يُعتدّ بها على أنها"
+      ],
+      [
+       "performed on my behalf",
+       "تمت نيابةً عني",
+       "أُنجزت باسمي"
+      ]
+     ],
+     "notes": [
+      "“Shall be deemed” is a legal fiction (تُعدّ / تُعتبر), not an obligation. “Shall” does not mean يجب here."
+     ]
+    },
+    {
+     "src": "Issued in Algiers, on 6 December 2026.",
+     "tr": "حُرّر بالجزائر العاصمة، في 6 ديسمبر 2026.",
+     "lb": "Place and date",
+     "kw": [
+      [
+       "Issued in",
+       "حُرّر بـ",
+       "صدر في / أُصدر في"
+      ],
+      [
+       "Algiers",
+       "الجزائر العاصمة",
+       "الجزائر"
+      ]
+     ],
+     "notes": [
+      "The closing formula حُرّر بـ … في … is the standard way to open a place-and-date line."
+     ],
+     "m": 1
+    },
+    {
+     "src": "The Authorizing Person · Full Name: · Signature:",
+     "tr": "الموكِّل · الاسم الكامل: · الإمضاء:",
+     "lb": "Signature block",
+     "kw": [
+      [
+       "The Authorizing Person",
+       "الموكِّل",
+       "المفوِّض / صاحب التفويض / مانح التفويض"
+      ],
+      [
+       "Signature",
+       "الإمضاء",
+       "التوقيع"
+      ]
+     ]
+    },
+    {
+     "src": "Official Certification · This document has been duly signed and certified by the competent authority. Date: · Official Seal:",
+     "tr": "التصديق الرسمي · صُدِّق على هذه الوثيقة بعد توقيعها حسب الأصول من قِبل السلطة المختصة. التاريخ: · الختم الرسمي:",
+     "lb": "Certification",
+     "kw": [
+      [
+       "Official Certification",
+       "التصديق الرسمي",
+       "المصادقة الرسمية / الشهادة الرسمية"
+      ],
+      [
+       "duly signed",
+       "موقّعة حسب الأصول",
+       "موقّعة وفق الأصول القانونية"
+      ],
+      [
+       "certified",
+       "مصدَّق عليها",
+       "مصادَق عليها / موثَّقة"
+      ],
+      [
+       "the competent authority",
+       "السلطة المختصة",
+       "الجهة المختصة / السلطة المخوَّلة"
+      ],
+      [
+       "Official Seal",
+       "الختم الرسمي",
+       "الطابع الرسمي"
+      ]
+     ]
+    }
+   ],
+   "names": [
+    [
+     "Algiers",
+     "الجزائر العاصمة"
+    ],
+    [
+     "Ministry of Justice",
+     "وزارة العدل"
+    ]
+   ]
+  }
+ ]
+}
