@@ -35,6 +35,13 @@ window.addEventListener('load', function () {
   } catch (e) {}
 });
 </script>
+<script>
+addEventListener('appinstalled',function(){
+  (function t(n){var g=window.goatcounter;
+    if(g&&g.count){g.count({path:'install',title:'App installed',event:true})}
+    else if(n<25)setTimeout(function(){t(n+1)},300)})(0);
+});
+</script>
 <script>(function(){var last;
 function hit(n){var g=window.goatcounter;if(!g||!g.count){if((n||0)<25)setTimeout(function(){hit((n||0)+1)},300);return}
 var p=location.hash.replace(/^#/,'')||'/';if(p===last)return;last=p;g.count({path:p,title:document.title})}
