@@ -55,6 +55,7 @@ window.Recall=function(app){
     clearTimeout(tm);G=null;scrollTo(0,0);const b=best();
     app.innerHTML=`<div class="rc">${back}<span class="pill">Memory span</span><h1>Word Span</h1>
 <p class="lede">15 words appear one at a time, 2 seconds each. Then recall as many as you can. No time limit for recalling.</p>
+<div class="rcabout"><p>This is a free-recall test of immediate verbal memory, like the word-list tests used in research and clinics (Rey, 1958). It shows how many words you can hold after seeing them once.</p><p>Most healthy adults remember roughly 6 to 9 of the 15 words. Sleep, stress and attention all move the number, so treat it as a snapshot, not a verdict.</p></div>
 <p class="sub" id="rcl">How will you recall?</p>
 <div class="rcseg" role="group" aria-labelledby="rcl"><button class="rcs" data-a="mode" data-v="type">Type them</button><button class="rcs" data-a="mode" data-v="paper">Paper or head</button></div>
 <p class="sub rchint" id="rch"></p>${b?`<p class="sub">Best: ${b} of ${N}</p>`:''}
@@ -69,7 +70,7 @@ window.Recall=function(app){
   function study(){
     scrollTo(0,0);
     app.innerHTML=`<div class="rc"><p class="rcn" id="rcn">Get ready</p><div class="rcbar" id="rcbar" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="0"><i id="rcf"></i></div>
-<div class="rcard" role="status" aria-live="polite"><span class="rcw off" id="rcw" data-notr></span></div><p><button class="btn" data-a="menu">Stop</button></p></div>`;
+<div class="rcard" role="status" aria-live="polite"><span class="rcw off" id="rcw" data-notr></span></div></div>`;
     const n=$('#rcn'),f=$('#rcf'),w=$('#rcw'),bar=$('#rcbar');
     const step=i=>{if(!live()||!G)return;if(i>=N)return recall();
       n.textContent=`Word ${i+1} of ${N}`;f.style.width=(i+1)/N*100+'%';bar.setAttribute('aria-valuenow',i+1);

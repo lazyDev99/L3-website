@@ -7,6 +7,8 @@
 .rcs{flex:1;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mut);font:700 .95rem var(--ui);cursor:pointer}
 .rcs:hover{color:var(--ink)}.rcs[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .rchint{min-height:3.4em;margin:.7rem .2rem 1rem}
+.rcabout{margin:0 0 1.3rem;padding:.8rem 1.1rem;background:var(--s);border:1px solid var(--line);border-radius:16px}
+.rcabout p{margin:.35rem 0;font-size:.95rem;line-height:1.55;color:var(--mut)}
 .rcgo,.rcfin{width:100%;min-height:54px;font-size:1.05rem;border-radius:14px}
 .rcn{font:700 .95rem var(--ui);color:var(--cx);margin:.4rem 0}
 .rcbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 1rem}
