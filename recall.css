@@ -1,0 +1,41 @@
+/* Word Span: uses the site's own tokens (light and dark), teal accent like Translation */
+.rc{max-width:620px;margin:0 auto;--c:var(--tr);--cx:var(--trx);--ct:var(--trt);--on:var(--tro)}
+.rc h1{font-size:clamp(2.2rem,8vw,3.2rem);margin-top:.3rem}
+.rc h2.rct{margin:.4rem 0 .6rem;font-size:1.6rem}
+.rc h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+.rcseg{display:flex;gap:.3rem;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:var(--s)}
+.rcs{flex:1;min-height:46px;border:0;border-radius:999px;background:none;color:var(--mut);font:700 .95rem var(--ui);cursor:pointer}
+.rcs:hover{color:var(--ink)}.rcs[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rchint{min-height:3.4em;margin:.7rem .2rem 1rem}
+.rcgo,.rcfin{width:100%;min-height:54px;font-size:1.05rem;border-radius:14px}
+.rcn{font:700 .95rem var(--ui);color:var(--cx);margin:.4rem 0}
+.rcbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:.4rem 0 1rem}
+.rcbar i{display:block;height:100%;width:0;background:var(--cx);border-radius:inherit;transition:width .25s}
+.rcard{display:grid;place-items:center;min-height:min(42vh,280px);padding:1.5rem;margin-bottom:1rem;text-align:center;background:var(--s);border:1px solid var(--line);border-radius:24px}
+.rcw{font:800 clamp(2.4rem,11vw,4.4rem)/1.1 var(--ui);letter-spacing:-.03em;overflow-wrap:anywhere;transition:opacity .15s}
+.rcw.off{opacity:0}
+.rcrow{display:flex;gap:.6rem}
+.rcin{flex:1;min-width:0;min-height:52px;padding:0 .9rem;border:1.5px solid var(--ctl);border-radius:12px;background:var(--s);color:var(--ink);font:600 1.15rem var(--ui)}
+.rcin:focus{outline:3px solid var(--cx);outline-offset:1px;border-color:var(--cx)}
+.rcrow .btn{min-width:84px}
+.rcmsg{min-height:1.6em;margin:.4rem .2rem 0}
+.rcchips{list-style:none;margin:.8rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.rcc{display:inline-flex;align-items:center;gap:.1rem;padding:.2rem .25rem .2rem .9rem;border-radius:999px;background:var(--ct);color:var(--cx);font:700 1rem var(--ui)}
+.rcc button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+.rcc button:hover{background:var(--line)}
+.rcc.rcr{padding:.3rem .9rem}
+.rcc.n{background:var(--int);color:var(--inx)}
+.rcc.x{background:var(--line);color:var(--mut)}
+.rct1{min-height:46px;padding:.3rem 1.1rem;border:1.5px solid var(--ctl);border-radius:999px;background:var(--s);color:var(--ink);font:700 1rem var(--ui);cursor:pointer}
+.rct1[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.rcscore{margin:.3rem 0;font:800 clamp(3.6rem,17vw,5.6rem)/1 var(--ui);letter-spacing:-.04em}
+.rcscore small{font-size:.38em;color:var(--mut);letter-spacing:0}
+.rcnew{color:var(--cx);font-weight:800}
+.rcstrip{display:flex;gap:4px;list-style:none;margin:.5rem 0;padding:0}
+.rcstrip li{flex:1;height:26px;border-radius:6px}
+.rcstrip .rcy{background:var(--cx)}.rcstrip .rcm{background:var(--in)}
+.rctip{margin:1.6rem 0 1.2rem;padding:.1rem 1rem;border-left:3px solid var(--c);color:var(--mut)}
+.rc .back{display:flex;width:fit-content;margin-bottom:.2rem}
+.rc p .btn{margin:0}
+.xbig.rcx{--xb:#0d3b34;--xf:#e6f5f2;--xa:#93d9c9}
+@media(prefers-reduced-motion:reduce){.rcw,.rcbar i{transition:none}}
