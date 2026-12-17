@@ -86,6 +86,7 @@ const FR={
 'A notes pad, a reference translation, and your own retention profile':'Un bloc-notes, une traduction de référence et votre profil de rétention',
 'Words stream in and fade like speech. Keep the ideas, rebuild them in the other language.':'Les mots défilent et s’effacent comme à l’oral. Retenez les idées, reconstruisez-les dans l’autre langue.',
 /* word span */
+'Switch to dark mode':'Passer en mode sombre','Switch to light mode':'Passer en mode clair',
 'Three ways to train. Two use your own lessons; Word Span is a pure memory test.':'Trois façons de s’entraîner. Deux utilisent vos propres cours ; Empan de mots est un pur test de mémoire.',
 'A term quiz and memory drills, built around your lessons.':'Un quiz de termes et des exercices de mémoire, construits autour de vos cours.',
 'Memory span':'Empan mémoire',
