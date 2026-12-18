@@ -560,8 +560,8 @@
      "m": 1
     },
     {
-     "src": "I, the undersigned: Full Name: · Date of Birth: · Place of Birth: · Nationality: Algerian · Identity Card No.:",
-     "tr": "أنا الموقّع أدناه: الاسم الكامل: · تاريخ الميلاد: · مكان الميلاد: · الجنسية: جزائرية · رقم بطاقة التعريف:",
+     "src": "I, the undersigned:",
+     "tr": "أنا الموقّع أدناه:",
      "lb": "Declarant",
      "kw": [
       [
@@ -596,11 +596,37 @@
      ],
      "notes": [
       "Arabic forces a gender choice: الموقّع / الموقّعة. In Algerian forms the usual wording is الاسم واللقب، تاريخ ومكان الازدياد، بطاقة التعريف الوطنية."
-     ]
+     ],
+     "m": 1
     },
     {
-     "src": "Hereby authorize: Full Name: · Date of Birth: · Place of Birth: · Nationality: Algerian · Identity Card No.:",
-     "tr": "أفوّض بموجب هذا: الاسم الكامل: · تاريخ الميلاد: · مكان الميلاد: · الجنسية: جزائرية · رقم بطاقة التعريف:",
+     "src": "Full Name:",
+     "tr": "الاسم الكامل:",
+     "m": 1
+    },
+    {
+     "src": "Date of Birth:",
+     "tr": "تاريخ الميلاد:",
+     "m": 1
+    },
+    {
+     "src": "Place of Birth:",
+     "tr": "مكان الميلاد:",
+     "m": 1
+    },
+    {
+     "src": "Nationality: Algerian",
+     "tr": "الجنسية: جزائرية",
+     "m": 1
+    },
+    {
+     "src": "Identity Card No.:",
+     "tr": "رقم بطاقة التعريف:",
+     "m": 1
+    },
+    {
+     "src": "Hereby authorize:",
+     "tr": "أفوّض بموجب هذا:",
      "lb": "Representative",
      "kw": [
       [
@@ -615,7 +641,33 @@
      ],
      "notes": [
       "تفويض (delegation) vs وكالة / توكيل (power of attorney): check which one the class used for “authorization”."
-     ]
+     ],
+     "m": 1
+    },
+    {
+     "src": "Full Name:",
+     "tr": "الاسم الكامل:",
+     "m": 1
+    },
+    {
+     "src": "Date of Birth:",
+     "tr": "تاريخ الميلاد:",
+     "m": 1
+    },
+    {
+     "src": "Place of Birth:",
+     "tr": "مكان الميلاد:",
+     "m": 1
+    },
+    {
+     "src": "Nationality: Algerian",
+     "tr": "الجنسية: جزائرية",
+     "m": 1
+    },
+    {
+     "src": "Identity Card No.:",
+     "tr": "رقم بطاقة التعريف:",
+     "m": 1
     },
     {
      "src": "To act on my behalf and represent me before the relevant administrative authorities for the purpose of submitting, collecting, and signing documents related to my personal and administrative affairs.",
