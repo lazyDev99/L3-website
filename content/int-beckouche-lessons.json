@@ -86,7 +86,7 @@
         },
         {
           "lb": "Candidat 1",
-          "src": "La politique de défense de l’Algérie est claire : l’Armée nationale populaire est mobilisée pour défendre la souveraineté nationale et l’intégrité du territoire, et non pour s’immiscer dans les affaires des autres.",
+          "src": "La politique de défense de l’Algérie est claire : l’Armée nationale populaire est mobilisée pour défendre la souveraineté nationale et l’intégrité du territoire, et non pour s’ingérer dans les affaires des autres.",
           "tr": "إن السياسة الدفاعية للجزائر واضحة: الجيش الوطني الشعبي مجنَّد للدفاع عن السيادة الوطنية وسلامة التراب الوطني، لا للتدخل في شؤون الآخرين.",
           "kw": [
             [
@@ -108,22 +108,25 @@
             ],
             [
               "S’ingérer dans les affaires des autres",
-              "التدخل في شؤون الآخرين"
+              "التدخل في شؤون الآخرين",
+              "التدخل في شؤون الغير"
             ]
           ]
         },
         {
           "lb": "Candidat 1",
-          "src": "Je m’emploierai à renforcer la sécurisation des frontières par des moyens modernes, tout en restant attaché au principe de non-ingérence dans les affaires intérieures des États. Au Mali comme en Libye, nous veillons à maîtriser la situation militaire, et nous croyons que le dialogue inclusif est la seule voie vers la stabilité.",
+          "src": "Je travaillerai à renforcer la sécurisation des frontières par des moyens modernes, tout en restant attaché au principe de non-ingérence dans les affaires intérieures des États. Au Mali comme en Libye, nous veillons à maîtriser la situation militaire, et nous croyons que le dialogue inclusif est la seule voie vers la stabilité.",
           "tr": "سأعمل على تعزيز التأمين الحدودي بالوسائل الحديثة، مع التمسك بمبدأ عدم التدخل في الشؤون الداخلية للدول. ففي مالي كما في ليبيا نضبط الحالة العسكرية، ونؤمن بأن الحوار الشامل هو السبيل الوحيد للاستقرار.",
           "kw": [
             [
               "Travailler à / S’employer à",
-              "عمل على"
+              "عمل على",
+              "سعى إلى"
             ],
             [
               "Sécurisation des frontières",
-              "تأمين الحدود"
+              "تأمين الحدود",
+              "حماية الحدود"
             ],
             [
               "Moyens modernes",
@@ -143,7 +146,8 @@
             ],
             [
               "La seule voie",
-              "السبيل الوحيد"
+              "السبيل الوحيد",
+              "الطريق الوحيد"
             ]
           ]
         },
@@ -187,15 +191,18 @@
             ],
             [
               "Pôle économique",
-              "قطب اقتصادي"
+              "قطب اقتصادي",
+              "مركز اقتصادي"
             ],
             [
               "Relancer les échanges",
-              "إعادة إحياء التبادل"
+              "إعادة إحياء التبادل",
+              "تنشيط التبادل"
             ],
             [
               "Cadre légal et transparent",
-              "إطار قانوني شفاف"
+              "إطار قانوني شفاف",
+              "إطار تشريعي شفاف"
             ]
           ]
         },
