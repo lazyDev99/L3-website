@@ -151,7 +151,7 @@ function lesson(mid,lid){
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};
-  if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
+  if(l.open)document.querySelectorAll('.cvr .cv').forEach(x=>x.classList.add('on'));if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
   else if(m.cat==='writing'||l.sections)ww();
   else wire();
 }
