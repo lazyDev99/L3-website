@@ -105,12 +105,13 @@ function lesson(mid,lid){
     const sd=x=>x==='ar'?'ka':'kf';
     const kr=k=>`<div class="kr${m.from==='ar'?' rt':''}"><span class="${sd(m.from)}"${rtl(m.from)}>${esc(k[0])}</span><span class="${sd(m.to)} cv" tabindex="0"${rtl(m.to)}>${esc(k[1])}${k[2]?`<span class="alt"> / ${esc(k[2])}</span>`:''}</span></div>`;
     const fh=l.paras.findIndex(p=>p.h),fm=(p,t)=>{t=esc(t);return p.dl?t.replace(/^([^-–]+[-–])/,'<b>$1</b>'):t};
-    const src=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}"${rtl(m.from)}>${esc(p.src)}</h3>`:`<p class="${p.m?'dl':'txt'}"${rtl(m.from)}>${bd(p,i)}${fm(p,p.src)}</p>`).join('');
+    const ff=(p,k,c)=>`<div class="ff"${rtl(k?m.to:m.from)}>${[k?p.tr:p.src,...p.f.map(x=>x[k])].map(t=>`<div${c}>${esc(t)}</div>`).join('')}</div>`;
+    const src=l.paras.map((p,i)=>p.f?ff(p,0,''):p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}"${rtl(m.from)}>${esc(p.src)}</h3>`:`<p class="${p.m?'dl':'txt'}"${rtl(m.from)}>${bd(p,i)}${fm(p,p.src)}</p>`).join('');
     const kg=(t,a)=>`<div class="kg"><div class="kh"><span class="gl">${t}</span><button class="btn mini" data-kp>Show ${KL}</button></div>${a.map(kr).join('')}</div>`;
     const kw=l.paras.map((p,i)=>p.kw?kg(lab[i],p.kw,'keyword'):'').join('')+(l.names?kg('Names and institutions',l.names,'name'):'');
-    const tr=l.paras.map((p,i)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'} cv" tabindex="0"${rtl(m.to)}>${esc(p.tr)}</h3>`:`<p class="${p.m?'dl':'txt'} cv" tabindex="0"${rtl(m.to)}>${bd(p,i)}${fm(p,p.tr)}</p>`).join('');
+    const tr=l.paras.map((p,i)=>p.f?ff(p,1,' class="cv" tabindex="0"'):p.h?`<h3 class="${i===fh?'sh hd':'sh sb'} cv" tabindex="0"${rtl(m.to)}>${esc(p.tr)}</h3>`:`<p class="${p.m?'dl':'txt'} cv" tabindex="0"${rtl(m.to)}>${bd(p,i)}${fm(p,p.tr)}</p>`).join('');
     const rt=m.from==='ar'?' rt':'',dd=x=>x==='ar'?' dir="rtl" lang="ar"':` dir="ltr" lang="${x}"`,cell=(p,i,k,l2,c)=>p.h?`<h3 class="${i===fh?'sh hd':'sh sb'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${esc(p[k])}</h3>`:`<p class="${p.m?'dl':'txt'}${c}"${c?' tabindex="0"':''}${dd(l2)}>${bd(p,i)}${fm(p,p[k])}</p>`;
-    const al=l.paras.map((p,i)=>`<div class="alr${rt}"><div class="alc">${cell(p,i,'src',m.from,'')}</div><div class="alc">${cell(p,i,'tr',m.to,' cv')}</div></div>`).join('');
+    const al=l.paras.map((p,i)=>p.f?`<div class="alr fgr"><div class="fg">${[[p.src,p.tr],...p.f].map(([x,y])=>`<div class="fl"${dd(m.from)}>${esc(x)}</div><div class="fl cv" tabindex="0"${dd(m.to)}>${esc(y)}</div>`).join('')}</div></div>`:`<div class="alr${rt}"><div class="alc">${cell(p,i,'src',m.from,'')}</div><div class="alc">${cell(p,i,'tr',m.to,' cv')}</div></div>`).join('');
     const nt=l.paras.map((p,i)=>(p.notes||[]).map(t=>`<p class="note"><b>${lab[i]}</b> ${esc(t)}</p>`).join('')).join('');
     h+=`<p><span class="pill">${LN[m.from]} into ${LN[m.to]}</span> `+(l.info||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join(' ')+`</p><div class="jump">`+
     [['s-t','Text'],...(l.questions?[['s-q','Questions']]:[]),['s-k','Keywords'],['s-r','Translation'],['s-n','Notes']].map(([a,t])=>`<button class="btn" data-j="${a}">${t}</button>`).join('')+`</div>`+

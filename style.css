@@ -434,3 +434,9 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .theme+.lang{margin-left:0}
 @media(max-width:560px){.theme{order:1}}
 .brand{white-space:nowrap}
+
+.fg{display:grid;grid-template-columns:1fr 1fr;column-gap:.8rem;align-items:start}
+.fl{font-size:.95rem;line-height:1.7;padding:.35rem 0;border-bottom:1px dotted var(--line)}
+.fl[dir=rtl]{font-family:"Noto Naskh Arabic",serif;font-size:1.02rem}
+.ff>div{font-size:1.05rem;line-height:1.7;padding:.35rem 0;border-bottom:1px dotted var(--line)}
+.ff[dir=rtl]>div{font-family:"Noto Naskh Arabic",serif}
