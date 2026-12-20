@@ -26,6 +26,7 @@ def lines():
     for m in mods:
         d = json.load(open(f"content/{m}.json", encoding="utf-8"))
         for l in d["lessons"]:
+            if l.get("doc"): continue   # official-document sheets have no read-aloud
             if d["cat"] == "interpretation" and l.get("chunks") and not l.get("audio"):
                 for c in l["chunks"]: seen[h(d.get("from") or d["lang"], c)] = (d.get("from") or d["lang"], norm(c))
             elif d["cat"] == "translation":

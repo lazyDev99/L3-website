@@ -442,3 +442,25 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .ff[dir=rtl]>div{font-family:"Noto Naskh Arabic",serif}
 .lp[data-view] .alr.fgr{display:block;direction:ltr}
 .fg{width:100%}
+
+/* Official documents: a lesson shown as the document itself, Arabic with English beneath, nothing hidden */
+.sheet{position:relative;max-width:44rem;margin:1.1rem auto 1.8rem;padding:1.6rem clamp(1rem,4vw,2.3rem);background:var(--s);border:2px solid color-mix(in srgb,var(--ink) 78%,transparent);outline:1px solid color-mix(in srgb,var(--ink) 78%,transparent);outline-offset:-9px;border-radius:6px;box-shadow:0 18px 40px -28px rgba(15,18,34,.5)}
+.dr{padding:.85rem .15rem;border-bottom:1px dashed var(--line)}
+.dr:last-child{border-bottom:0}
+.dsrc,.dtr{margin:0}
+.dsrc{font:400 1.4rem/1.95 "Noto Naskh Arabic",serif;color:var(--ink)}
+.dtr{margin-top:.1rem;font:400 1.02rem/1.55 Literata,Georgia,serif;color:var(--cx)}
+.d-head{text-align:center}
+.d-head .dsrc{font-size:1.2rem;line-height:1.8}
+.d-head .dtr{font-size:.92rem}
+.d-title{text-align:center;padding:1.3rem 0 1.2rem;border-bottom:2px solid var(--line)}
+.d-title .dsrc{font-size:2rem;font-weight:600;line-height:1.7}
+.d-title .dtr{font-size:1.28rem;font-weight:600}
+.d-law .dsrc{font-size:1.15rem;line-height:2}
+.d-law .dtr{font-size:.92rem}
+.d-sign{text-align:center}
+.d-sign .dsrc{font-size:1.2rem}
+.ph{display:inline-block;margin:0 .1rem;padding:0 .5rem;border-radius:6px;background:var(--ct);color:var(--cx);font:600 .8em/1.65 var(--ui);unicode-bidi:isolate}
+.dsrc .ph{font-family:"Noto Naskh Arabic",var(--ui),serif;font-size:.82em}
+@media(max-width:520px){.sheet{padding:1.2rem .9rem}.dsrc{font-size:1.25rem}.d-title .dsrc{font-size:1.7rem}.d-title .dtr{font-size:1.15rem}}
+@media print{.sheet{border:2px solid #111!important;outline:1px solid #111!important;border-radius:0}.dr{break-inside:avoid}.ph{border:1px solid #999}}

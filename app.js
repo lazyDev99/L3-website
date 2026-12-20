@@ -99,7 +99,10 @@ function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="
 function lesson(mid,lid){
   const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid,mem=l.grp?m.lessons.filter(x=>x.grp===l.grp):[];
   let h=`<div class="${m.cat} lp">${l.grp?`<a class="back" ${L(`g/${mid}/${l.grp}`)}>‹ ${esc(grp(m,l.grp).title)}</a>`:`<a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a>`}<p class="meta">${l.grp?`Part ${mem.indexOf(l)+1} of ${mem.length}`:TBC(l.date)?'Lesson '+ui(m,l):esc(l.date)}</p><h1>${esc(l.title)}</h1>`;
-  if(l.paras||(m.cat==='translation'&&!l.sections)){KL=LN[m.to]||'French';
+  if(l.doc){
+    const dp=s=>esc(s).replace(/\[([^\]]+)\]/g,'<span class="ph">$1</span>');
+    h+=`<article class="sheet" data-notr>`+l.paras.map(p=>`<div class="dr${p.k?' d-'+p.k:''}"><p class="dsrc"${rtl(m.from)}>${dp(p.src)}</p><p class="dtr"${rtl(m.to)}>${dp(p.tr)}</p></div>`).join('')+`</article>`;
+  }else if(l.paras||(m.cat==='translation'&&!l.sections)){KL=LN[m.to]||'French';
     const lab=[];let n=0;l.paras.forEach(p=>lab.push(p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n))));
     const bd=(p,i)=>p.h||p.m?'':`<span class="n">${lab[i]}</span>`;
     const sd=x=>x==='ar'?'ka':'kf';
@@ -151,7 +154,7 @@ function lesson(mid,lid){
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};
-  if(l.open)document.querySelectorAll('.cvr .cv').forEach(x=>x.classList.add('on'));if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
+  if(l.open)document.querySelectorAll('.cvr .cv').forEach(x=>x.classList.add('on'));if(l.doc);else if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
   else if(m.cat==='writing'||l.sections)ww();
   else wire();
 }
