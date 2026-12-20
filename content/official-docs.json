@@ -1,0 +1,754 @@
+{
+ "id": "official-docs",
+ "cat": "translation",
+ "title": "Official documents",
+ "from": "ar",
+ "to": "en",
+ "lessons": [
+  {
+   "id": "d1",
+   "date": "Date TBC",
+   "title": "Master’s certificate: university",
+   "info": [
+    "Official document",
+    "Arabic labels rebuilt from the French"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "الجمهورية الجزائرية الديمقراطية الشعبية",
+     "tr": "People's Democratic Republic of Algeria",
+     "kw": [
+      [
+       "الجمهورية الجزائرية الديمقراطية الشعبية",
+       "People's Democratic Republic of Algeria"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "وزارة التعليم العالي والبحث العلمي",
+     "tr": "Ministry of Higher Education and Scientific Research",
+     "kw": [
+      [
+       "وزارة التعليم العالي والبحث العلمي",
+       "Ministry of Higher Education and Scientific Research"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "شهادة ماستر",
+     "tr": "Master's Degree Certificate",
+     "kw": [
+      [
+       "شهادة ماستر",
+       "Master's Degree Certificate"
+      ]
+     ]
+    },
+    {
+     "h": 4,
+     "src": "الرقم: [رقم الشهادة]",
+     "tr": "No.: [Certificate number]",
+     "kw": [
+      [
+       "الرقم",
+       "No."
+      ]
+     ]
+    },
+    {
+     "h": 5,
+     "src": "بمقتضى القانون رقم 99-05 المؤرخ في 18 ذي الحجة عام 1419 الموافق 4 أفريل سنة 1999 والمتضمن القانون التوجيهي للتعليم العالي، المعدل والمتمم،",
+     "tr": "Pursuant to Law No. 99-05 of 18 Dhu al-Hijjah 1419, corresponding to 4 April 1999, the Orientation Law on Higher Education, as amended and supplemented;"
+    },
+    {
+     "h": 6,
+     "src": "وبمقتضى المرسوم التنفيذي رقم 22-208 المؤرخ في 5 ذي القعدة عام 1443 الموافق 5 جوان سنة 2022 الذي يحدد نظام الدراسات والتكوين للحصول على شهادات التعليم العالي،",
+     "tr": "Pursuant to Executive Decree No. 22-208 of 5 Dhu al-Qa'dah 1443, corresponding to 5 June 2022, setting the system of studies and training leading to higher-education degrees;"
+    },
+    {
+     "h": 7,
+     "src": "تسلم إلى السيد(ة): [الاسم واللقب]",
+     "tr": "Awarded to Mr./Ms.: [Full name]",
+     "kw": [
+      [
+       "تسلم إلى السيد(ة)",
+       "Awarded to Mr./Ms."
+      ]
+     ]
+    },
+    {
+     "h": 8,
+     "src": "المولود(ة) في: [التاريخ] بـ: [المكان]",
+     "tr": "Born on: [Date] in: [Place]",
+     "kw": [
+      [
+       "المولود(ة) في",
+       "Born on"
+      ]
+     ]
+    },
+    {
+     "h": 9,
+     "src": "الميدان: العلوم الاقتصادية والتجارية وعلوم التسيير",
+     "tr": "Domain: Economic, Commercial and Management Sciences",
+     "kw": [
+      [
+       "الميدان",
+       "Domain"
+      ]
+     ]
+    },
+    {
+     "h": 10,
+     "src": "الشعبة: العلوم التجارية",
+     "tr": "Field: Commercial Sciences",
+     "kw": [
+      [
+       "الشعبة",
+       "Field"
+      ]
+     ]
+    },
+    {
+     "h": 11,
+     "src": "التخصص: تسويق الخدمات",
+     "tr": "Specialty: Services Marketing",
+     "kw": [
+      [
+       "التخصص",
+       "Specialty"
+      ]
+     ]
+    },
+    {
+     "h": 12,
+     "src": "سلمت من طرف المؤسسة الجامعية: جامعة قسنطينة 2 - عبد الحميد مهري",
+     "tr": "Issued by the university: University of Constantine 2 - Abdelhamid Mehri",
+     "kw": [
+      [
+       "سلمت من طرف المؤسسة الجامعية",
+       "Issued by the university"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "date": "Date TBC",
+   "title": "Master’s certificate: fine arts template",
+   "info": [
+    "Official document",
+    "Names from handwritten notes: check"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "الجمهورية الجزائرية الديمقراطية الشعبية",
+     "tr": "People's Democratic Republic of Algeria",
+     "kw": [
+      [
+       "الجمهورية الجزائرية الديمقراطية الشعبية",
+       "People's Democratic Republic of Algeria"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "وزارة الثقافة والفنون",
+     "tr": "Ministry of Culture and Arts",
+     "kw": [
+      [
+       "وزارة الثقافة والفنون",
+       "Ministry of Culture and Arts"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "المدرسة العليا للفنون الجميلة",
+     "tr": "Higher School of Fine Arts",
+     "kw": [
+      [
+       "المدرسة العليا للفنون الجميلة",
+       "Higher School of Fine Arts"
+      ]
+     ]
+    },
+    {
+     "h": 4,
+     "src": "شهادة ماستر",
+     "tr": "Master's Degree Certificate",
+     "kw": [
+      [
+       "شهادة ماستر",
+       "Master's Degree Certificate"
+      ]
+     ]
+    },
+    {
+     "h": 5,
+     "src": "الرقم: [رقم الشهادة]",
+     "tr": "No.: [Certificate number]",
+     "kw": [
+      [
+       "الرقم",
+       "No."
+      ]
+     ]
+    },
+    {
+     "h": 6,
+     "src": "بمقتضى القانون رقم 99-05 المؤرخ في 18 ذي الحجة عام 1419 الموافق 4 أفريل سنة 1999 والمتضمن القانون التوجيهي للتعليم العالي، المعدل والمتمم،",
+     "tr": "Pursuant to Law No. 99-05 of 18 Dhu al-Hijjah 1419, corresponding to 4 April 1999, the Orientation Law on Higher Education, as amended and supplemented;"
+    },
+    {
+     "h": 7,
+     "src": "وبمقتضى المرسوم التنفيذي رقم 22-208 المؤرخ في 5 ذي القعدة عام 1443 الموافق 5 جوان سنة 2022 الذي يحدد نظام الدراسات والتكوين للحصول على شهادات التعليم العالي،",
+     "tr": "Pursuant to Executive Decree No. 22-208 of 5 Dhu al-Qa'dah 1443, corresponding to 5 June 2022, setting the system of studies and training leading to higher-education degrees;"
+    },
+    {
+     "h": 8,
+     "src": "تسلم إلى السيد(ة): [الاسم واللقب]",
+     "tr": "Awarded to Mr./Ms.: [Full name]",
+     "kw": [
+      [
+       "تسلم إلى السيد(ة)",
+       "Awarded to Mr./Ms."
+      ]
+     ]
+    },
+    {
+     "h": 9,
+     "src": "المولود(ة) في: [التاريخ] بـ: [المكان]",
+     "tr": "Born on: [Date] in: [Place]",
+     "kw": [
+      [
+       "المولود(ة) في",
+       "Born on"
+      ]
+     ]
+    },
+    {
+     "h": 10,
+     "src": "الميدان: [الميدان]",
+     "tr": "Domain: [Domain]",
+     "kw": [
+      [
+       "الميدان",
+       "Domain"
+      ]
+     ]
+    },
+    {
+     "h": 11,
+     "src": "الشعبة: [الشعبة]",
+     "tr": "Field: [Field]",
+     "kw": [
+      [
+       "الشعبة",
+       "Field"
+      ]
+     ]
+    },
+    {
+     "h": 12,
+     "src": "التخصص: [التخصص]",
+     "tr": "Specialty: [Specialty]",
+     "kw": [
+      [
+       "التخصص",
+       "Specialty"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "date": "Date TBC",
+   "title": "Baccalaureate certificate",
+   "info": [
+    "Official document",
+    "Read directly from the scan"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "وزارة التربية الوطنية",
+     "tr": "Ministry of National Education",
+     "kw": [
+      [
+       "وزارة التربية الوطنية",
+       "Ministry of National Education"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "الديوان الوطني للامتحانات والمسابقات",
+     "tr": "National Office of Examinations and Competitions",
+     "kw": [
+      [
+       "الديوان الوطني للامتحانات والمسابقات",
+       "National Office of Examinations and Competitions"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "شهادة البكالوريا",
+     "tr": "Baccalaureate Certificate",
+     "kw": [
+      [
+       "شهادة البكالوريا",
+       "Baccalaureate Certificate"
+      ]
+     ]
+    },
+    {
+     "h": 4,
+     "src": "بمقتضى المرسوم رقم 495/63 المؤرخ في 31 ديسمبر 1963 والمتضمن تأسيس شهادة بكالوريا التعليم الثانوي.",
+     "tr": "Pursuant to Decree No. 495/63 of 31 December 1963, establishing the secondary-education baccalaureate certificate;"
+    },
+    {
+     "h": 5,
+     "src": "بمقتضى المرسوم رقم 46/68 المؤرخ في 08 فبراير 1968 والمتضمن إحداث بكالوريا التقني.",
+     "tr": "Pursuant to Decree No. 46/68 of 8 February 1968, creating the technical baccalaureate;"
+    },
+    {
+     "h": 6,
+     "src": "فإن وزير التربية الوطنية",
+     "tr": "The Minister of National Education",
+     "kw": [
+      [
+       "فإن وزير التربية الوطنية",
+       "The Minister of National Education"
+      ]
+     ]
+    },
+    {
+     "h": 7,
+     "src": "بناء على محضر لجنة المداولات لدورة [الدورة]",
+     "tr": "Based on the minutes of the deliberation committee for the [session] session"
+    },
+    {
+     "h": 8,
+     "src": "يمنح شهادة البكالوريا للتعليم الثانوي",
+     "tr": "Awards the baccalaureate certificate for secondary education",
+     "kw": [
+      [
+       "يمنح شهادة البكالوريا للتعليم الثانوي",
+       "Awards the baccalaureate certificate for secondary education"
+      ]
+     ]
+    },
+    {
+     "h": 9,
+     "src": "للسيد(ة): [الاسم واللقب]",
+     "tr": "To Mr./Ms.: [Full name]",
+     "kw": [
+      [
+       "للسيد(ة)",
+       "To Mr./Ms."
+      ]
+     ]
+    },
+    {
+     "h": 10,
+     "src": "بـ: [البلدية] ولاية: [الولاية]",
+     "tr": "In: [Commune], Wilaya: [Province]",
+     "kw": [
+      [
+       "بـ",
+       "In"
+      ]
+     ]
+    },
+    {
+     "h": 11,
+     "src": "شعبة: علوم الطبيعة والحياة",
+     "tr": "Stream: Natural and Life Sciences",
+     "kw": [
+      [
+       "شعبة",
+       "Stream"
+      ]
+     ]
+    },
+    {
+     "h": 12,
+     "src": "بتقدير: مقبول",
+     "tr": "With the grade: Pass",
+     "kw": [
+      [
+       "بتقدير",
+       "With the grade"
+      ]
+     ]
+    },
+    {
+     "h": 13,
+     "src": "الجزائر في: [التاريخ]",
+     "tr": "Algiers, on: [Date]",
+     "kw": [
+      [
+       "الجزائر في",
+       "Algiers, on"
+      ]
+     ]
+    },
+    {
+     "h": 14,
+     "src": "ع/ وزير التربية الوطنية",
+     "tr": "For the Minister of National Education",
+     "kw": [
+      [
+       "ع/ وزير التربية الوطنية",
+       "For the Minister of National Education"
+      ]
+     ]
+    },
+    {
+     "h": 15,
+     "src": "مدير الديوان الوطني للامتحانات والمسابقات",
+     "tr": "Director of the National Office of Examinations and Competitions",
+     "kw": [
+      [
+       "مدير الديوان الوطني للامتحانات والمسابقات",
+       "Director of the National Office of Examinations and Competitions"
+      ]
+     ]
+    },
+    {
+     "h": 16,
+     "src": "لا يمنح نظير آخر من هذه الشهادة",
+     "tr": "No duplicate of this certificate will be issued",
+     "kw": [
+      [
+       "لا يمنح نظير آخر من هذه الشهادة",
+       "No duplicate of this certificate will be issued"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d4",
+   "date": "Date TBC",
+   "title": "Birth certificate extract 12 S",
+   "info": [
+    "Official document",
+    "Ministry of the Interior"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "وزارة الداخلية والجماعات المحلية",
+     "tr": "Ministry of the Interior and Local Authorities",
+     "kw": [
+      [
+       "وزارة الداخلية والجماعات المحلية",
+       "Ministry of the Interior and Local Authorities"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "ملخص شهادة الميلاد",
+     "tr": "Birth Certificate Extract",
+     "kw": [
+      [
+       "ملخص شهادة الميلاد",
+       "Birth Certificate Extract"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "رقم 12 خ: خاص ببطاقة التعريف الوطنية وجواز السفر",
+     "tr": "No. 12 S: for the national ID card and passport",
+     "kw": [
+      [
+       "رقم 12 خ",
+       "No. 12 S"
+      ]
+     ]
+    },
+    {
+     "h": 4,
+     "src": "الرقم التعريفي الوطني: [18 رقماً]",
+     "tr": "National Identification Number: [18 digits]",
+     "kw": [
+      [
+       "الرقم التعريفي الوطني",
+       "National Identification Number"
+      ]
+     ]
+    },
+    {
+     "h": 5,
+     "src": "ولاية: [الولاية]",
+     "tr": "Wilaya (province): [Province]",
+     "kw": [
+      [
+       "ولاية",
+       "Wilaya (province)"
+      ]
+     ]
+    },
+    {
+     "h": 6,
+     "src": "دائرة / المقاطعة الإدارية: [الدائرة]",
+     "tr": "Daïra / administrative district: [District]",
+     "kw": [
+      [
+       "دائرة / المقاطعة الإدارية",
+       "Daïra / administrative district"
+      ]
+     ]
+    },
+    {
+     "h": 7,
+     "src": "بلدية: [البلدية]",
+     "tr": "Commune (municipality): [Commune]",
+     "kw": [
+      [
+       "بلدية",
+       "Commune (municipality)"
+      ]
+     ]
+    },
+    {
+     "h": 8,
+     "src": "اللقب: [اللقب]",
+     "tr": "Surname: [Surname]",
+     "kw": [
+      [
+       "اللقب",
+       "Surname"
+      ]
+     ]
+    },
+    {
+     "h": 9,
+     "src": "الاسم: [الاسم]",
+     "tr": "First name: [First name]",
+     "kw": [
+      [
+       "الاسم",
+       "First name"
+      ]
+     ]
+    },
+    {
+     "h": 10,
+     "src": "الجنس: [الجنس]",
+     "tr": "Sex: [Sex]",
+     "kw": [
+      [
+       "الجنس",
+       "Sex"
+      ]
+     ]
+    },
+    {
+     "h": 11,
+     "src": "المولود(ة) بتاريخ: [التاريخ] الوقت: [الساعة] بـ: [المكان]",
+     "tr": "Born on: [Date]  Time: [Time]  At: [Place]",
+     "kw": [
+      [
+       "المولود(ة) بتاريخ",
+       "Born on"
+      ]
+     ]
+    },
+    {
+     "h": 12,
+     "src": "ابن(ة): [اسم الأب] و: [اسم الأم]",
+     "tr": "Son/daughter of: [Father] and: [Mother]",
+     "kw": [
+      [
+       "ابن(ة)",
+       "Son/daughter of"
+      ]
+     ]
+    },
+    {
+     "h": 13,
+     "src": "الجنسية: جزائرية",
+     "tr": "Nationality: Algerian",
+     "kw": [
+      [
+       "الجنسية",
+       "Nationality"
+      ]
+     ]
+    },
+    {
+     "h": 14,
+     "src": "البيانات الهامشية: لا شيء",
+     "tr": "Marginal entries: None",
+     "kw": [
+      [
+       "البيانات الهامشية",
+       "Marginal entries"
+      ]
+     ]
+    },
+    {
+     "h": 15,
+     "src": "نسخة صادرة طبقاً للسجل بتاريخ: [التاريخ]",
+     "tr": "Copy issued in accordance with the register on: [Date]",
+     "kw": [
+      [
+       "نسخة صادرة طبقاً للسجل بتاريخ",
+       "Copy issued in accordance with the register on"
+      ]
+     ]
+    },
+    {
+     "h": 16,
+     "src": "ضابط الحالة المدنية",
+     "tr": "Civil status officer",
+     "kw": [
+      [
+       "ضابط الحالة المدنية",
+       "Civil status officer"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d5",
+   "date": "Date TBC",
+   "title": "Birth certificate extract 12 S (consular)",
+   "info": [
+    "Official document",
+    "Ministry of Foreign Affairs"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "وزارة الشؤون الخارجية",
+     "tr": "Ministry of Foreign Affairs",
+     "kw": [
+      [
+       "وزارة الشؤون الخارجية",
+       "Ministry of Foreign Affairs"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "مستخرج شهادة الميلاد",
+     "tr": "Birth Certificate Extract",
+     "kw": [
+      [
+       "مستخرج شهادة الميلاد",
+       "Birth Certificate Extract"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "رقم 12 خ",
+     "tr": "No. 12 S",
+     "kw": [
+      [
+       "رقم 12 خ",
+       "No. 12 S"
+      ]
+     ]
+    },
+    {
+     "h": 4,
+     "src": "عقد مسجل بـ: السفارة / القنصلية العامة / القنصلية",
+     "tr": "Act registered at the: Embassy / Consulate General / Consulate",
+     "kw": [
+      [
+       "عقد مسجل بـ",
+       "Act registered at the"
+      ]
+     ]
+    },
+    {
+     "h": 5,
+     "src": "البلد: [البلد]",
+     "tr": "Country: [Country]",
+     "kw": [
+      [
+       "البلد",
+       "Country"
+      ]
+     ]
+    },
+    {
+     "h": 6,
+     "src": "على الساعة: [ساعات] [دقائق]",
+     "tr": "At: [hours] hours [minutes] minutes",
+     "kw": [
+      [
+       "على الساعة",
+       "At"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "date": "Date TBC",
+   "title": "Birth certificate: electronic copy",
+   "info": [
+    "Official document",
+    "Heading only: body too blurry"
+   ],
+   "draft": true,
+   "paras": [
+    {
+     "h": 1,
+     "src": "السجل الوطني الآلي للحالة المدنية",
+     "tr": "National Automated Civil Status Register",
+     "kw": [
+      [
+       "السجل الوطني الآلي للحالة المدنية",
+       "National Automated Civil Status Register"
+      ]
+     ]
+    },
+    {
+     "h": 2,
+     "src": "شهادة الميلاد",
+     "tr": "Birth Certificate",
+     "kw": [
+      [
+       "شهادة الميلاد",
+       "Birth Certificate"
+      ]
+     ]
+    },
+    {
+     "h": 3,
+     "src": "نسخة إلكترونية",
+     "tr": "Electronic copy",
+     "kw": [
+      [
+       "نسخة إلكترونية",
+       "Electronic copy"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
