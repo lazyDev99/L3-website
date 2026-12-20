@@ -1,10 +1,10 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v13';
+const CACHE='booth-v15';
 const ASSETS=[
   './',
   './index.html',
-  './style.css?v=18',
+  './style.css?v=20',
   './vanish.css?v=5',
   './recall.css?v=4',
   './content/bundle.js?v=16',
@@ -13,8 +13,8 @@ const ASSETS=[
   './recall.js?v=3',
   './words.js?v=1',
   './eggs.js?v=1',
-  './app.js?v=18',
-  './i18n.js?v=16',
+  './app.js?v=19',
+  './i18n.js?v=17',
   './content/modules.json',
   './content/modules-extra.json',
   './content/recall-words.json',
@@ -29,7 +29,8 @@ const ASSETS=[
   './content/int-beckouche-lessons.json',
   './content/seddiki-translation.json',
   './content/tr-en-ar.json',
-  './content/tr-ar-en.json'
+  './content/tr-ar-en.json',
+  './content/entrepreneuriat.json'
 ];
 
 // One missing file must not block the whole install (addAll is all-or-nothing).

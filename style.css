@@ -464,3 +464,22 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .dsrc .ph{font-family:"Noto Naskh Arabic",var(--ui),serif;font-size:.82em}
 @media(max-width:520px){.sheet{padding:1.2rem .9rem}.dsrc{font-size:1.25rem}.d-title .dsrc{font-size:1.7rem}.d-title .dtr{font-size:1.15rem}}
 @media print{.sheet{border:2px solid #111!important;outline:1px solid #111!important;border-radius:0}.dr{break-inside:avoid}.ph{border:1px solid #999}}
+
+/* Complementary: a fourth category (warm gold), and Arabic-only lessons laid out right to left */
+:root{--cp:#f1d98a;--cpx:#7d5a0a;--cpt:#fbf3d6;--cpo:#3f2e04}
+:root[data-theme=dark]{--cp:#d9bd6a;--cpx:#ecd48c;--cpt:#2f2812;--cpo:#241b04}
+.complementary{--c:var(--cp);--cx:var(--cpx);--ct:var(--cpt);--on:var(--cpo)}
+.lp h1[lang=ar]{font-family:"Noto Naskh Arabic",var(--ui),serif;font-weight:600;line-height:1.55}
+.lang-content[dir=rtl] :is(h2,h3,.lede,.def dt,.tw thead th,details.qa summary,.tip b){font-family:"Noto Naskh Arabic",var(--ui),serif}
+.lang-content[dir=rtl] :is(.wl,.sumbox ul){padding-left:0;padding-right:1.3rem}
+.lang-content[dir=rtl] .def{border-left:1px solid var(--line);border-right:5px solid var(--c)}
+.lang-content[dir=rtl] .tw :is(th,td){text-align:right}
+.lang-content[dir=rtl] .sumbox .bl{letter-spacing:0;text-transform:none;font-size:1rem}
+.lang-content[dir=rtl] details.qa summary::after{margin-left:0;margin-right:auto;padding-left:0;padding-right:1rem}
+.lang-content[dir=rtl] details.qa p{font-size:1.1rem;line-height:2}
+.lang-content[dir=rtl] details.qa summary{font-size:1.08rem;line-height:1.7}
+.jump[dir=rtl] .btn{font-family:"Noto Naskh Arabic",var(--ui),serif;font-size:1.02rem}
+.lang-content[dir=rtl] .tw table{min-width:0}
+.lang-content[dir=rtl] .tw :is(th,td){font-size:1.02rem;line-height:1.8}
+.lang-content[dir=rtl] .tw thead th{font-size:.95rem}
+.lang-content[dir=rtl] .tw tbody :is(th,td):first-child{font-family:"Noto Naskh Arabic",serif;font-size:1.05rem;white-space:normal;width:6.2rem}
