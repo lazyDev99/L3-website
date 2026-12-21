@@ -151,7 +151,7 @@ function lesson(mid,lid){
   }
   const nx=m.lessons[m.lessons.indexOf(l)+1],ng=nx&&nx.grp&&nx.grp!==l.grp,np=nx&&nx.grp&&nx.grp===l.grp;
   h+=`<p><button class="btn" id="dn"></button> <span class="sub" id="dm" aria-live="polite"></span></p>`+(nx?`<a class="row" ${L(ng?`g/${mid}/${nx.grp}`:`l/${mid}/${nx.id}`)}>${np?`<span class="tile">Part<b>${mem.indexOf(nx)+1}</b></span>`:dt(nx.date,ui(m,nx))}<span class="rt"><span class="sub">${np?'Next part':'Next lesson'}</span><span class="rtitle">${esc(ng?grp(m,nx.grp).title:nx.title)}</span></span>${go}</a>`:'')+`</div>`;app.innerHTML=h;
-  if(!l.audio){const t=$('.lp h1');if(t){t.insertAdjacentHTML('afterend','<button class="pdfb" id="pdf" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download this lesson as PDF</button>');$('#pdf').onclick=()=>window.print()}}
+  if(!l.audio){const t=$('.lp h1');if(t){t.insertAdjacentHTML('afterend','<button class="pdfb" id="pdf" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download this lesson as PDF</button>');$('#pdf').onclick=()=>{const lp=$('.lp'),pv=lp&&lp.dataset.view,rs=()=>{if(lp&&pv)lp.dataset.view=pv;window.removeEventListener('afterprint',rs)};if(lp&&pv)lp.dataset.view='sbs';window.addEventListener('afterprint',rs);window.print()}}}
   try{const sv=JSON.parse(localStorage.getItem('tm:'+key));if(P&&sv&&sv.length===l.chunks.length)P.tm=sv}catch(e){}
   const dn=$('#dn'),paint=()=>dn.textContent=store.get().includes(key)?'Done ✓':'Mark as done';paint();
   dn.onclick=()=>{let d=store.get();const on=!d.includes(key);store.set(on?[...d,key]:d.filter(x=>x!==key));paint();$('#dm').textContent=on?rnd(DL):''};
@@ -215,12 +215,12 @@ function over(G){
   $('#ag').onclick=()=>round(newGame());
 }
 function tw(key){
-  const lp=$('.lp'),LV=['sbs','pair','sep'];let lv=ls.g('lv',null);if(!LV.includes(lv))lv='sbs';
+  const lp=$('.lp'),LV=['sbs','pair','sep'];let lv=ls.g('lv2',null);if(!LV.includes(lv))lv='sbs';
   const setlv=v=>{lp.dataset.view=v;lp.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===v)))};setlv(lv);
   const a=$('#att'),k='att:'+key;try{a.value=localStorage.getItem(k)||''}catch(e){}
   a.oninput=()=>{try{localStorage.setItem(k,a.value)}catch(e){}};
   app.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cv')){e.preventDefault();e.target.classList.toggle('on')}};
-  app.onclick=e=>{const lb=e.target.closest('[data-lv]');if(lb){setlv(lb.dataset.lv);ls.s('lv',lb.dataset.lv);return}const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide '+KL:'Show '+KL;return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
+  app.onclick=e=>{const lb=e.target.closest('[data-lv]');if(lb){setlv(lb.dataset.lv);ls.s('lv2',lb.dataset.lv);return}const kp=e.target.closest('[data-kp]');if(kp){const xs=[...kp.closest('.kg').querySelectorAll('.cv')],on=xs.some(x=>!x.classList.contains('on'));xs.forEach(x=>x.classList.toggle('on',on));kp.textContent=on?'Hide '+KL:'Show '+KL;return}const c=e.target.closest('.cv');if(c)c.classList.toggle('on');const g=e.target.closest('[data-j]');if(g)document.getElementById(g.dataset.j).scrollIntoView({behavior:'smooth'})};
   $('#tm').onclick=e=>{const k=$('#kws'),h=k.classList.toggle('cvr');if(h){k.querySelectorAll('.cv').forEach(x=>x.classList.remove('on'));k.querySelectorAll('[data-kp]').forEach(x=>x.textContent='Show '+KL)}e.target.textContent=h?'Show all '+KL:'Hide '+KL};
   $('#ra2').onclick=e=>{const x=[...document.querySelectorAll('#al .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
   $('#ra').onclick=e=>{const x=[...document.querySelectorAll('#tr .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
