@@ -1,5 +1,5 @@
 :root{color-scheme:light;--ctl:#7b8298;--bg:#f3f4f7;--s:#fff;--ink:#0f1222;--mut:#4b5368;--line:#e2e4ec;--tr:#93d9c9;--trx:#1d7567;--trt:#e6f5f2;--tro:#0d3b34;--in:#f8bd9c;--inx:#a84e20;--int:#fbefe6;--ino:#4a2010;--wr:#c7c0f0;--wrx:#5446a8;--wrt:#efedfb;--wro:#241c5c;--xb:#1d2140;--xf:#f4f5ff;--xa:#ffd77a;--c:var(--tr);--cx:var(--trx);--ct:var(--trt);--on:var(--tro);--m:1.2rem;--ui:"Plus Jakarta Sans",system-ui,sans-serif}
-:root[data-theme=dark]{color-scheme:dark;--ctl:#6b7396;--bg:#0c0e1a;--s:#151829;--ink:#eef0ff;--mut:#9aa1bd;--line:#272b45;--tr:#77c8b9;--trx:#88d2c2;--trt:#15312d;--tro:#08211d;--in:#eba781;--inx:#f1b795;--int:#3f281c;--ino:#2a1406;--wr:#a79ee0;--wrx:#c3bcf5;--wrt:#26213f;--wro:#17123a;--xb:#e9ebff;--xf:#14172b;--xa:#7a5300}
+:root[data-theme=dark]{color-scheme:dark;--ctl:#7a8197;--bg:#14171e;--s:#1c2029;--ink:#dde0e8;--mut:#a3a9b8;--line:#2c313e;--tr:#5fa89b;--trx:#8cc9bc;--trt:#1b2a29;--tro:#071a17;--in:#c98b69;--inx:#e3ab8c;--int:#2d2420;--ino:#240f04;--wr:#8e88c6;--wrx:#b6b0e2;--wrt:#25243a;--wro:#13103a;--xb:#262b3a;--xf:#e0e3ed;--xa:#dcb866}
 .writing{--c:var(--wr);--cx:var(--wrx);--ct:var(--wrt);--on:var(--wro)}.translation{--c:var(--tr);--cx:var(--trx);--ct:var(--trt);--on:var(--tro)}.interpretation{--c:var(--in);--cx:var(--inx);--ct:var(--int);--on:var(--ino)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Literata,Georgia,serif}
@@ -354,7 +354,7 @@ body:has(.lp[data-view=sbs]) :is(.in,main){max-width:none}
 /* ===== Words that traveled (own look: a travel-document page) ===== */
 :root{--wt-paper:#fbf3e4;--wt-card:#fffaf0;--wt-stub:#f3e3c3;--wt-ink:#2b2118;--wt-mut:#5e5043;--wt-line:#d9c7a3;--wt-acc:#a3401f;
 --wt-ok-t:#1d5c3a;--wt-ok-b:#dff0e3;--wt-pt-t:#7a4a00;--wt-pt-b:#fbe9c4;--wt-db-t:#8a1f3a;--wt-db-b:#f8dde3}
-:root[data-theme=dark]{color-scheme:dark;--wt-paper:#141a2e;--wt-card:#1c2440;--wt-stub:#252f55;--wt-ink:#f2ead8;--wt-mut:#bdb6a6;--wt-line:#3b4772;--wt-acc:#f0c36a;
+:root[data-theme=dark]{color-scheme:dark;--wt-paper:#17191f;--wt-card:#1f232c;--wt-stub:#2a2f3b;--wt-ink:#e3dfd4;--wt-mut:#b0aa9d;--wt-line:#363c4b;--wt-acc:#dcb866;
 --wt-ok-t:#9fe0b5;--wt-ok-b:#16382a;--wt-pt-t:#f5cf86;--wt-pt-b:#3d2f0f;--wt-db-t:#ffb3c1;--wt-db-b:#4a1b2a}
 html[lang="fr"] .bi-en{display:none}
 html:not([lang="fr"]) .bi-fr{display:none}
@@ -467,7 +467,7 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 
 /* Complementary: a fourth category (warm gold), and Arabic-only lessons laid out right to left */
 :root{--cp:#f1d98a;--cpx:#7d5a0a;--cpt:#fbf3d6;--cpo:#3f2e04}
-:root[data-theme=dark]{--cp:#d9bd6a;--cpx:#ecd48c;--cpt:#2f2812;--cpo:#241b04}
+:root[data-theme=dark]{--cp:#b49d5c;--cpx:#dcc686;--cpt:#2a2617;--cpo:#241b04}
 .complementary{--c:var(--cp);--cx:var(--cpx);--ct:var(--cpt);--on:var(--cpo)}
 .lp h1[lang=ar]{font-family:"Noto Naskh Arabic",var(--ui),serif;font-weight:600;line-height:1.55}
 .lang-content[dir=rtl] :is(h2,h3,.lede,.def dt,.tw thead th,details.qa summary,.tip b){font-family:"Noto Naskh Arabic",var(--ui),serif}
@@ -539,3 +539,6 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .tb:not(.tt){grid-row:3}.tb.ta{border-color:#d9776a}
 .tn{margin:.8rem 0 0;padding-top:.6rem;border-top:1px dashed #d9776a;text-align:center;line-height:1.6}
 .cm.nt{border-color:var(--c);background:var(--ct)}.cm.nt>b{color:var(--cx)}
+/* Dark mode comfort: softer surfaces, no glare */
+:root[data-theme=dark] .iab{background:#2b2617;color:#e6d9ae;border-bottom-color:#4a4325}
+:root[data-theme=dark] body{-webkit-font-smoothing:auto}
