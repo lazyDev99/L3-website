@@ -222,7 +222,7 @@ function over(G){
   $('#ag').onclick=()=>round(newGame());
 }
 function tw(key){
-  const lp=$('.lp'),LV=['sbs','pair','sep'];let lv=ls.g('lv2',null);if(!LV.includes(lv))lv='sbs';
+  const lp=$('.lp'),LV=['sbs','pair','sep'];let lv=ls.g('lv2',null);if(!LV.includes(lv))lv=matchMedia('(max-width:700px)').matches?'pair':'sbs';
   const setlv=v=>{lp.dataset.view=v;lp.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===v)))};setlv(lv);
   const a=$('#att'),k='att:'+key;try{a.value=localStorage.getItem(k)||''}catch(e){}
   a.oninput=()=>{try{localStorage.setItem(k,a.value)}catch(e){}};
