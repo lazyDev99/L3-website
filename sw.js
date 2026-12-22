@@ -1,13 +1,13 @@
 // The Booth — offline cache.
 // Bump CACHE whenever this list of files changes, so old caches get cleared.
-const CACHE='booth-v20';
+const CACHE='booth-v21';
 const ASSETS=[
   './',
   './index.html',
   './style.css?v=24',
   './vanish.css?v=5',
   './recall.css?v=4',
-  './content/bundle.js?v=16',
+  './content/bundle.js?v=17',
   './voice.js?v=1',
   './vanish.js?v=10',
   './recall.js?v=3',
@@ -21,6 +21,7 @@ const ASSETS=[
   './content/tr-ar-fr.json',
   './content/tr-fr-ar.json',
   './content/int-fr-ar.json',
+  './content/int-ar-fr.json',
   './content/int-beckouche-fr-ar.json',
   './content/int-beckouche-ar-fr.json',
   './content/int-en-ar.json',
