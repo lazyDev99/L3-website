@@ -36,6 +36,12 @@ css.textContent=`
 .tipk{display:flex;gap:1rem;font-size:.75rem;color:var(--mut);margin-bottom:.7rem}
 .tipk b{display:inline-block;width:18px;height:6px;border-radius:3px;margin-inline-end:.35rem;background:var(--ink)}
 .tipk b.t{background:var(--xa,#e5a93c)}
+.tipw>div{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.45rem 0}
+.tipw.r>div{flex-direction:row-reverse}
+.tipw b{width:38%;height:9px;border-radius:5px;background:var(--ink)}
+.tipw i{width:38%;margin:0}
+.tipw i+i{width:38%}
+.tipc .tiph{display:block;margin:.4rem auto 0}
 .tiph{font:600 .8rem var(--ui);background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:.3rem}
 @keyframes tipbob{50%{margin-top:5px}}
 @keyframes tippeek{0%,35%,85%,100%{color:transparent;text-shadow:0 0 10px var(--mut)}50%,70%{color:inherit;text-shadow:0 0 0 transparent}}
@@ -70,18 +76,22 @@ function esc(e){if(e.key==='Escape')close()}
 
 function sheet(step){
   close();
+  const total=q('#kws .kr')?3:2, rtl=q('#kws .kr.rt');
   const box=document.createElement('div');box.id='tips';
   const view=()=>q('.lp')&&q('.lp').dataset.view;
-  box.innerHTML='<div class="tipc" role="dialog" aria-labelledby="tiph">'+(step===1?
-    `<div class="tipn">1 / 2</div><h2 id="tiph">Blurred text? Tap it.</h2><p>The translation is hidden so you can try it yourself first. Tap once to show it, tap again to hide it.</p>
+  box.innerHTML='<div class="tipc" role="dialog" aria-labelledby="tiph">'+(step===3?
+    `<div class="tipn">3 / 3</div><h2 id="tiph">Test yourself on keywords</h2><p>Under Keywords, the translations are hidden too. Say the answer in your head, then tap to check. The Show buttons reveal a whole group.</p>
+    <div class="tipd tipw${rtl?' r':''}" aria-hidden="true"><div><b></b><i></i></div><div><b></b><i></i></div><span class="tipf">👆</span></div><button type="button" class="btn pri" data-kw>Go to keywords</button><button type="button" class="tiph" data-go>Got it</button>`:step===1?
+    `<div class="tipn">1 / ${total}</div><h2 id="tiph">Blurred text? Tap it.</h2><p>The translation is hidden so you can try it yourself first. Tap once to show it, tap again to hide it.</p>
     <div class="tipd" aria-hidden="true"><i></i><i></i><span class="tipf">👆</span></div><button type="button" class="btn pri" data-go>Next</button>`:
-    `<div class="tipn">2 / 2</div><h2 id="tiph">Three ways to read</h2><p>Tap a picture to try it. You can change it any time with the Layout buttons.</p>
+    `<div class="tipn">2 / ${total}</div><h2 id="tiph">Three ways to read</h2><p>Tap a picture to try it. You can change it any time with the Layout buttons.</p>
     <div class="tipg">${Object.keys(PREV).map(k=>`<button type="button" class="tipv" data-v="${k}" aria-pressed="${view()===k}"><span class="tipm" aria-hidden="true">${PREV[k]}</span><span>${NAME[k]}</span></button>`).join('')}</div>
-    <div class="tipk"><span><b></b><span>Original</span></span><span><b class="t"></b><span>Translation</span></span></div><button type="button" class="btn pri" data-go>Got it</button>`)+'</div>';
+    <div class="tipk"><span><b></b><span>Original</span></span><span><b class="t"></b><span>Translation</span></span></div><button type="button" class="btn pri" data-go>${total===3?'Next':'Got it'}</button>`)+'</div>';
   box.onclick=e=>{
     const v=e.target.closest('[data-v]');
     if(v){const b=q(`.lp [data-lv="${v.dataset.v}"]`);if(b)b.click();box.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===v)));return}
-    if(e.target.closest('[data-go]')){if(step===1)sheet(2);else close()}
+    if(e.target.closest('[data-go]')){if(step<total)sheet(step+1);else close();return}
+    if(e.target.closest('[data-kw]')){close();q('#s-k').scrollIntoView({behavior:'smooth'})}
   };
   if(q(".alr.rt"))box.querySelectorAll(".two").forEach(x=>x.style.direction="rtl");
   document.body.appendChild(box);
