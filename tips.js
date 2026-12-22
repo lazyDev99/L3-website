@@ -1,0 +1,109 @@
+/* A short guide for lessons with hidden text: how to reveal it, and what the three layouts look like.
+   Shown the first time, then once a week, 3 times in all. "How it works" next to Layout reopens it.
+   To test again: delete the "tips" key in the browser's local storage. */
+(function(){
+'use strict';
+const MAX=3, GAP=7*864e5;
+const get=()=>{try{return JSON.parse(localStorage.getItem('tips'))||{}}catch(e){return {}}};
+const put=o=>{try{localStorage.setItem('tips',JSON.stringify(Object.assign(get(),o)))}catch(e){}};
+const q=s=>document.querySelector(s);
+
+const css=document.createElement('style');
+css.textContent=`
+.tipa{position:relative;height:0;z-index:3;pointer-events:none;direction:ltr}
+.tipa span{position:absolute;top:.3rem;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font:700 .8rem/1 var(--ui);padding:.55rem .75rem;border-radius:999px;box-shadow:0 4px 14px #0004;animation:tipbob 1.3s ease-in-out infinite}
+.cvr .cv.tipt:not(.on){outline:2px dashed var(--mut);outline-offset:3px;border-radius:6px;animation:tippeek 3.2s ease-in-out infinite}
+@media(hover:hover){.cvr .cv:not(.on):hover{outline:2px dashed var(--mut);outline-offset:3px;border-radius:6px}}
+#tips{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:.6rem;pointer-events:none}
+.tipc{pointer-events:auto;width:100%;max-width:440px;max-height:78vh;overflow:auto;background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px #0005;padding:1rem;font-family:var(--ui);animation:tipup .35s ease-out}
+.tipc h2{font:800 1.1rem/1.3 var(--ui);margin:0 0 .3rem}
+.tipc p{margin:0 0 .7rem;font-size:.9rem;line-height:1.5;color:var(--mut)}
+.tipc .btn{width:100%;justify-content:center;text-align:center}
+.tipn{font:700 .75rem var(--ui);color:var(--mut);margin-bottom:.35rem}
+.tipd{position:relative;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+.tipd i{display:block;height:9px;border-radius:5px;background:var(--mut);margin:.45rem 0;animation:tipblur 3.2s ease-in-out infinite}
+.tipd i+i{width:70%}
+.tipf{position:absolute;left:55%;top:55%;font-size:1.7rem;animation:tiptap 3.2s ease-in-out infinite}
+.tipg{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:.6rem}
+.tipv{border:2px solid var(--line);border-radius:12px;background:none;color:var(--ink);padding:.45rem;cursor:pointer;font:700 .78rem/1.25 var(--ui)}
+.tipv[aria-pressed=true]{border-color:var(--ink)}
+.tipm{display:block;height:92px;overflow:hidden;margin-bottom:.4rem}
+.tipm b{display:block;height:6px;border-radius:3px;margin:4px 0;background:var(--ink)}
+.tipm b.t{background:var(--xa,#e5a93c);animation:tipblur 3.2s ease-in-out infinite}
+.tipm .two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+.tipm .one{margin-bottom:9px}
+.tipm .roll{display:block;animation:tiproll 4s ease-in-out infinite}
+.tipk{display:flex;gap:1rem;font-size:.75rem;color:var(--mut);margin-bottom:.7rem}
+.tipk b{display:inline-block;width:18px;height:6px;border-radius:3px;margin-inline-end:.35rem;background:var(--ink)}
+.tipk b.t{background:var(--xa,#e5a93c)}
+.tiph{font:600 .8rem var(--ui);background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:.3rem}
+@keyframes tipbob{50%{margin-top:5px}}
+@keyframes tippeek{0%,35%,85%,100%{color:transparent;text-shadow:0 0 10px var(--mut)}50%,70%{color:inherit;text-shadow:0 0 0 transparent}}
+@keyframes tipblur{0%,35%,85%,100%{filter:blur(4px);opacity:.6}50%,70%{filter:none;opacity:1}}
+@keyframes tiptap{0%,20%,75%,100%{transform:translate(18px,14px)}40%{transform:none}46%{transform:scale(.8)}52%{transform:none}}
+@keyframes tiproll{0%,25%,90%,100%{transform:none}55%,75%{transform:translateY(-42px)}}
+@keyframes tipup{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tipa span,.tipc,.tipf,.tipm *,.tipd i,.cvr .cv.tipt:not(.on){animation:none!important}}
+@media print{#tips,.tipa,.tiph{display:none!important}}`;
+document.head.appendChild(css);
+
+/* "Tap to show" label on the first blurred text of the current layout */
+function unmark(){document.querySelectorAll('.tipa').forEach(x=>x.remove());document.querySelectorAll('.tipt').forEach(x=>x.classList.remove('tipt'))}
+function markText(){
+  unmark();
+  const c=[...document.querySelectorAll('#al .cv,#tr .cv')].find(x=>x.getClientRects().length&&!x.classList.contains('on'));
+  if(!c)return;
+  c.classList.add('tipt');
+  c.insertAdjacentHTML('beforebegin','<div class="tipa" aria-hidden="true"><span>👆 Tap to show</span></div>');
+}
+
+const line=c=>`<b class="${c}"></b>`;
+const blk=c=>`<span class="one">${line(c)}${line(c)}</span>`;
+const PREV={
+  sbs:`<span class="two"><span>${line('')}${line('')}${line('')}</span><span>${line('t')}${line('t')}${line('t')}</span></span>`.repeat(3),
+  pair:(blk('')+blk('t')).repeat(3),
+  sep:`<span class="roll">${blk('').repeat(4)}${blk('t').repeat(4)}</span>`};
+const NAME={sbs:'Side by side',pair:'Paired',sep:'Separate'};
+
+function close(){const t=q('#tips');if(t)t.remove();removeEventListener('keydown',esc)}
+function esc(e){if(e.key==='Escape')close()}
+
+function sheet(step){
+  close();
+  const box=document.createElement('div');box.id='tips';
+  const view=()=>q('.lp')&&q('.lp').dataset.view;
+  box.innerHTML='<div class="tipc" role="dialog" aria-labelledby="tiph">'+(step===1?
+    `<div class="tipn">1 / 2</div><h2 id="tiph">Blurred text? Tap it.</h2><p>The translation is hidden so you can try it yourself first. Tap once to show it, tap again to hide it.</p>
+    <div class="tipd" aria-hidden="true"><i></i><i></i><span class="tipf">👆</span></div><button type="button" class="btn pri" data-go>Next</button>`:
+    `<div class="tipn">2 / 2</div><h2 id="tiph">Three ways to read</h2><p>Tap a picture to try it. You can change it any time with the Layout buttons.</p>
+    <div class="tipg">${Object.keys(PREV).map(k=>`<button type="button" class="tipv" data-v="${k}" aria-pressed="${view()===k}"><span class="tipm" aria-hidden="true">${PREV[k]}</span><span>${NAME[k]}</span></button>`).join('')}</div>
+    <div class="tipk"><span><b></b><span>Original</span></span><span><b class="t"></b><span>Translation</span></span></div><button type="button" class="btn pri" data-go>Got it</button>`)+'</div>';
+  box.onclick=e=>{
+    const v=e.target.closest('[data-v]');
+    if(v){const b=q(`.lp [data-lv="${v.dataset.v}"]`);if(b)b.click();box.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',String(x===v)));return}
+    if(e.target.closest('[data-go]')){if(step===1)sheet(2);else close()}
+  };
+  if(q(".alr.rt"))box.querySelectorAll(".two").forEach(x=>x.style.direction="rtl");
+  document.body.appendChild(box);
+  addEventListener('keydown',esc);
+}
+
+addEventListener('hashchange',close);
+document.addEventListener('click',e=>{
+  if(e.target.closest('#al .cv,#tr .cv')){put({tapped:1});unmark()}
+  else if(e.target.closest('.lp [data-lv]')&&q('.tipa'))setTimeout(markText,0);
+},true);
+
+/* called by app.js every time a lesson with hidden text is opened */
+window.Tips=function(){
+  if(!q('#al .cv'))return;
+  const s=get(),due=(s.n||0)<MAX&&Date.now()-(s.t||0)>=GAP;
+  const lv=q('.lp .lv');
+  if(lv){lv.insertAdjacentHTML('beforeend','<button type="button" class="tiph">How it works</button>');lv.querySelector('.tiph').onclick=()=>{markText();sheet(1)}}
+  if(due||!s.tapped)setTimeout(()=>{if(q('#al'))markText()},0);
+  if(!due)return;
+  const here=location.hash;
+  /* wait until the "Before you start" notice is closed */
+  (function wait(){if(location.hash!==here)return;if(q('#discb')){setTimeout(wait,400);return}put({n:(get().n||0)+1,t:Date.now()});sheet(1)})();
+};
+})();

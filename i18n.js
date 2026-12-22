@@ -4,6 +4,13 @@
 (function(){
 'use strict';
 const FR={
+'👆 Tap to show':'👆 Touchez pour afficher',
+'How it works':'Comment ça marche',
+'Blurred text? Tap it.':'Texte flou ? Touchez-le.',
+'The translation is hidden so you can try it yourself first. Tap once to show it, tap again to hide it.':'La traduction est masquée pour que vous essayiez d’abord. Touchez pour l’afficher, touchez encore pour la masquer.',
+'Three ways to read':'Trois façons de lire',
+'Tap a picture to try it. You can change it any time with the Layout buttons.':'Touchez une image pour l’essayer. Vous pouvez changer à tout moment avec les boutons de disposition.',
+'Original':'Original',
 'Words that traveled':'Des mots qui ont voyagé',
 'Inside the booth':'Dans la cabine',
 'Read':'Lire',

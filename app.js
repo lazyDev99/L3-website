@@ -231,6 +231,7 @@ function tw(key){
   $('#tm').onclick=e=>{const k=$('#kws'),h=k.classList.toggle('cvr');if(h){k.querySelectorAll('.cv').forEach(x=>x.classList.remove('on'));k.querySelectorAll('[data-kp]').forEach(x=>x.textContent='Show '+KL)}e.target.textContent=h?'Show all '+KL:'Hide '+KL};
   $('#ra2').onclick=e=>{const x=[...document.querySelectorAll('#al .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
   $('#ra').onclick=e=>{const x=[...document.querySelectorAll('#tr .cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));e.target.textContent=on?'Hide all':'Reveal all'};
+  window.Tips&&window.Tips();
 }
 function draw(){
   const c=P.m.chunks,o=[];for(let i=0;i<c.length;i+=P.k)o.push(c.slice(i,i+P.k).join(' '));P.c=o;if(P.tm)P.ts=o.map((_,x)=>[P.tm[x*P.k][0],P.tm[Math.min(x*P.k+P.k,P.tm.length)-1][1]]);
