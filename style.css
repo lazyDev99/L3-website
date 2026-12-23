@@ -549,3 +549,13 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .akw summary .sub{display:block;margin-top:.2rem}
 .akb{padding:0 .8rem .8rem}
 .akb [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row.akl{background:var(--ct);border:2px solid var(--c);color:var(--ink);margin-top:1rem}
+.row.akl .rtitle,.row.akl .sub{color:var(--ink)}
+.akt{flex:none;display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--c);color:var(--on);font:700 1rem var(--ui);white-space:nowrap}
+
+.lp .meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.lp .meta .pdfb{margin:0;flex:none;padding:.3rem .8rem}
+.lp h1{margin-top:.3rem}
+.tags{font:600 .8rem/1.5 var(--ui);color:var(--mut);margin:.3rem 0}
+.tags span+span::before{content:' · '}
+@media(max-width:560px){.lv>span{display:none}.lv{gap:.3rem}.lv .btn{padding:.3rem .65rem}.lp h2[id=s-t]{margin-top:.8rem;font-size:1.15rem}}

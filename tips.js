@@ -117,3 +117,29 @@ window.Tips=function(){
   (function wait(){if(location.hash!==here)return;if(q('#discb')){setTimeout(wait,400);return}put({n:(get().n||0)+1,t:Date.now()});sheet(1)})();
 };
 })();
+
+/* Arrows on the top menu, shown only when there are more tabs in that direction */
+(function(){
+const nav=document.querySelector('.top nav');if(!nav)return;
+const box=nav.parentNode;box.style.position='relative';
+const st=document.createElement('style');
+st.textContent=`.navar{position:absolute;z-index:2;display:none;align-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer}
+.navar span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--s);color:var(--ink);border:1.5px solid var(--ctl);font:700 1.1rem/1 var(--ui);box-shadow:0 1px 6px #0003}
+.navar.l{justify-content:flex-start;background:linear-gradient(90deg,var(--bg) 60%,transparent)}
+.navar.r{justify-content:flex-end;background:linear-gradient(270deg,var(--bg) 60%,transparent)}
+.top nav{-webkit-mask-image:none!important;mask-image:none!important}
+@media print{.navar{display:none!important}}`;
+document.head.appendChild(st);
+const mk=(c,ch,label,dir)=>{const b=document.createElement('button');b.type='button';b.className='navar '+c;b.setAttribute('aria-label',label);b.innerHTML='<span aria-hidden="true">'+ch+'</span>';
+  b.onclick=()=>nav.scrollBy({left:dir*nav.clientWidth*.6,behavior:'smooth'});box.appendChild(b);return b};
+const l=mk('l','‹','Previous tabs',-1),r=mk('r','›','More tabs',1);
+function paint(){
+  const max=nav.scrollWidth-nav.clientWidth;
+  l.style.display=nav.scrollLeft>4?'flex':'none';r.style.display=nav.scrollLeft<max-4?'flex':'none';
+  l.style.top=r.style.top=nav.offsetTop+'px';l.style.left=nav.offsetLeft+'px';r.style.left=(nav.offsetLeft+nav.offsetWidth-44)+'px';
+}
+nav.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('hashchange',()=>setTimeout(paint,50));addEventListener('load',paint);
+new MutationObserver(paint).observe(nav,{subtree:true,childList:true,characterData:true,attributes:true});
+if(document.fonts)document.fonts.ready.then(paint);
+setTimeout(paint,0);
+})();

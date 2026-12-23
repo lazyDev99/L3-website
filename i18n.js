@@ -4,6 +4,8 @@
 (function(){
 'use strict';
 const FR={
+'Previous tabs':'Onglets précédents',
+'More tabs':'Plus d’onglets',
 'All keywords':'Tous les mots-clés',
 'Shuffle':'Mélanger',
 'Text order':'Ordre du texte',
