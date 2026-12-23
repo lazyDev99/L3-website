@@ -4,6 +4,16 @@
 (function(){
 'use strict';
 const FR={
+'Can you help complete this lesson?':'Pouvez-vous aider à compléter cette leçon ?',
+'Parts of this text were missed in class and rebuilt. If you have the full text or notes on what is missing, please share them.':'Certaines parties de ce texte ont été manquées en cours et reconstituées. Si vous avez le texte complet ou des notes sur les passages manquants, partagez-les.',
+'The text or your notes':'Le texte ou vos notes',
+'Your name (optional)':'Votre nom (facultatif)',
+'Not now':'Plus tard',
+'Your notes were sent.':'Vos notes ont été envoyées.',
+'Close':'Fermer',
+'Could not send. Check your connection and try again.':'Envoi impossible. Vérifiez votre connexion et réessayez.',
+'Have the missing parts? Help complete this lesson':'Vous avez les passages manquants ? Aidez à compléter la leçon',
+'[ ] = rebuilt parts':'[ ] = parties reconstituées',
 'Previous tabs':'Onglets précédents',
 'More tabs':'Plus d’onglets',
 'All keywords':'Tous les mots-clés',

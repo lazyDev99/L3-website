@@ -181,6 +181,7 @@ function lesson(mid,lid){
   if(l.open)document.querySelectorAll('.cvr .cv').forEach(x=>x.classList.add('on'));if(l.doc);else if(l.paras||(m.cat==='translation'&&!l.sections))tw(key);
   else if(m.cat==='writing'||l.sections)ww();
   else wire();
+  if(l.gaps&&window.Gaps)window.Gaps(l);
 }
 function ww(){app.onclick=e=>{const lang=e.target.closest('[data-lang]');if(lang){app.querySelectorAll('[data-content]').forEach(x=>x.classList.toggle('lang-alt',x.dataset.content!==lang.dataset.lang));app.querySelectorAll('[data-lang]').forEach(x=>x.classList.toggle('pri',x===lang));return}const g=e.target.closest('[data-j]');if(g){const active=app.querySelector('.lang-content:not(.lang-alt)');const id=(active&&active.dataset.content==='ar'?'a':'w')+g.dataset.j.slice(1);active.querySelector('#'+id).scrollIntoView({behavior:'smooth'})}}}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];

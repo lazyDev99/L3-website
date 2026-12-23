@@ -143,3 +143,56 @@ new MutationObserver(paint).observe(nav,{subtree:true,childList:true,characterDa
 if(document.fonts)document.fonts.ready.then(paint);
 setTimeout(paint,0);
 })();
+
+/* For lessons marked "gaps": ask classmates for the missing text. Sent through the same form service as Feedback. */
+(function(){
+const css=document.createElement('style');
+css.textContent=`#gap{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:#0a0c1a99;padding:.6rem}
+#gap form{background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:1rem;width:100%;max-width:480px;max-height:90vh;overflow:auto;font-family:var(--ui)}
+#gap h2{margin:0 0 .4rem;font-size:1.15rem}
+#gap p{margin:0 0 .7rem;font-size:.9rem;line-height:1.5;color:var(--mut)}
+#gap label{display:block;font:600 .85rem var(--ui);margin:.5rem 0 .25rem}
+#gap textarea,#gap input{display:block;width:100%;box-sizing:border-box;font:1rem var(--ui);color:var(--ink);background:var(--bg);border:1.5px solid var(--ctl);border-radius:10px;padding:.6rem}
+#gap .btn{width:100%;justify-content:center;margin-top:.7rem}
+.gapb{display:block;width:100%;margin:.6rem 0;padding:.6rem .9rem;text-align:start;font:600 .85rem/1.4 var(--ui);color:var(--ink);background:var(--ct);border:1.5px dashed var(--cx);border-radius:12px;cursor:pointer}
+@media print{#gap,.gapb{display:none!important}}`;
+document.head.appendChild(css);
+const close=()=>{const g=document.getElementById('gap');if(g)g.remove()};
+addEventListener('hashchange',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function open(l){
+  close();
+  const d=document.createElement('div');d.id='gap';
+  d.innerHTML=`<form role="dialog" aria-modal="true" aria-labelledby="gaph" novalidate><h2 id="gaph">Can you help complete this lesson?</h2><p>Parts of this text were missed in class and rebuilt. If you have the full text or notes on what is missing, please share them.</p>
+  <label for="gapm">The text or your notes</label><textarea id="gapm" rows="5" dir="auto"></textarea><label for="gapn">Your name (optional)</label><input id="gapn" autocomplete="name">
+  <p id="gapx" aria-live="polite" hidden></p><button type="submit" class="btn pri">Send</button><button type="button" class="btn" data-x>Not now</button></form>`;
+  document.body.appendChild(d);
+  const x=d.querySelector('#gapx'),b=d.querySelector('[type=submit]'),say=t=>{x.hidden=false;x.textContent=t};
+  d.querySelector('[data-x]').onclick=close;
+  d.querySelector('form').onsubmit=async e=>{
+    e.preventDefault();
+    const msg=d.querySelector('#gapm').value.trim();
+    if(msg.length<5){say('Please write a little more.');return}
+    b.disabled=true;b.textContent='Sending…';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({access_key:SITE.formKey,subject:'The Booth: missing text',from_name:'The Booth',lesson:l.title,name:d.querySelector('#gapn').value.trim()||'Anonymous',message:msg,page:location.href})});
+      if(!(await r.json()).success)throw 0;
+      d.querySelector('form').innerHTML='<h2>Thank you</h2><p>Your notes were sent.</p><button type="button" class="btn pri" data-x>Close</button>';
+      d.querySelector('[data-x]').onclick=close;
+    }catch(err){say('Could not send. Check your connection and try again.');b.disabled=false;b.textContent='Send'}
+  };
+}
+window.Gaps=function(l){
+  const at=document.querySelector('.lp .tags');if(!at)return;
+  at.insertAdjacentHTML('afterend','<button type="button" class="gapb">Have the missing parts? Help complete this lesson</button>');
+  at.nextElementSibling.onclick=()=>open(l);
+  let seen;try{seen=localStorage.getItem('gapSeen')}catch(e){}
+  if(seen)return;
+  const here=location.hash;
+  /* open only once the welcome notice and the reading guide are closed */
+  let quiet=0;
+  setTimeout(function wait(){if(location.hash!==here)return;quiet=document.querySelector('#discb,#tips')?0:quiet+1;if(quiet<4){setTimeout(wait,400);return}
+    try{localStorage.setItem('gapSeen','1')}catch(e){}open(l)},1200);
+};
+})();
