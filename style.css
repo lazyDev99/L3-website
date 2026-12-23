@@ -559,3 +559,7 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .tags{font:600 .8rem/1.5 var(--ui);color:var(--mut);margin:.3rem 0}
 .tags span+span::before{content:' · '}
 @media(max-width:560px){.lv>span{display:none}.lv{gap:.3rem}.lv .btn{padding:.3rem .65rem}.lp h2[id=s-t]{margin-top:.8rem;font-size:1.15rem}}
+.tags.src{margin:1.5rem 0 .8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.tags.src span:first-child{font-weight:800}
+.tags.src span:first-child::after{content:':'}
+.tags.src span:first-child+span::before{content:' '}
