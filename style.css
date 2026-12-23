@@ -542,3 +542,10 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 /* Dark mode comfort: softer surfaces, no glare */
 :root[data-theme=dark] .iab{background:#2b2617;color:#e6d9ae;border-bottom-color:#4a4325}
 :root[data-theme=dark] body{-webkit-font-smoothing:auto}
+
+.akw{background:var(--s);border:1px solid var(--line);border-radius:14px;margin:.7rem 0}
+.akw summary{cursor:pointer;padding:.9rem 1rem}
+.akw summary .rtitle{display:inline}
+.akw summary .sub{display:block;margin-top:.2rem}
+.akb{padding:0 .8rem .8rem}
+.akb [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

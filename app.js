@@ -32,10 +32,10 @@ async function route(){
   try{
     if(!mods.length){const ix0=await j('content/modules.json'),ex=await fetch('content/modules-extra.json').then(r=>r.ok?r.json():[]).catch(()=>[]),ix=[...new Set([...ix0,...ex])];mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
     const cpn=document.querySelector('nav a[href="#/c/complementary"]');if(cpn)cpn.style.display=mods.some(m=>m.cat==='complementary'&&!m.hide)?'':'none';
-    const key=h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g')?'c/'+(find(h[1])||{}).cat:'';
+    const key=h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
-    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),l:()=>lesson(h[1],h[2]),about,help,words:()=>window.Words&&window.Words(app),booth:()=>window.Booth&&window.Booth(app),play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
-    const dp={c:1,about:1,help:1,words:1,booth:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
+    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),l:()=>lesson(h[1],h[2]),about,help,words:()=>window.Words&&window.Words(app),booth:()=>window.Booth&&window.Booth(app),play,quiz,vanish:()=>{play();window.Vanish&&window.Vanish(mods)},recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
+    const dp={c:1,about:1,help:1,words:1,booth:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
   }catch(e){app.innerHTML='<h1>404</h1><p class="lede">'+(window.Eggs?Eggs.lost():'This page got lost in translation.')+'</p><a class="back" href="#/">‹ Home</a>'}
 }
 function home(){
@@ -52,9 +52,26 @@ function cat(c){
 }
 function mpage(id){
   const m=find(id),d=store.get();
-  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${pl(nu(m),'lesson')}</p></div><h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
+  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${pl(nu(m),'lesson')}</p></div>`+(m.lessons.some(lkw)?`<a class="row" ${L('k/'+m.id)}><span class="rt"><span class="rtitle">All keywords</span><span class="sub">${pl(m.lessons.reduce((n,l)=>n+lkw(l),0),'term')}</span></span>${go}</a>`:'')+`<h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
   m.lessons.map(l=>{if(l.grp){const g=grp(m,l.grp),mem=m.lessons.filter(x=>x.grp===l.grp);if(mem[0]!==l)return'';const k=mem.filter(x=>d.includes(m.id+'/'+x.id)).length;return `<a class="row" ${L(`g/${m.id}/${g.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(g.title)}</span><span class="sub">${k===mem.length?'Done ✓':pl(mem.length,'part')+(k?` · ${k}/${mem.length} done`:'')}</span></span>${go}</a>`}
     return `<a class="row" ${L(`l/${m.id}/${l.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(m.id+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`}).join('')+`</div>`;
+}
+const lkw=l=>(l.paras||[]).reduce((n,p)=>n+(p.kw||[]).length,0)+(l.names||[]).length;
+function allkw(mid){
+  const m=find(mid),ls2=m.lessons.filter(lkw),TL=LN[m.to];if(!ls2.length)throw 0;
+  const rt=m.from==='ar'?' rt':'',sd=x=>x==='ar'?'ka':'kf';
+  const kr=k=>`<div class="kr${rt}"><span class="${sd(m.from)}"${rtl(m.from)}>${esc(k[0])}</span><span class="${sd(m.to)} cv" tabindex="0"${rtl(m.to)}>${esc(k[1])}${k[2]?`<span class="alt"> / ${esc(k[2])}</span>`:''}</span></div>`;
+  const kg=(t,a)=>`<div class="kg">${t?`<div class="kh"><span class="gl">${t}</span></div>`:''}${a.map(kr).join('')}</div>`;
+  const body=(l,mix)=>{if(mix)return kg('',shuf([...l.paras.flatMap(p=>p.kw||[]),...(l.names||[])]));let n=0;
+    return l.paras.map(p=>{const lb=p.lb||(p.h?'Title':p.m?'Date':'¶'+(++n));return p.kw?kg(lb,p.kw):''}).join('')+(l.names?kg('Names and institutions',l.names):'')};
+  app.innerHTML=`<div class="${m.cat}"><a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a><h1>All keywords</h1><p class="lede">The ${TL} is hidden so you can test yourself. Open a lesson, then tap a term to check your answer.</p>`+
+    ls2.map((l,i)=>`<details class="akw" data-i="${i}"${i?'':' open'}><summary><span class="rtitle">${esc(l.title)}</span><span class="sub">${pl(lkw(l),'term')}</span></summary><div class="akb"><button class="btn mini" data-all>Show all ${TL}</button> <button class="btn mini" data-mix aria-pressed="false">Shuffle</button><div class="cvr">${body(l)}</div></div></details>`).join('')+`</div>`;
+  const flip=c=>{if(c)c.classList.toggle('on')};
+  app.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cv')){e.preventDefault();flip(e.target)}};
+  app.onclick=e=>{const d=e.target.closest('.akw');if(!d)return;const box=d.querySelector('.cvr'),all=d.querySelector('[data-all]');
+    if(e.target.closest('[data-all]')){const x=[...box.querySelectorAll('.cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));all.textContent=(on?'Hide ':'Show all ')+TL;return}
+    const mx=e.target.closest('[data-mix]');if(mx){const on=mx.getAttribute('aria-pressed')!=='true';mx.setAttribute('aria-pressed',String(on));mx.textContent=on?'Text order':'Shuffle';box.innerHTML=body(ls2[d.dataset.i],on);all.textContent='Show all '+TL;return}
+    flip(e.target.closest('.cv'))};
 }
 function gpage(mid,gid){
   const m=find(mid),g=grp(m,gid),mem=m.lessons.filter(x=>x.grp===gid),d=store.get();

@@ -4,6 +4,9 @@
 (function(){
 'use strict';
 const FR={
+'All keywords':'Tous les mots-clés',
+'Shuffle':'Mélanger',
+'Text order':'Ordre du texte',
 'Test yourself on keywords':'Testez-vous sur les mots-clés',
 'Under Keywords, the translations are hidden too. Say the answer in your head, then tap to check. The Show buttons reveal a whole group.':'Sous « Mots-clés », les traductions sont aussi masquées. Répondez dans votre tête, puis touchez pour vérifier. Les boutons Afficher révèlent tout un groupe.',
 'Go to keywords':'Voir les mots-clés',
