@@ -1,23 +1,20 @@
-/* Vanishing Sentence v3: a reading-based consecutive-interpreting memory drill.
-   Words stream in place and fade like speech; keep the ideas, take notes, rebuild the passage in the other
-   language, compare with the reference translation, then audit which idea types you lost. */
+/* Vanishing Sentence v4: a reading-based consecutive-interpreting memory drill.
+   A passage is shown for a few seconds, then hidden. Say it again in the other language,
+   compare with the reference translation, then mark which ideas you kept. */
 (function(){
 'use strict';
 const LN={ar:'Arabic',fr:'French',en:'English'};
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,COL=['#2de2c0','#7a5cff','#ff4fa3','#ffc247','#ffffff'];
 const sv={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rnd=a=>a[Math.random()*a.length|0];
 const words=s=>s.trim().split(/\s+/),sent=t=>t.match(/\S.*?(?:[.!?؟…]+["»”)]*(?=\s|$)|$)/g)||[];
 const at=l=>` dir="${l==='ar'?'rtl':'ltr'}" lang="${l}"`;
-const IV=[.5,.45,.4],WIN=[3,3,2],PEN=[1,.75,.5],N=6;
+const PACE=[.45,.42,.4],N=6;
 const TAGS={number:'Number',name:'Name',link:'Link',list:'List'};
-const TIP={number:'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you hear it, in digits.',
+const TIP={number:'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you read it, in digits.',
 name:'Names cannot be deduced from meaning. Note an initial the moment you read one.',
 link:'Logical links carry the argument. Jot down a word or two for each one instead of a full sentence.',
 list:'Lists overload memory. Note them as a short column and group the items by meaning rather than memorising their order.'};
-const OK=['Mot juste.','La cabine applaudit.','Oreille de professionnel.','Le micro est content.'];
-const RK=a=>a>=85?'Interprète de conférence':a>=70?'Interprète de liaison':a>=50?'Traducteur débutant':'Stagiaire';
+const MARK=['Not kept','Partly','Kept'];
 
 /* tagging: the idea types interpreters lose first (Gile) */
 const NUM=/\d|[٠-٩]|\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|vingt|trente|quarante|cinquante|soixante|cent|mille|million|milliard|two|three|four|five|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|billion)s?\b/i;
@@ -34,132 +31,108 @@ function units(seg){const o=[];seg.forEach(x=>{const n=words(x.t).length;let p=[
   p.forEach(t=>o.push({t,l:x.l,tg:tags(t,x.l),s:0}))});return o}
 
 /* runs of consecutive lines from the lessons */
+const SPK=/^(?:الصحفي|المتحدث [أب])\s*:\s*/,SPKT=/^(?:Le journaliste|Intervenant [AB])\s*:\s*/;
+const plain=s=>s.replace(/[\[\]]/g,'').trim();
+/* lessons marked "game" have paragraphs instead of chunks: split them into sentences, one run per speaker */
+function fromParas(l,lg,tl){
+  const paras=[];let open=false;
+  l.paras.forEach(p=>{if(p.h||p.lb||!p.tr)return;const who=SPK.test(p.src),src=plain(p.src).replace(SPK,''),ref=plain(p.tr).replace(SPKT,'');
+    if(open&&!who){const x=paras[paras.length-1];x.src+=' '+src;x.ref+=' '+ref}else paras.push({src,ref,who});
+    open=/[,،]$/.test(src)});
+  const runs=[];
+  paras.forEach(p=>{if(p.who||!runs.length)runs.push([]);
+    const a=sent(p.src),b=sent(p.ref),pairs=a.length===b.length?a.map((t,i)=>[t,b[i]]):[[p.src,p.ref]];
+    pairs.forEach(x=>runs[runs.length-1].push({t:x[0],l:lg,tl,ref:x[1]}))});
+  return runs}
 function build(mods){const runs=[];
   const add=(r,m,l)=>{if(!r.length)return;r.mod=m.id;r.vr=l.vary||null;runs.push(r)};
   mods.forEach(m=>m.lessons.forEach(l=>{const lg=m.from||m.lang,tl=m.to||(lg==='ar'?'fr':'ar');
-    if(m.cat==='interpretation'&&l.chunks&&l.chunks.length){let r=[];
+    if(m.cat!=='interpretation')return;
+    if(l.chunks&&l.chunks.length){let r=[];
       l.chunks.forEach((c,i)=>{if(i&&l.who&&l.who[i]!==l.who[i-1]){add(r,m,l);r=[]}r.push({t:c.trim(),l:lg,tl,ref:(l.refs&&l.refs[i])||null})});add(r,m,l)}
+    else if(l.game&&l.paras)fromParas(l,lg,tl).forEach(r=>add(r,m,l))
   }));return runs}
 /* slight variations so you cannot just memorise the wording: paired substitutions applied to the source and the reference together */
 function vary(seg,vr){if(!vr||!vr.length)return seg;const sl=seg[0].l,tl=seg[0].tl,ch=vr.map(g=>Math.random()*g[sl].length|0);
   return seg.map(x=>{if(!x.ref)return x;let t=x.t,r=x.ref;vr.forEach((g,i)=>{const k=ch[i],a=g[sl][0],b=g[tl][0];if(k&&t.includes(a)&&r.includes(b)){t=t.split(a).join(g[sl][k]);r=r.split(b).join(g[tl][k])}});return Object.assign({},x,{t,ref:r})})}
 window.VanishT={tags,units,build,vary};
 
-window.Vanish=function(mods){
-  document.querySelectorAll('.vx').forEach(x=>x.remove());
-  const runs=build(mods),root=document.createElement('div');
-  root.className='vx';root.setAttribute('role','dialog');root.setAttribute('aria-label','Vanishing Sentence');
-  root.innerHTML='<div class="vbg"><i></i><i></i><i></i></div><canvas class="vcv"></canvas><button class="vclose" aria-label="Back to games">×</button><div class="vin"></div>';
-  document.body.appendChild(root);document.body.style.overflow='hidden';
-  const V=root.querySelector('.vin'),cv=root.querySelector('.vcv'),cx=cv.getContext('2d');
-  let T=0,G=null,P=[],raf=0;
+window.Vanish=function(mods,app){
+  app=app||document.getElementById('app');
+  const runs=build(mods),V=document.createElement('div');
+  V.className='vx interpretation';app.innerHTML='';app.appendChild(V);
+  let T=0,G=null,tm=0;
   const S=Object.assign({mod:'',lv:'1',notes:true},sv.g('vs2:set',{}));
-  const live=t=>t===T&&document.body.contains(root);
-  const hush=()=>{if(G){clearTimeout(G.tm);(G.an||[]).forEach(a=>a.cancel())}root.classList.remove('calm')};
-  const key=e=>{if(e.key==='Escape')location.hash='#/play'};
-  const bye=()=>{T++;hush();document.body.style.overflow='';root.remove();removeEventListener('hashchange',bye);removeEventListener('keydown',key);removeEventListener('resize',fit)};
-  addEventListener('hashchange',bye);addEventListener('keydown',key);
-  root.querySelector('.vclose').onclick=()=>{location.hash='#/play'};
-
-  /* particles */
-  function fit(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
-  addEventListener('resize',fit);fit();
-  function burst(x,y,n,o){o=o||{};if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=(o.s||4)*(.3+Math.random());P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,d:.012+Math.random()*.02,r:1.5+Math.random()*(o.r||3),c:rnd(COL),g:o.g==null?.08:o.g})}if(!raf)raf=requestAnimationFrame(tick)}
-  function tick(){cx.clearRect(0,0,innerWidth,innerHeight);cx.globalCompositeOperation='lighter';P=P.filter(p=>p.l>0);
-    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.l-=p.d;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r*p.l+.5,0,6.283);cx.fill()}
-    if(P.length&&document.body.contains(root))raf=requestAnimationFrame(tick);else{raf=0;cx.clearRect(0,0,innerWidth,innerHeight)}}
-
-  /* shared pieces */
-  const hud=()=>`<div class="vhud"><span class="vn">${G.i+1}<em>/${N}</em></span><span class="vcombo on">Level ${G.lv}</span><span class="vsc">${G.score}</span></div>`;
-  const notes=()=>S.notes?`<div class="vnotes"><textarea class="vnote" id="vnote" dir="auto" rows="3" placeholder="Jot down key words">${esc(G.notes)}</textarea></div>`:'';
-  const stage=h=>{V.querySelector('.vstage').innerHTML=h};
-  const prof=()=>sv.g('vs2:prof',{});
-  const pct=p=>p&&p.n?Math.round(100*p.c/p.n):null;
+  const live=t=>t===T&&V.isConnected;
+  const back='<a class="back" href="#/play">‹ Games</a>';
+  const show=h=>{V.innerHTML=h;const y=V.getBoundingClientRect().top;if(y<0)window.scrollTo(0,0)};
+  const head=()=>`<button class="back" data-a="menu">‹ Settings</button><p class="vcount">Passage ${G.i+1} of ${N}</p>`;
+  const notes=()=>S.notes?`<label class="vlab" for="vnote">Notes</label><textarea class="vnote" id="vnote" dir="auto" rows="3" placeholder="Jot down key words">${esc(G.notes)}</textarea>`:'';
 
   /* menu */
   const mlist=mods.filter(m=>runs.some(r=>r.mod===m.id));
   function menu(){
-    T++;hush();G=null;const span=sv.g('vs2:span',0),pf=prof();
-    const wk=Object.keys(TAGS).filter(t=>pf[t]&&pf[t].n>=4).sort((a,b)=>pct(pf[a])-pct(pf[b]))[0];
-    if(!mlist.length){V.innerHTML='<h2 class="vtitle" style="font-size:2.4rem">Vanishing Sentence</h2><p class="vsub">No lesson text to play with yet.</p>';return}
+    T++;clearTimeout(tm);G=null;
+    if(!mlist.length){show(back+'<h1>Vanishing Sentence</h1><p class="lede">No lesson text to play with yet.</p>');return}
     if(!mlist.some(m=>m.id===S.mod))S.mod=(mlist.find(m=>m.id==='int-beckouche-fr-ar')||mlist[0]).id;
-    const sg=(k,v,t,x)=>`<button data-k="${k}" data-v="${v}" aria-pressed="false">${t}${x?`<small>${x}</small>`:''}</button>`;
-    V.innerHTML=`<span class="vkick">Learn by Playing</span><h2 class="vtitle">Vanishing<br>Sentence</h2><p class="vsub">Words stream in and fade like speech. Keep the ideas, not the words. Say it again in the other language, then compare with the translation.</p>
-    <div class="vopt"><p class="vlab">Module</p><div class="vmods">${mlist.map(m=>sg('mod',m.id,esc(m.title),m.prof?esc(m.prof):'')).join('')}</div></div>
-    <div class="vopt"><p class="vlab">Level</p><div class="vseg">${sg('lv','1','Level 1','One sentence')}${sg('lv','2','Level 2','Two sentences')}${sg('lv','3','Level 3','Three sentences')}</div></div>
-    <div class="vopt"><p class="vlab">Tools</p><div class="vtogs"><button class="vtog" data-k="notes">Notes pad</button></div></div>
-    <div><button class="vgo" data-a="go">Begin</button></div><p class="vmeta">Best span: ${span} words.${wk?` Weakest so far: ${TAGS[wk].toLowerCase()}s.`:''} Six rounds a session, no lives, no clock.</p>`;
+    const mb=m=>`<button class="row vmod" data-k="mod" data-v="${m.id}" aria-pressed="false"><span class="rt"><span class="rtitle">${esc(m.title)}</span><span class="sub">${esc([m.prof,m.lessons[0].title].filter(Boolean).join(' · '))}</span></span><span class="vtick" aria-hidden="true">✓</span></button>`;
+    const lv=(v,t)=>`<button class="btn" data-k="lv" data-v="${v}" aria-pressed="false">${t}</button>`;
+    show(`${back}<h1>Vanishing Sentence</h1><p class="lede">Read a short passage before it disappears. Then say it in the other language and compare with the translation.</p>
+    <h2>Lesson</h2>${mlist.map(mb).join('')}
+    <h2>How much at once</h2><div class="vseg">${lv('1','1 sentence')}${lv('2','2 sentences')}${lv('3','3 sentences')}</div>
+    <label class="vcheck"><input type="checkbox" id="vpad"${S.notes?' checked':''}> <span>Notes pad</span></label>
+    <button class="btn pri vgo" data-a="go">Start</button>`);
     sync()}
-  const sync=()=>V.querySelectorAll('[data-k]').forEach(x=>{const k=x.dataset.k,v=x.dataset.v;x.setAttribute('aria-pressed',String(v==null?!!S[k]:S[k]===v))});
+  const sync=()=>V.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',String(S[x.dataset.k]===x.dataset.v)));
 
   /* session */
-  function start(){G={i:0,score:0,lv:Math.min(3,Math.max(1,+S.lv||1)),sp:{},n:0,r:0,used:new Set()};round()}
-  function pick(){const L=G.lv,pool=[];
-    runs.forEach((r,ri)=>{if(r.mod!==S.mod)return;for(let i=0;i+L<=r.length;i++)pool.push([ri,i])});
-    if(!pool.length)return null;let c=pool.filter(p=>!G.used.has(p[0]+':'+p[1]));if(!c.length){G.used.clear();c=pool}
-    const p=rnd(c),r=runs[p[0]];G.used.add(p[0]+':'+p[1]);return vary(r.slice(p[1],p[1]+L),r.vr)}
+  function start(){G={i:0,lv:Math.min(3,Math.max(1,+S.lv||1)),sp:{},n:0,r:0,used:new Set()};round()}
+  function pick(){const pool=[];
+    runs.forEach((r,ri)=>{if(r.mod!==S.mod)return;const L=Math.min(G.lv,r.length);for(let i=0;i+L<=r.length;i++)pool.push([ri,i,L])});
+    let c=pool.filter(p=>!G.used.has(p[0]+':'+p[1]));if(!c.length){G.used.clear();c=pool}
+    const p=c[Math.random()*c.length|0],r=runs[p[0]];G.used.add(p[0]+':'+p[1]);return vary(r.slice(p[1],p[1]+p[2]),r.vr)}
   function round(){
-    const tk=++T,seg=pick();
-    if(!seg){V.innerHTML='<h2 class="vtitle" style="font-size:2.2rem">Nothing to play</h2><p class="vsub">There is no text in that source yet. Pick another one.</p><button class="vgo" data-a="menu">Back</button>';return}
-    G.seg=seg;G.sl=seg[0].l;G.tg=seg[0].tl;G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.shows=0;
-    V.innerHTML=hud()+'<div class="vstage"></div>';stream(tk,false)}
+    const seg=pick();
+    G.seg=seg;G.sl=seg[0].l;G.tg=seg[0].tl;G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.shows=0;read()}
 
-  /* the stream: words appear in place, then fade a couple of words later, like speech */
-  function stream(tk,auto){
-    const ws=words(G.seg.map(x=>x.t).join(' '));root.classList.add('calm');
-    stage(`<p class="vlab" id="vst">${auto?'Keep the ideas, not the words.':'Press Start when you are ready.'}</p><div class="vtx" id="vtx"${at(G.sl)}>${ws.map(w=>`<span>${esc(w)}</span>`).join(' ')}</div><div class="vrow" id="vgb">${auto?'':'<button class="vgo" data-a="beat">Start</button>'}</div>${notes()}`);
-    G.go=()=>{G.go=null;const gb=V.querySelector('#vgb'),st=V.querySelector('#vst');if(gb)gb.innerHTML='';if(st)st.textContent='Keep the ideas, not the words.';
-      G.tm=setTimeout(()=>live(tk)&&flow(tk,ws),RM?200:1200)};
-    if(auto)G.go()}
-  function flow(tk,ws){
-    const L=G.lv-1,iv=IV[L],W=WIN[L],sp=[...V.querySelectorAll('#vtx span')],t0=[];let t=0;G.shows++;
-    ws.forEach(w=>{t0.push(t);t+=iv+(/[.!?؟…]["»”)]*$/.test(w)?.5:/[,،;:]$/.test(w)?.25:0)});
-    const last=t0[t0.length-1],tv=j=>j<t0.length?t0[j]:last+(j-t0.length+1)*iv,fi=RM?.01:.18,fo=RM?.01:Math.min(.7,iv*1.4);let end=0;
-    G.an=sp.map((s,i)=>{const a=t0[i],b=tv(i+W-1),d=b+fo-a;end=Math.max(end,b+fo);
-      return s.animate([{opacity:0},{opacity:1,offset:fi/d},{opacity:1,offset:(b-a)/d},{opacity:0}],{duration:d*1000,delay:a*1000,fill:'both',easing:'linear'})});
-    G.tm=setTimeout(()=>answer(tk),(end+.9)*1000)}
+  /* show the passage for a few seconds, then hide it */
+  function read(){
+    const tk=++T,secs=Math.round(2+G.w*PACE[G.lv-1]);G.shows++;clearTimeout(tm);
+    show(`${head()}<div class="vbar" aria-hidden="true"><i style="animation-duration:${secs}s"></i></div><div class="panel"><p class="txt"${at(G.sl)}>${esc(G.seg.map(x=>x.t).join(' '))}</p></div><button class="btn vhide" data-a="hide">Hide it now</button>${notes()}`);
+    tm=setTimeout(()=>live(tk)&&answer(),secs*1000)}
 
-  /* rebuild it in the other language */
-  function answer(tk){
-    if(!live(tk))return;root.classList.remove('calm');const left=3-G.shows;
-    stage(`<p class="vlab">Now say it in ${LN[G.tg]}. Write what you would say.</p>${notes()}<textarea class="vans" id="vans"${at(G.tg)} rows="6" placeholder="Your version in ${LN[G.tg]}">${esc(G.ans)}</textarea><div class="vrow">${left>0?`<button class="vgo vghost" data-a="replay">Replay (${left} left)</button>`:''}<button class="vgo" data-a="done">I’m done</button></div>`);
-    const a=V.querySelector('#vans');if(a)a.focus({preventScroll:true})}
+  /* say it in the other language */
+  function answer(){
+    T++;clearTimeout(tm);const left=3-G.shows;
+    show(`${head()}<label class="vask" for="vans">Now say it in ${LN[G.tg]}. Write what you would say.</label><textarea class="vans" id="vans"${at(G.tg)} rows="6" placeholder="Your version in ${LN[G.tg]}">${esc(G.ans)}</textarea><div class="vrow"><button class="btn pri vgo" data-a="done">Check my answer</button>${left>0?`<button class="btn vgo" data-a="replay">Show again (${left} left)</button>`:''}</div>${notes()}`)}
 
-  /* compare: your version, the reference translation, then which ideas you carried */
-  const refOf=()=>G.seg.every(x=>x.ref)?G.seg.map(x=>x.ref).join(' '):(G.seg[0].refAll||null);
+  /* compare: your version, the reference translation, then which ideas you kept */
   function reveal(){
-    G.u=units(G.seg);
-    stage(`<p class="vlab">Your version</p><p class="vmine"${at(G.tg)}>${G.ans.trim()?esc(G.ans):'…'}</p><div class="vrow"><button class="vgo vghost" data-a="ref">Show the translation</button></div><div id="vref"></div><p class="vlab">Tap each idea you carried. Once for partly, twice for fully.</p><div class="vus">${G.u.map((u,i)=>`<button class="vu" data-a="cyc" data-i="${i}" data-s="0"${at(u.l)}><span class="vut">${esc(u.t)}</span>${u.tg.map(t=>`<em class="vtg ${t}">${TAGS[t]}</em>`).join('')}</button>`).join('')}</div><div><button class="vgo" data-a="score">Score it</button></div>`)}
-  function toggleRef(btn){const box=V.querySelector('#vref');if(!box)return;
-    if(box.innerHTML){box.innerHTML='';btn.textContent='Show the translation';return}
-    const r=refOf();box.innerHTML=r?`<div class="vrefc"><p class="vlab">Reference translation</p><p${at(G.tg)}>${esc(r)}</p></div>`:'<p class="vmeta">No reference translation for this passage yet.</p>';btn.textContent='Hide the translation'}
-  function score(){
-    const u=G.u,r=u.reduce((a,x)=>a+x.s/2,0)/u.length,pts=Math.round(r*G.w*PEN[Math.max(0,Math.min(2,G.shows-1))]),pf=prof();
-    u.forEach(x=>x.tg.forEach(t=>{const p=pf[t]||(pf[t]={n:0,c:0}),q=G.sp[t]||(G.sp[t]={n:0,c:0});p.n++;p.c+=x.s/2;q.n++;q.c+=x.s/2}));sv.s('vs2:prof',pf);
-    G.score+=pts;G.n+=u.length;G.r+=u.reduce((a,x)=>a+x.s/2,0);
-    if(r>=.7)sv.s('vs2:span',Math.max(sv.g('vs2:span',0),G.w));
-    const last=G.i>=N-1;
-    const full=r>=.95;
-    stage(`<div class="vrev"><p class="vok">${full?'Flawless.':rnd(OK)}</p><div class="vbig" style="font-size:clamp(3rem,14vw,5rem)">${Math.round(r*100)}%</div><p class="vsrc">${G.w} words, +${pts} points.</p><button class="vgo" data-a="next">${last?'See results':'Next'}</button></div>`);
-    if(full){const b=V.querySelector('.vbig').getBoundingClientRect();burst(b.left+b.width/2,b.top,70,{s:7,g:.1,r:3.5})}
-    const hs=V.querySelector('.vsc');if(hs)hs.textContent=G.score;G.last=last}
+    G.u=units(G.seg);const ref=G.seg.every(x=>x.ref)?G.seg.map(x=>x.ref).join(' '):null;
+    show(`${head()}<h2>Your version</h2><div class="panel"><p class="txt"${G.ans.trim()?at(G.tg):''}>${G.ans.trim()?esc(G.ans):'Nothing written.'}</p></div>
+    <h2>Translation</h2>${ref?`<div class="panel mine"><p class="txt"${at(G.tg)}>${esc(ref)}</p></div>`:'<p class="sub">No reference translation for this passage yet.</p>'}
+    <h2>What did you keep?</h2><p class="sub">Tap each idea to mark it: partly or kept.</p><div class="vus">${G.u.map((u,i)=>`<button class="vu" data-a="cyc" data-i="${i}" data-s="0"><span class="vut"${at(u.l)}>${esc(u.t)}</span><span class="vmeta">${u.tg.map(t=>`<em>${TAGS[t]}</em>`).join('')}<b>${MARK[0]}</b></span></button>`).join('')}</div>
+    <button class="btn pri vgo" data-a="next">${G.i>=N-1?'See results':'Next passage'}</button>`)}
+  function tally(){
+    G.u.forEach(x=>x.tg.forEach(t=>{const q=G.sp[t]||(G.sp[t]={n:0,c:0});q.n++;q.c+=x.s/2}));
+    G.n+=G.u.length;G.r+=G.u.reduce((a,x)=>a+x.s/2,0)}
   function finish(){
-    T++;const tk=T,avg=G.n?Math.round(100*G.r/G.n):0,b=sv.g('vs2:best',0),nb=G.score>b;if(nb)sv.s('vs2:best',G.score);
-    const bars=Object.keys(TAGS).filter(t=>G.sp[t]).map(t=>{const s=pct(G.sp[t]);return `<div class="vbar"><span>${TAGS[t]}</span><b style="--p:${s}%"></b><em>${s}%</em></div>`}).join('');
-    const wk=Object.keys(G.sp).sort((a,c)=>pct(G.sp[a])-pct(G.sp[c]))[0];
-    V.innerHTML=`<div class="vstage"><span class="vkick">${nb&&G.score>0?'New best':'Session complete'}</span><div class="vbig">${G.score}</div><p class="vrank">${RK(avg)}</p><div class="vstats"><div><b>${avg}%</b><span>Ideas carried</span></div><div><b>${sv.g('vs2:span',0)}</b><span>Best span</span></div><div><b>${G.lv}</b><span>Level</span></div></div>${bars?`<p class="vlab">Retention by idea type</p><div class="vbars">${bars}</div>`:''}${wk&&pct(G.sp[wk])<80?`<p class="vtip">${TIP[wk]}</p>`:''}<div class="vrow"><button class="vgo" data-a="go">Play again</button><button class="vgo vghost" data-a="menu">Settings</button><button class="vgo vghost" data-a="close">Back to games</button></div></div>`;
-    [0,350,700,1100].forEach(d=>setTimeout(()=>live(tk)&&burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.2+Math.random()*.3),60,{s:7,g:.1,r:3.5}),d))}
+    T++;const pct=(c,n)=>Math.round(100*c/n),keys=Object.keys(TAGS).filter(t=>G.sp[t]);
+    const rows=keys.map(t=>`<p class="vres"><span>${TAGS[t]}</span><b>${pct(G.sp[t].c,G.sp[t].n)}%</b></p>`).join('');
+    const wk=keys.slice().sort((a,c)=>G.sp[a].c/G.sp[a].n-G.sp[c].c/G.sp[c].n)[0];
+    show(`${back}<h1>Done</h1><p class="lede">You kept ${pct(G.r,G.n)}% of the ideas.</p>${rows?`<h2>By type of idea</h2><div class="panel">${rows}</div>`:''}${wk&&pct(G.sp[wk].c,G.sp[wk].n)<80?`<p class="note">${TIP[wk]}</p>`:''}<div class="vrow"><button class="btn pri vgo" data-a="go">Start again</button><button class="btn" data-a="menu">Change lesson</button></div>`)}
 
   /* one router for every button */
   V.onclick=e=>{
-    const k=e.target.closest('[data-k]');if(k){const q=k.dataset.k;if(k.dataset.v==null)S[q]=!S[q];else S[q]=k.dataset.v;sv.s('vs2:set',S);sync();return}
-    const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;if(!G&&act!=='go'&&act!=='close'&&act!=='menu')return;
-    ({go:start,menu,close:()=>{location.hash='#/play'},
+    const k=e.target.closest('[data-k]');if(k){S[k.dataset.k]=k.dataset.v;sv.s('vs2:set',S);sync();return}
+    const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;if(!G&&act!=='go'&&act!=='menu')return;
+    ({go:start,menu,hide:answer,
       done:()=>{const t=V.querySelector('#vans');if(t)G.ans=t.value;reveal()},
-      beat:()=>G.go&&G.go(),replay:()=>{const t=V.querySelector('#vans');if(t)G.ans=t.value;stream(T,true)},ref:()=>toggleRef(a),
-      cyc:()=>{const u=G.u[+a.dataset.i];u.s=(u.s+1)%3;a.dataset.s=u.s},
-      score,next:()=>{G.last?finish():(G.i++,round())}})[act]()};
+      replay:()=>{const t=V.querySelector('#vans');if(t)G.ans=t.value;read()},
+      cyc:()=>{const u=G.u[+a.dataset.i];u.s=(u.s+1)%3;a.dataset.s=u.s;a.querySelector('b').textContent=MARK[u.s]},
+      next:()=>{const last=G.i>=N-1;tally();if(last)finish();else{G.i++;round()}}})[act]()};
   V.oninput=e=>{if(!G)return;if(e.target.id==='vnote')G.notes=e.target.value;if(e.target.id==='vans')G.ans=e.target.value};
+  V.onchange=e=>{if(e.target.id==='vpad'){S.notes=e.target.checked;sv.s('vs2:set',S)}};
   menu();
 };
 })();
