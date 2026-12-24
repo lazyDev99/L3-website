@@ -4,6 +4,8 @@
 (function(){
 'use strict';
 const FR={
+"The words come one at a time, then they’re gone. Say the passage in the other language and compare with the translation.":"Les mots arrivent un par un, puis disparaissent. Redites le passage dans l’autre langue, puis comparez avec la traduction.",
+"Skip to my answer":"Passer à ma réponse",
 "Page not found.":"Page introuvable.",
 "Help":"Aide",
 "Use Chrome or Safari":"Utilisez Chrome ou Safari",
@@ -20,8 +22,8 @@ const FR={
 "Side by side is for comparing, Paired is easier on a small screen, and Separate lets you translate before you see ours.":"Côte à côte sert à comparer, Par paires est plus lisible sur un petit écran, et Séparé permet de traduire avant de voir notre version.",
 "Found a mistake?":"Une erreur ?",
 "Tell me":"Dites-le-moi",
-"I made this as a student, so some of it may be wrong or different from what your teacher said. Your teacher and the course material come first, and I can’t answer for exam results. If you find a mistake, tell me on the Feedback page.":"J’ai fait ce site en tant qu’étudiant : certaines choses peuvent être fausses ou différentes de ce que dit votre enseignant. L’enseignant et le cours passent d’abord, et je ne peux pas répondre des résultats aux examens. Si vous trouvez une erreur, dites-le-moi sur la page Retours.",
-"I’m a student too, so expect a mistake here and there. Check against your own notes.":"Je suis étudiant aussi : attendez-vous à quelques erreurs. Vérifiez avec vos propres notes.",
+"The Booth is here to back up your classes, not replace them. If something doesn’t match your course, go with the course, and let me know on the Feedback page so I can fix it.":"The Booth accompagne vos cours, il ne les remplace pas. Si quelque chose ne correspond pas à votre cours, suivez le cours, et signalez-le-moi sur la page Retours pour que je le corrige.",
+"Use this alongside your course notes. Spot a mistake? Tell me and I’ll fix it.":"À utiliser avec vos notes de cours. Une erreur ? Dites-le-moi et je la corrigerai.",
 "See how many words you can hold after seeing them once.":"Voyez combien de mots vous retenez après les avoir vus une seule fois.",
 "Most adults get about 6 to 9 of the 15. A bad night or stress can lower it.":"La plupart des adultes en retiennent environ 6 à 9 sur 15. Une mauvaise nuit ou le stress peuvent faire baisser ce nombre.",
 "Each dot is a word, in order. Missing the middle ones is normal.":"Chaque point est un mot, dans l’ordre. Oublier ceux du milieu est normal.",

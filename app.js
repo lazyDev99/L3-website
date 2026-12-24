@@ -116,7 +116,7 @@ function feedback(){
 }
 function help(){app.innerHTML=`<div class="help"><h1>Help</h1><h2>Use Chrome or Safari</h2><p class="txt">If you opened this from Messenger or Facebook, tap ⋮ or ••• and choose Open in browser. Otherwise audio, downloads and saving can fail.</p><h2>Offline</h2><p class="txt">Open the site once with internet and the lessons stay on your phone. Audio and voices may still need a connection. If something looks old, close the site and open it again.</p><h2>Your work</h2><p class="txt">What you type and mark as done is saved on this phone only. Clearing your browser data deletes it.</p><h2>Home screen</h2><p class="txt">Android: tap ⋮, then Add to Home screen. iPhone: tap Share, then Add to Home Screen.</p><h2>Hidden translations</h2><p class="txt">Try your own answer first, then tap to check. You remember more that way than by rereading. Reveal all shows everything.</p><h2>Layouts</h2><p class="txt">Side by side is for comparing, Paired is easier on a small screen, and Separate lets you translate before you see ours.</p><h2>Found a mistake?</h2><p class="txt"><a href="#/feedback">Tell me</a></p></div>`}
 
-function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="txt">${esc(SITE.about)}</p><h2>A note on accuracy</h2><p class="txt">I made this as a student, so some of it may be wrong or different from what your teacher said. Your teacher and the course material come first, and I can’t answer for exam results. If you find a mistake, tell me on the Feedback page.</p></div>`}
+function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="txt">${esc(SITE.about)}</p><h2>A note on accuracy</h2><p class="txt">The Booth is here to back up your classes, not replace them. If something doesn’t match your course, go with the course, and let me know on the Feedback page so I can fix it.</p></div>`}
 
 function lesson(mid,lid){
   const m=find(mid),l=m.lessons.find(x=>x.id===lid),key=mid+'/'+lid,mem=l.grp?m.lessons.filter(x=>x.grp===l.grp):[],ar=m.lang==='ar'&&!m.from&&!!l.sections;
@@ -382,7 +382,7 @@ addEventListener('hashchange',route);route();
 /* first-visit / every-15-days accuracy notice */
 (function(){var K='discSeen',D=15*864e5;try{var t=+localStorage.getItem(K)||0;if(t&&Date.now()-t<D)return}catch(e){}
 var b=document.createElement('div');b.id='discb';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','discbt');
-b.innerHTML='<div class="discc"><h2 id="discbt">Before you start</h2><p>I’m a student too, so expect a mistake here and there. Check against your own notes.</p><a href="#/about">Read the full note</a><button type="button" class="discgo">Got it</button></div>';
+b.innerHTML='<div class="discc"><h2 id="discbt">Before you start</h2><p>Use this alongside your course notes. Spot a mistake? Tell me and I’ll fix it.</p><a href="#/about">Read the full note</a><button type="button" class="discgo">Got it</button></div>';
 function done(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}b.remove()}
 b.querySelector('.discgo').onclick=done;b.querySelector('a').onclick=done;
 document.body.appendChild(b);b.querySelector('.discgo').focus()})();

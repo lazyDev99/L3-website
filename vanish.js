@@ -1,5 +1,5 @@
 /* Vanishing Sentence v4: a reading-based consecutive-interpreting memory drill.
-   A passage is shown for a few seconds, then hidden. Say it again in the other language,
+   A passage plays one word at a time, each word vanishing. Say it again in the other language,
    compare with the reference translation, then mark which ideas you kept. */
 (function(){
 'use strict';
@@ -8,7 +8,7 @@ const sv={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=s=>s.trim().split(/\s+/),sent=t=>t.match(/\S.*?(?:[.!?؟…]+["»”)]*(?=\s|$)|$)/g)||[];
 const at=l=>` dir="${l==='ar'?'rtl':'ltr'}" lang="${l}"`;
-const PACE=[.45,.42,.4],N=6;
+const N=6;
 const TAGS={number:'Number',name:'Name',link:'Link',list:'List'};
 const TIP={number:'Numbers are low-redundancy: context cannot rebuild them. Write each one down the instant you read it, in digits.',
 name:'Names cannot be deduced from meaning. Note an initial the moment you read one.',
@@ -77,7 +77,7 @@ window.Vanish=function(mods,app){
     if(!mlist.some(m=>m.id===S.mod))S.mod=(mlist.find(m=>m.id==='int-beckouche-fr-ar')||mlist[0]).id;
     const mb=m=>`<button class="row vmod" data-k="mod" data-v="${m.id}" aria-pressed="false"><span class="rt"><span class="rtitle">${esc(m.title)}</span><span class="sub">${esc([m.prof,m.lessons[0].title].filter(Boolean).join(' · '))}</span></span><span class="vtick" aria-hidden="true">✓</span></button>`;
     const lv=(v,t)=>`<button class="btn" data-k="lv" data-v="${v}" aria-pressed="false">${t}</button>`;
-    show(`${back}<h1>Vanishing Sentence</h1><p class="lede">Read a short passage before it disappears. Then say it in the other language and compare with the translation.</p>
+    show(`${back}<h1>Vanishing Sentence</h1><p class="lede">The words come one at a time, then they’re gone. Say the passage in the other language and compare with the translation.</p>
     <h2>Lesson</h2>${mlist.map(mb).join('')}
     <h2>How much at once</h2><div class="vseg">${lv('1','1 sentence')}${lv('2','2 sentences')}${lv('3','3 sentences')}</div>
     <label class="vcheck"><input type="checkbox" id="vpad"${S.notes?' checked':''}> <span>Notes pad</span></label>
@@ -95,11 +95,18 @@ window.Vanish=function(mods,app){
     const seg=pick();
     G.seg=seg;G.sl=seg[0].l;G.tg=seg[0].tl;G.w=seg.reduce((a,x)=>a+words(x.t).length,0);G.ans='';G.notes='';G.shows=0;read()}
 
-  /* show the passage for a few seconds, then hide it */
+  /* one word at a time, as speech arrives: each word vanishes when the next one comes */
+  const stream=s=>words(s).reduce((o,w)=>{if(o.length&&!/[\p{L}\p{N}]/u.test(w))o[o.length-1]+='\u00a0'+w;else o.push(w);return o},[]);
+  /* longer words stay longer, with a breath after punctuation; more sentences go a little faster */
+  const hold=w=>Math.round((240+35*Math.min(w.length,12))*[1,.93,.88][G.lv-1])+(/[.!?؟…]["»”)]*$/.test(w)?450:/[,;:،؛]$/.test(w)?220:0);
   function read(){
-    const tk=++T,secs=Math.round(2+G.w*PACE[G.lv-1]);G.shows++;clearTimeout(tm);
-    show(`${head()}<div class="vbar" aria-hidden="true"><i style="animation-duration:${secs}s"></i></div><div class="panel"><p class="txt"${at(G.sl)}>${esc(G.seg.map(x=>x.t).join(' '))}</p></div><button class="btn vhide" data-a="hide">Hide it now</button>${notes()}`);
-    tm=setTimeout(()=>live(tk)&&answer(),secs*1000)}
+    const tk=++T,list=stream(G.seg.map(x=>x.t).join(' ')),START=800,GAP=80,secs=(START+list.reduce((a,w)=>a+hold(w),0))/1000;G.shows++;clearTimeout(tm);
+    show(`${head()}<div class="vbar" aria-hidden="true"><i style="animation-duration:${secs}s"></i></div><div class="panel vstage" data-notr><p class="vword"${at(G.sl)}></p></div><button class="btn vhide" data-a="hide">Skip to my answer</button>${notes()}`);
+    const el=V.querySelector('.vword');let i=0;
+    const next=()=>{if(!live(tk))return;if(i>=list.length)return answer();
+      const w=list[i++];el.textContent=w;
+      tm=setTimeout(()=>{el.textContent='';tm=setTimeout(next,GAP)},hold(w)-GAP)};
+    tm=setTimeout(next,START)}
 
   /* say it in the other language */
   function answer(){

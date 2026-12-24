@@ -30,3 +30,6 @@
 .vmeta b{margin-inline-start:auto;font:700 .82rem var(--ui);color:var(--mut)}
 .vu[data-s]:not([data-s="0"]) .vmeta b{color:var(--cx)}
 .vres{display:flex;justify-content:space-between;font:700 1rem var(--ui);margin:.6rem 0}
+.vstage{display:flex;align-items:center;justify-content:center;min-height:9rem;margin:.8rem 0;text-align:center}
+.vword{margin:0;font:600 2rem/1.6 Literata,Georgia,serif;overflow-wrap:anywhere}
+.vword[lang=ar]{font:600 2.3rem/1.8 "Noto Naskh Arabic",serif}
