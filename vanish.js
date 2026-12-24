@@ -97,10 +97,10 @@ window.Vanish=function(mods,app){
 
   /* one word at a time, as speech arrives: each word vanishes when the next one comes */
   const stream=s=>words(s).reduce((o,w)=>{if(o.length&&!/[\p{L}\p{N}]/u.test(w))o[o.length-1]+='\u00a0'+w;else o.push(w);return o},[]);
-  /* longer words stay longer, with a breath after punctuation; more sentences go a little faster */
-  const hold=w=>Math.round((240+35*Math.min(w.length,12))*[1,.93,.88][G.lv-1])+(/[.!?؟…]["»”)]*$/.test(w)?450:/[,;:،؛]$/.test(w)?220:0);
+  /* a bit slower than speech: longer words stay longer, with a breath after punctuation */
+  const hold=w=>(300+40*Math.min(w.length,12))+(/[.!?؟…]["»”)]*$/.test(w)?450:/[,;:،؛]$/.test(w)?220:0);
   function read(){
-    const tk=++T,list=stream(G.seg.map(x=>x.t).join(' ')),START=800,GAP=80,secs=(START+list.reduce((a,w)=>a+hold(w),0))/1000;G.shows++;clearTimeout(tm);
+    const tk=++T,list=stream(G.seg.map(x=>x.t).join(' ')),START=800,GAP=130,secs=(START+list.reduce((a,w)=>a+hold(w),0))/1000;G.shows++;clearTimeout(tm);
     show(`${head()}<div class="vbar" aria-hidden="true"><i style="animation-duration:${secs}s"></i></div><div class="panel vstage" data-notr><p class="vword"${at(G.sl)}></p></div><button class="btn vhide" data-a="hide">Skip to my answer</button>${notes()}`);
     const el=V.querySelector('.vword');let i=0;
     const next=()=>{if(!live(tk))return;if(i>=list.length)return answer();
