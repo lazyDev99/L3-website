@@ -563,3 +563,6 @@ body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:
 .tags.src span:first-child{font-weight:800}
 .tags.src span:first-child::after{content:':'}
 .tags.src span:first-child+span::before{content:' '}
+
+/* short labels get a narrow first column */
+.tw table.sl th:first-child,.tw table.sl td:first-child{width:6.5rem;min-width:6.5rem}

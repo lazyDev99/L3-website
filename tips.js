@@ -43,6 +43,7 @@ css.textContent=`
 .tipw i+i{width:38%}
 .tipc .tiph{display:block;margin:.4rem auto 0}
 .tiph{font:600 .8rem var(--ui);background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;padding:.3rem}
+.tipc .tiph.tipgo{color:var(--ink);background:var(--xa,#e5a93c)33;border-radius:999px;padding:.4rem .8rem;margin-top:.6rem;text-decoration:none;font-weight:700}
 @keyframes tipbob{50%{margin-top:5px}}
 @keyframes tippeek{0%,35%,85%,100%{color:transparent;text-shadow:0 0 10px var(--mut)}50%,70%{color:inherit;text-shadow:0 0 0 transparent}}
 @keyframes tipblur{0%,35%,85%,100%{filter:blur(4px);opacity:.6}50%,70%{filter:none;opacity:1}}
@@ -81,7 +82,7 @@ function sheet(step){
   const view=()=>q('.lp')&&q('.lp').dataset.view;
   box.innerHTML='<div class="tipc" role="dialog" aria-labelledby="tiph">'+(step===3?
     `<div class="tipn">3 / 3</div><h2 id="tiph">Test yourself on keywords</h2><p>Under Keywords, the translations are hidden too. Say the answer in your head, then tap to check. The Show buttons reveal a whole group.</p>
-    <div class="tipd tipw${rtl?' r':''}" aria-hidden="true"><div><b></b><i></i></div><div><b></b><i></i></div><span class="tipf">👆</span></div><button type="button" class="btn pri" data-kw>Go to keywords</button><button type="button" class="tiph" data-go>Got it</button>`:step===1?
+    <div class="tipd tipw${rtl?' r':''}" aria-hidden="true"><div><b></b><i></i></div><div><b></b><i></i></div><span class="tipf">👆</span></div><button type="button" class="btn pri" data-go>Got it</button><button type="button" class="tiph tipgo" data-kw>Take me to the keywords ↓</button>`:step===1?
     `<div class="tipn">1 / ${total}</div><h2 id="tiph">Blurred text? Tap it.</h2><p>The translation is hidden so you can try it yourself first. Tap once to show it, tap again to hide it.</p>
     <div class="tipd" aria-hidden="true"><i></i><i></i><span class="tipf">👆</span></div><button type="button" class="btn pri" data-go>Next</button>`:
     `<div class="tipn">2 / ${total}</div><h2 id="tiph">Three ways to read</h2><p>Tap a picture to try it. You can change it any time with the Layout buttons.</p>

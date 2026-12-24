@@ -56,6 +56,10 @@ function mpage(id){
   m.lessons.map(l=>{if(l.grp){const g=grp(m,l.grp),mem=m.lessons.filter(x=>x.grp===l.grp);if(mem[0]!==l)return'';const k=mem.filter(x=>d.includes(m.id+'/'+x.id)).length;return `<a class="row" ${L(`g/${m.id}/${g.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(g.title)}</span><span class="sub">${k===mem.length?'Done ✓':pl(mem.length,'part')+(k?` · ${k}/${mem.length} done`:'')}</span></span>${go}</a>`}
     return `<a class="row" ${L(`l/${m.id}/${l.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(m.id+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`}).join('')+`</div>`;
 }
+/* 3+ columns: give text-heavy columns room, so the table scrolls sideways instead of squeezing */
+const twMin=b=>{if(b.head.length<3)return '';
+  const w=b.head.map((h,i)=>{const n=Math.max(...b.rows.map(r=>String(r[i]||'').length));return n>60?15:n>25?11:6});
+  return ` style="min-width:${w.reduce((a,c)=>a+c,0)}rem"`};
 const lkw=l=>(l.paras||[]).reduce((n,p)=>n+(p.kw||[]).length,0)+(l.names||[]).length;
 function allkw(mid){
   const m=find(mid),ls2=m.lessons.filter(lkw),TL=LN[m.to];if(!ls2.length)throw 0;
@@ -145,7 +149,7 @@ function lesson(mid,lid){
     const wb=(b,arabic)=>b.k==='sum'?`<div class="sumbox"><b class="bl">${arabic?'النقاط الأساسية':'Key points'}</b><ul>${b.items.map(x=>`<li>${md(x)}</li>`).join('')}</ul></div>`:
       b.k==='def'?`<dl class="def"><dt>${esc(b.term)}</dt><dd>${md(b.text)}${b.note?`<span class="dn">${md(b.note)}</span>`:''}</dd></dl>`:
       b.k==='ul'||b.k==='ol'?`<${b.k} class="wl">${b.items.map(x=>`<li>${md(x)}</li>`).join('')}</${b.k}>`:
-      b.k==='tbl'?`<div class="tw"><table><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${md(c).replace(/\|\|(.*)$/,'<small class="tx">$1</small>')}</td>`:`<th scope="row">${md(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:
+      b.k==='tbl'?`<div class="tw"><table${twMin(b)}${b.rows.every(r=>String(r[0]).replace(/\*/g,'').length<=20)?' class="sl"':''}><thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${md(c).replace(/\|\|(.*)$/,'<small class="tx">$1</small>')}</td>`:`<th scope="row">${md(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:
       b.k==='eq'?`<div class="eqx">${b.parts.map(x=>`<span class="ch">${md(x)}</span>`).join('<span class="op">+</span>')}<span class="op">=</span><span class="ch rs">${md(b.result)}</span></div>`:
       b.k==='flow'?`<ol class="flw">${b.items.map(x=>`<li>${md(x)}</li>`).join('')}</ol>`:
       b.k==='stair'?`<div class="stw">${b.title?`<b class="bl">${esc(b.title)}</b>`:''}<ol class="stair">${b.items.map((x,i)=>`<li style="--i:${i}"><span class="nb">${esc(x.n)}</span><span><b>${esc(x.t)}</b>${x.x?`<small>${md(x.x)}</small>`:''}</span></li>`).join('')}</ol></div>`:
