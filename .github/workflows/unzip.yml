@@ -1,0 +1,50 @@
+name: Unzip upload
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: unzip
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract and commit
+        run: |
+          shopt -s nullglob dotglob
+          zips=(*.zip)
+          [ ${#zips[@]} -eq 0 ] && exit 0
+          for z in "${zips[@]}"; do
+            tmp=$(mktemp -d)
+            unzip -q "$z" -d "$tmp"
+            rm -rf "$tmp/__MACOSX"
+            src="$tmp"
+            items=("$tmp"/*)
+            # Skip a wrapper folder such as L3-website-main/
+            if [ ${#items[@]} -eq 1 ] && [ -d "${items[0]}" ] && [ ! -e "$(basename "${items[0]}")" ]; then
+              src="${items[0]}"
+            fi
+            rm -rf "$src/.git" "$src/.github"
+            cp -r "$src"/. .
+            rm "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack ${zips[*]}"
+          git push
+
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Pages rebuild not requested. Check Settings > Pages."
