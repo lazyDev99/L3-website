@@ -402,26 +402,6 @@ body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:v
 .xbig.wtc .tag{color:var(--wt-card)}
 .xbig.wtc .go{color:var(--wt-card)}
 
-/* ===== The booth (secret page, always dark) ===== */
-body:has(main[data-page=booth]){--bg:#10142a;--ink:#fff1cf;--mut:#c9cdea;--line:#2c3566}
-.bo{padding-bottom:2rem}
-.bo h1{margin:.9rem 0 0;font:800 clamp(2.4rem,9vw,3.4rem)/1.05 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.04em;color:#ffd77a}
-.bo h2{margin:2.6rem 0 1rem;font:800 1.5rem/1.2 var(--ui);letter-spacing:-.02em}
-.bo-air{display:inline-flex;gap:.5rem;align-items:center;margin:1.3rem 0 0;padding:.25rem .7rem;border:1.5px solid #ff8a8a;border-radius:6px;color:#ffd6d6;font:800 .75rem var(--ui);letter-spacing:.16em;text-transform:uppercase}
-.bo-air span{color:#ff5c5c}
-.bo-list{display:grid;gap:.8rem;margin:0}
-.bo-e{margin:0;padding:1rem 1.2rem;border:1.5px solid #2c3566;border-radius:14px;background:#171d3b}
-.bo-e dt{font:700 1rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#ffd77a}
-.bo-e dd{margin:.35rem 0 0;line-height:1.6;color:#fff1cf}
-.bo-cnt{margin:2rem 0 .3rem;font:800 1rem var(--ui);color:#ffd77a}
-.bo-hint{margin:0;color:#c9cdea;line-height:1.6;max-width:44ch}
-
-/* ===== Little toasts for the easter eggs ===== */
-.egg-live{position:fixed;left:0;right:0;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;padding:0 .8rem;pointer-events:none}
-.egg-toast{pointer-events:auto;display:flex;align-items:center;gap:.4rem;max-width:28rem;padding:.4rem .4rem .4rem 1.1rem;background:#1d2140;color:#f4f5ff;border:2px solid #ffd77a;border-radius:16px;font:600 .95rem/1.4 var(--ui);box-shadow:0 14px 30px -10px rgba(0,0,0,.55)}
-.egg-toast a{display:inline-flex;align-items:center;flex:none;min-height:44px;padding:0 .5rem;color:#ffd77a;font-weight:800}
-.egg-toast button{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){.egg-toast{animation:eggin .25s ease-out}@keyframes eggin{from{opacity:0;transform:translateY(10px)}}}
 
 #discb{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,26,.62);padding:0 .8rem calc(.8rem + env(safe-area-inset-bottom,0px))}
 .discc{background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:1.2rem;max-width:520px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)}

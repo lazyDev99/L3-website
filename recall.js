@@ -55,7 +55,7 @@ window.Recall=function(app){
     clearTimeout(tm);G=null;scrollTo(0,0);const b=best();
     app.innerHTML=`<div class="rc">${back}<span class="pill">Memory span</span><h1>Word Span</h1>
 <p class="lede">15 words appear one at a time, 2 seconds each. Then recall as many as you can. No time limit for recalling.</p>
-<div class="rcabout"><p>This is a free-recall test of immediate verbal memory, like the word-list tests used in research and clinics (Rey, 1958). It shows how many words you can hold after seeing them once.</p><p>Most healthy adults remember roughly 6 to 9 of the 15 words. Sleep, stress and attention all move the number, so treat it as a snapshot, not a verdict.</p></div>
+<div class="rcabout"><p>See how many words you can hold after seeing them once.</p><p>Most adults get about 6 to 9 of the 15. A bad night or stress can lower it.</p></div>
 <p class="sub" id="rcl">How will you recall?</p>
 <div class="rcseg" role="group" aria-labelledby="rcl"><button class="rcs" data-a="mode" data-v="type">Type them</button><button class="rcs" data-a="mode" data-v="paper">Paper or head</button></div>
 <p class="sub rchint" id="rch"></p>${b?`<p class="sub">Best: ${b} of ${N}</p>`:''}
@@ -102,7 +102,7 @@ window.Recall=function(app){
     app.innerHTML=`<div class="rc">${back}<h1>Your result</h1><p class="rcscore" aria-hidden="true"><b>${sc}</b><small> / ${N}</small></p>
 <p class="lede">You remembered ${sc} of ${N}.</p>${nb&&sc?'<p class="sub rcnew">New best!</p>':`<p class="sub">Best: ${best()} of ${N}</p>`}
 <h3>In order of appearance</h3><ol class="rcstrip" aria-hidden="true">${W.map((x,i)=>`<li class="${H.has(i)?'rcy':'rcm'}"></li>`).join('')}</ol>
-<p class="sub">Each dot is a word, in the order it appeared. Misses in the middle are normal: the first and last words are easiest to recall (the serial-position effect, Murdock, 1962).</p>
+<p class="sub">Each dot is a word, in order. Missing the middle ones is normal.</p>
 ${hit.length?`<h3>Remembered</h3><ul class="rcchips">${list('y',hit)}</ul>`:''}${miss.length?`<h3>Missed</h3><ul class="rcchips">${list('n',miss)}</ul>`:''}
 ${extra.length?`<h3>Not on the list</h3><ul class="rcchips">${extra.map(w=>`<li class="rcc rcr x" data-notr>${esc(w)}</li>`).join('')}</ul>`:''}
 <p class="rctip">${TIPS[Math.random()*TIPS.length|0]}</p>

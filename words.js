@@ -129,7 +129,7 @@ window.Words=function(app){
     var now=Date.now();if(s!==last||now-t0>2000)n=0;
     last=s;t0=now;n++;
     if(n>=3){n=0;var r=s.parentNode.querySelector('.wt-root');
-      if(r&&r.hidden){r.hidden=false;if(window.Eggs)Eggs.mark('root')}}
+      if(r&&r.hidden){r.hidden=false;}}
   };
 };
 })();
