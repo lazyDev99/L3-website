@@ -18,11 +18,12 @@ function calm(){
 }
 
 var css=document.createElement('style');
-css.textContent='#rate{position:fixed;left:.8rem;right:.8rem;margin:0 auto;max-width:26rem;z-index:50;background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 40px rgba(10,12,26,.25);padding:1.1rem;text-align:center;font-family:var(--ui)}'
-+'#rate h2{margin:0 0 .5rem;font-size:1.1rem}#rate .st{display:flex;justify-content:center}'
-+'#rate .st button{background:none;border:0;min-width:48px;min-height:48px;font-size:2rem;color:var(--ctl);cursor:pointer}#rate .st button.on{color:#e8a317}'
-+'#rate textarea{box-sizing:border-box;width:100%;min-height:4.5rem;margin:.6rem 0;padding:.6rem;border:1.5px solid var(--ctl);border-radius:12px;background:var(--bg);color:var(--ink);font:500 1rem var(--ui)}'
-+'#rate .ac{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem}';
+css.textContent='#rate{position:fixed;left:.8rem;right:.8rem;margin:0 auto;max-width:22rem;z-index:50;background:var(--s);color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:0 16px 48px rgba(10,12,26,.28);padding:1.5rem 1.2rem .7rem;text-align:center;font-family:var(--ui)}'
++'#rate h2{margin:0 auto;max-width:15rem;font-size:1.2rem;line-height:1.35;text-wrap:balance}#rate .st{display:flex;justify-content:center;margin:.9rem 0 1rem}'
++'#rate .st button{background:none;border:0;padding:0;width:54px;height:58px;font-size:2.7rem;line-height:1;color:var(--ctl);cursor:pointer;transition:transform .12s,color .12s}#rate .st button:active{transform:scale(.88)}#rate .st button.on{color:#e8a317}'
++'#rate [data-send]{display:block;width:100%;min-height:48px;border-radius:999px}#rate [data-send]:disabled{opacity:.4;cursor:default}'
++'#rate .rn{margin:.5rem 0 0;color:var(--mut);font-size:.85rem}#rate .rn:empty{display:none}'
++'#rate .ac{display:flex;justify-content:space-between;margin-top:.35rem}#rate .ac button{background:none;border:0;min-height:44px;padding:0 .5rem;color:var(--mut);font:700 .85rem var(--ui);cursor:pointer}';
 document.head.appendChild(css);
 
 function show(){
@@ -31,24 +32,24 @@ function show(){
   box.setAttribute('role','dialog');box.setAttribute('aria-labelledby','rateh');
   box.innerHTML='<h2 id="rateh">'+T('How is The Booth working for you?','The Booth vous est-il utile ?')+'</h2><div class="st">'
     +[1,2,3,4,5].map(function(i){return '<button type="button" data-n="'+i+'" aria-label="'+i+' / 5" aria-pressed="false">★</button>'}).join('')
-    +'</div><div class="more" hidden><textarea maxlength="1000" dir="auto" aria-label="'+T('Comment','Commentaire')+'" placeholder="'+T('Anything to add? (optional)','Un commentaire ? (facultatif)')+'"></textarea></div>'
-    +'<p class="note" aria-live="polite">'+T('Anonymous.','Anonyme.')+'</p><div class="ac"><button type="button" class="btn pri" data-send hidden>'+T('Send','Envoyer')+'</button>'
-    +'<button type="button" class="btn" data-later>'+T('Later','Plus tard')+'</button><button type="button" class="btn" data-never>'+T('Don’t ask again','Ne plus demander')+'</button></div>';
+    +'</div>'
+    +'<button type="button" class="btn pri" data-send disabled>'+T('Send','Envoyer')+'</button><p class="rn" aria-live="polite"></p>'
+    +'<div class="ac"><button type="button" data-later>'+T('Later','Plus tard')+'</button><button type="button" data-never>'+T('Don’t ask again','Ne plus demander')+'</button></div>';
   var bar=document.querySelector('.bnav'), h=bar?bar.offsetHeight:0;
   box.style.bottom='calc('+(h+12)+'px + env(safe-area-inset-bottom,0px))';
   document.body.appendChild(box);ev('rating shown');
-  var q=function(x){return box.querySelector(x)}, send=q('[data-send]'), note=q('.note');
+  var q=function(x){return box.querySelector(x)}, send=q('[data-send]'), note=q('.rn');
   function close(){box.remove();box=null}
   box.onclick=function(e){
     var b=e.target.closest('button');if(!b)return;
     if(b.dataset.n){n=+b.dataset.n;
       box.querySelectorAll('.st button').forEach(function(x){x.classList.toggle('on',+x.dataset.n<=n);x.setAttribute('aria-pressed',String(+x.dataset.n===n))});
-      q('.more').hidden=send.hidden=false;return}
+      send.disabled=false;return}
     if(b.hasAttribute('data-later')){s.next=s.t+LATER;save();close();return}
     if(b.hasAttribute('data-never')){s.done=1;save();close();return}
     if(!b.hasAttribute('data-send'))return;
     send.disabled=true;send.textContent=T('Sending…','Envoi…');
-    var K=SITE.formKey, body={access_key:K,subject:'The Booth: rating '+n+'/5',from_name:'The Booth',rating:n+'/5',message:q('textarea').value.trim()||'(no comment)',page:location.hash||'#/',minutes_used:Math.round(s.t/60)};
+    var K=SITE.formKey, body={access_key:K,subject:'The Booth: rating '+n+'/5',from_name:'The Booth',rating:n+'/5',message:'Rating: '+n+'/5',page:location.hash||'#/',minutes_used:Math.round(s.t/60)};
     var go=(!K||K.indexOf('PASTE')===0)?Promise.resolve({success:true}):fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
     go.then(function(d){if(!d.success)throw 0;s.done=1;save();ev('rating sent');
       box.innerHTML='<h2>'+T('Thank you!','Merci !')+'</h2>';setTimeout(function(){if(box)close()},1800)})
