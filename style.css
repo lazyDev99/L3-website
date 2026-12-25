@@ -546,3 +546,20 @@ body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:v
 
 /* short labels get a narrow first column */
 .tw table.sl th:first-child,.tw table.sl td:first-child{width:6.5rem;min-width:6.5rem}
+
+/* continue + progress */
+.resume{display:flex;align-items:center;gap:1rem;margin:0 0 1.2rem;padding:.9rem 1rem;border:2px solid var(--ink);border-radius:12px;background:var(--s);color:var(--ink);text-decoration:none}
+.resume .rk{font:700 .85rem var(--ui);color:var(--mut)}
+.prog{display:block;height:4px;margin-top:.45rem;border-radius:2px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--cx)}
+/* module and lesson lists: numbered rows with thin dividers */
+#app[data-page=c]{counter-reset:n}
+#app[data-page=c] .mod{counter-increment:n;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:1rem 0;gap:.8rem}
+#app[data-page=c] .mod::before{content:counter(n);min-width:1.6rem;font:800 1.2rem var(--ui);color:var(--cx)}
+#app[data-page=c] .mod .chip{order:2;background:none;color:var(--mut);min-width:0;padding:0;font-size:.8rem}
+#app[data-page=c] .mod .go{order:3}
+#app:is([data-page=m],[data-page=g]) .row:not(.akl){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:.85rem 0;transform:none}
+#app:is([data-page=m],[data-page=g]) .row:not(.akl) .tile{background:none}
+/* calmer lessons: tint is kept for definitions and exam answers */
+.sumbox,.tip{background:none;border:0;border-left:3px solid var(--line);border-radius:0;padding:.2rem 0 .2rem .9rem}
+.lang-content[dir=rtl] :is(.sumbox,.tip){border-left:0;border-right:3px solid var(--line);padding:.2rem .9rem .2rem 0}
