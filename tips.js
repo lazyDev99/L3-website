@@ -119,7 +119,7 @@ window.Tips=function(){
 };
 })();
 
-/* Arrows on the top menu, shown only when there are more tabs in that direction */
+/* One arrow on the top menu, pointing where there is more to see */
 (function(){
 const nav=document.querySelector('.top nav');if(!nav)return;
 const box=nav.parentNode;box.style.position='relative';
@@ -136,7 +136,8 @@ const mk=(c,ch,label,dir)=>{const b=document.createElement('button');b.type='but
 const l=mk('l','‹','Previous tabs',-1),r=mk('r','›','More tabs',1);
 function paint(){
   const max=nav.scrollWidth-nav.clientWidth;
-  l.style.display=nav.scrollLeft>4?'flex':'none';r.style.display=nav.scrollLeft<max-4?'flex':'none';
+  /* one arrow at a time: forward until the end, then back */
+  const end=nav.scrollLeft>=max-4;l.style.display=max>4&&end?'flex':'none';r.style.display=max>4&&!end?'flex':'none';
   l.style.top=r.style.top=nav.offsetTop+'px';l.style.left=nav.offsetLeft+'px';r.style.left=(nav.offsetLeft+nav.offsetWidth-44)+'px';
 }
 nav.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('hashchange',()=>setTimeout(paint,50));addEventListener('load',paint);
