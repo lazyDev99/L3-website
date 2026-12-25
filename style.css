@@ -563,3 +563,11 @@ body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:v
 /* calmer lessons: tint is kept for definitions and exam answers */
 .sumbox,.tip{background:none;border:0;border-left:3px solid var(--line);border-radius:0;padding:.2rem 0 .2rem .9rem}
 .lang-content[dir=rtl] :is(.sumbox,.tip){border-left:0;border-right:3px solid var(--line);padding:.2rem .9rem .2rem 0}
+
+/* lists: light cards that clearly look tappable */
+#app[data-page=c] .mod,#app:is([data-page=m],[data-page=g]) .row:not(.akl){background:var(--s);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;margin:.65rem 0;padding:.9rem 1rem;box-shadow:0 2px 6px #0000000f}
+#app[data-page=c] .mod:active,#app:is([data-page=m],[data-page=g]) .row:not(.akl):active{background:var(--ct);transform:scale(.99)}
+#app:is([data-page=c],[data-page=m],[data-page=g]) :is(.mod,.row:not(.akl)) .go{background:var(--c);color:var(--on)}
+
+/* home cards: keep titles a little higher, level with each other */
+.big{padding-bottom:1.9rem}.big .bd{min-height:3.4em}
