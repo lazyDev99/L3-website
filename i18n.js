@@ -6,6 +6,11 @@
 const FR={
 "Continue where you left off":"Reprendre là où vous étiez",
 "Modules":"Modules",
+"Search":"Recherche",
+"Word or lesson":"Mot ou leçon",
+"Search terms and lessons":"Chercher des termes et des leçons",
+"Type a word in Arabic, French or English.":"Tapez un mot en arabe, en français ou en anglais.",
+"Nothing found. Try a shorter word.":"Aucun résultat. Essayez un mot plus court.",
 "More":"Plus",
 "The words come one at a time, then they’re gone. Say the passage in the other language and compare with the translation.":"Les mots arrivent un par un, puis disparaissent. Redites le passage dans l’autre langue, puis comparez avec la traduction.",
 "Skip to my answer":"Passer à ma réponse",
@@ -203,6 +208,8 @@ const LN={Arabic:'arabe',French:'français',English:'anglais'},cap=s=>s[0].toUpp
 const TG={number:'nombres',name:'noms',link:'liens',list:'listes'},NX={'Longer passages':'Passages plus longs ensuite.','Shorter passages':'Passages plus courts ensuite.','Same length':'Même longueur ensuite.'};
 /* strings that carry numbers or names */
 const RX=[
+[/^(\d+) terms?$/,(m,n)=>`${n} terme${+n>1?'s':''}`],
+[/^(\d+) lessons?$/,(m,n)=>`${n} leçon${+n>1?'s':''}`],
 [/^(\d+) of (\d+) done$/,(m,a,b)=>`${a} sur ${b} terminée${+a>1?'s':''}`],
 [/^Word (\d+) of (\d+)$/,(m,a,b)=>`Mot ${a} sur ${b}`],
 [/^Added: (\d+)$/,(m,n)=>`Ajoutés : ${n}`],

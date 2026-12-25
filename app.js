@@ -32,11 +32,11 @@ async function route(){
   try{
     if(!mods.length){const ix0=await j('content/modules.json'),ex=await fetch('content/modules-extra.json').then(r=>r.ok?r.json():[]).catch(()=>[]),ix=[...new Set([...ix0,...ex])];mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
     const cpn=document.querySelector('nav a[href="#/c/complementary"]');if(cpn)cpn.style.display=mods.some(m=>m.cat==='complementary'&&!m.hide)?'':'none';
-    const key=h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k')?'c/'+(find(h[1])||{}).cat:'';
+    const key=h[0]==='search'?'search':h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
-    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),l:()=>lesson(h[1],h[2]),about,help,words:()=>window.Words&&window.Words(app),play,quiz,vanish:()=>window.Vanish?window.Vanish(mods,app):play(),recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
+    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),l:()=>lesson(h[1],h[2]),about,help,search:()=>window.Search?window.Search(app,mods):home(),words:()=>window.Words&&window.Words(app),play,quiz,vanish:()=>window.Vanish?window.Vanish(mods,app):play(),recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
     if(h[0]==='l'&&$('#app h1'))try{localStorage.setItem('last',h.join('/'))}catch(e){}
-    const dp={c:1,about:1,help:1,words:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
+    const dp={search:1,c:1,about:1,help:1,words:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;window.Search&&window.Search.after(app);const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
   }catch(e){app.innerHTML='<h1>404</h1><p class="lede">Page not found.</p><a class="back" href="#/">‹ Home</a>'}
 }
 function resume(){
