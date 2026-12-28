@@ -208,8 +208,16 @@ const MS=['La cabine applaudit.','Mot juste.','Bien vu, l’oreille est bonne.',
 const BS=['Faux ami détecté.','Perdu en traduction.','Le micro était resté ouvert…','Coupez, on reprend.'];
 const TS=['Silence en cabine.','Trop tard, le signal est tombé.'];
 const RK=[[500,'Traducteur juré'],[300,'Interprète de conférence'],[150,'Interprète de liaison'],[50,'Traducteur débutant'],[0,'Stagiaire']];
+/* quiz = vocabulary only: no people, places, institutions, titles or whole formulas */
+const PLACES=/\b(Alger|Algiers|Algeria|Algérie|Constantine|Jijel|Oran|Laghouat|Gaza|Palestine|Israel|Israël|Iran|Lebanon|Liban|Syria|Syrie|Niger|Mali|Libya|Libye|Sahara|Sahel|Russia|Russie|Moscow|Moscou|France|Paris|Europe|Africa|Afrique|China|Chine|Bruxelles|Brussels|Hormuz|Ormuz|Vatican|Tunisia|Tunisie|Morocco|Maroc|Egypt|Égypte|Iraq|Irak|Yemen|Yémen|Sudan|Soudan|Qods|Jerusalem|Jérusalem)\b|الجزائر|فلسطين|غزة|روسيا|موسكو|فرنسا|إيران|لبنان|سوريا|النيجر|ليبيا|القدس|هرمز|قسنطينة|جيجل/i;
+const isTerm=k=>k.slice(0,2).every(v=>{const t=String(v);return t.split(/\s+/).length<=5&&!PLACES.test(t)&&!t.split('/').some(p=>/[\s’'][A-ZÉ]/.test(p.trim()))});
 const POOL=()=>{const o=[],seen=new Set(),add=(m,k,kind,tag)=>{if(!k||!k[0]||!k[1])return;const id=m.id+'|'+k[0];if(seen.has(id))return;seen.add(id);o.push({q:k[0],a:k[1],alt:k.slice(2),f:m.from,t:m.to,id,k:kind})};
-  mods.filter(m=>m.cat==='translation'||m.lessons.some(l=>l.paras)).forEach(m=>m.lessons.forEach(l=>{(l.paras||[]).forEach(p=>(p.kw||[]).forEach(k=>add(m,k,'term')));(l.names||[]).forEach(k=>add(m,k,'name'))}));
+  mods.filter(m=>m.cat==='translation'||m.lessons.some(l=>l.paras)).forEach(m=>m.lessons.forEach(l=>{(l.paras||[]).forEach(p=>(p.kw||[]).forEach(k=>{if(isTerm(k))add(m,k,'term')}))}));
+  /* theory modules keep their vocabulary in two-column tables */
+  mods.filter(m=>m.from&&m.to).forEach(m=>m.lessons.forEach(l=>(l.sections||[]).forEach(s=>s.blocks.forEach(b=>{if(b.k!=='tbl'||!b.head||l.sectionsAr)return;
+    const h=b.head.map(x=>String(x).split(' ')[0]),e=h.indexOf('English'),r=h.indexOf('Arabic');if(e<0||r<0)return;
+    b.rows.forEach(w=>{const c=v=>String(v||'').replace(/\*/g,'').replace(/\s*\(.*?\)/g,'').trim(),k=[c(w[e]),c(w[r])];
+      if(/[A-Za-z]/.test(k[0])&&/[\u0600-\u06FF]/.test(k[1])&&k[0].split(/\s+/).length<=8)add(m,k,'term')})}))));
   mods.filter(m=>m.from&&m.to&&m.lessons.some(l=>l.sectionsAr)).forEach(m=>m.lessons.forEach(l=>(l.sections||[]).forEach((s,i)=>{const sa=(l.sectionsAr||[])[i];if(!sa)return;
     s.blocks.forEach((b,j)=>{const c=sa.blocks[j];if(!c||c.k!==b.k)return;
       if(b.k==='def'&&/ — /.test(c.term)){const [e,r]=c.term.split(' — ');add(m,[r.trim(),e.trim()],'term')}
