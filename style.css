@@ -571,3 +571,21 @@ body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:v
 
 /* home cards: keep titles a little higher, level with each other */
 .big{padding-bottom:1.9rem}.big .bd{min-height:3.4em}
+
+/* exam-night summary: dark and gold so it is never taken for a lesson */
+.row.akl.fiche{background:var(--xb);border-color:var(--xa);color:var(--xf)}
+.row.akl.fiche .rtitle,.row.akl.fiche .sub{color:var(--xf)}
+.fiche .akt{background:var(--xa);color:var(--xb);font-size:1.3rem}
+.fiche .go{background:var(--xa);color:var(--xb)}
+.fk{display:block;font:700 .68rem var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--xa)}
+.fhead{background:var(--xb);color:var(--xf);border-bottom:5px solid var(--xa);border-radius:16px;padding:1.1rem 1.2rem;margin:.6rem 0 1rem}
+.fhead h1{margin:.2rem 0 .3rem;color:var(--xf)}
+.fhead p{margin:0;font-size:.92rem;opacity:.85}
+.fg2{background:var(--s);border:1px solid var(--line);border-radius:12px;margin:.8rem 0;overflow:hidden}
+.fg2 h2{margin:0;padding:.5rem .9rem;font:700 .95rem var(--ui);background:var(--xb);color:var(--xa)}
+.fg2 dl{margin:0}
+.fi{display:grid;grid-template-columns:minmax(6.5rem,30%) 1fr;gap:.7rem;padding:.45rem .9rem;border-top:1px solid var(--line);font-size:.93rem;line-height:1.45}
+.fi:first-child{border-top:0}
+.fi dt{font-weight:700}
+.fi dd{margin:0}
+@media print{.fpage .btn{display:none}.fg2{break-inside:avoid}}

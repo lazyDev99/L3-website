@@ -32,11 +32,11 @@ async function route(){
   try{
     if(!mods.length){const ix0=await j('content/modules.json'),ex=await fetch('content/modules-extra.json').then(r=>r.ok?r.json():[]).catch(()=>[]),ix=[...new Set([...ix0,...ex])];mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
     const cpn=document.querySelector('nav a[href="#/c/complementary"]');if(cpn)cpn.style.display=mods.some(m=>m.cat==='complementary'&&!m.hide)?'':'none';
-    const key=h[0]==='search'?'search':h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k')?'c/'+(find(h[1])||{}).cat:'';
+    const key=h[0]==='search'?'search':h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k'||h[0]==='s')?'c/'+(find(h[1])||{}).cat:'';
     document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
-    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),l:()=>lesson(h[1],h[2]),about,help,search:()=>window.Search?window.Search(app,mods):home(),words:()=>window.Words&&window.Words(app),play,quiz,vanish:()=>window.Vanish?window.Vanish(mods,app):play(),recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
+    app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),s:()=>sheet(h[1]),l:()=>lesson(h[1],h[2]),about,help,search:()=>window.Search?window.Search(app,mods):home(),words:()=>window.Words&&window.Words(app),play,quiz,vanish:()=>window.Vanish?window.Vanish(mods,app):play(),recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
     if(h[0]==='l'&&$('#app h1'))try{localStorage.setItem('last',h.join('/'))}catch(e){}
-    const dp={search:1,c:1,about:1,help:1,words:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;window.Search&&window.Search.after(app);const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
+    const dp={search:1,c:1,about:1,help:1,words:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3,s:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;window.Search&&window.Search.after(app);const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
   }catch(e){app.innerHTML='<h1>404</h1><p class="lede">Page not found.</p><a class="back" href="#/">‹ Home</a>'}
 }
 function resume(){
@@ -61,7 +61,7 @@ function cat(c){
 }
 function mpage(id){
   const m=find(id),d=store.get();
-  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${prog(m)} of ${nu(m)} done</p>${bar(m)}</div>`+(m.lessons.some(lkw)?`<a class="row akl" ${L('k/'+m.id)}><span class="akt" lang="ar" aria-hidden="true">أ ب</span><span class="rt"><span class="rtitle">All keywords</span><span class="sub">${pl(m.lessons.reduce((n,l)=>n+lkw(l),0),'term')}</span></span>${go}</a>`:'')+`<h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
+  app.innerHTML=`<div class="${m.cat}"><div class="hero"><span class="glyph" aria-hidden="true">${GL[m.cat]}</span><a class="back" ${L('c/'+m.cat)}>‹ ${CAT[m.cat].n}</a><span class="pill">${code(m)}</span><h1>${esc(m.title)}</h1>${m.prof?`<p class="pf">${esc(m.prof)}</p>`:''}<p>${prog(m)} of ${nu(m)} done</p>${bar(m)}</div>`+(m.lessons.some(lkw)?`<a class="row akl" ${L('k/'+m.id)}><span class="akt" lang="ar" aria-hidden="true">أ ب</span><span class="rt"><span class="rtitle">All keywords</span><span class="sub">${pl(m.lessons.reduce((n,l)=>n+lkw(l),0),'term')}</span></span>${go}</a>`:'')+(m.sheet?`<a class="row akl fiche" ${L('s/'+m.id)}><span class="akt" aria-hidden="true">★</span><span class="rt"><span class="fk">Not a lesson</span><span class="rtitle">Exam-night summary</span><span class="sub">The whole module in short definitions</span></span>${go}</a>`:'')+`<h2>Lessons</h2>`+(m.lessons.length?'':'<p class="empty">No lessons yet. The first one will appear here after the first class.</p>')+
   m.lessons.map(l=>{if(l.grp){const g=grp(m,l.grp),mem=m.lessons.filter(x=>x.grp===l.grp);if(mem[0]!==l)return'';const k=mem.filter(x=>d.includes(m.id+'/'+x.id)).length;return `<a class="row" ${L(`g/${m.id}/${g.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(g.title)}</span><span class="sub">${k===mem.length?'Done ✓':pl(mem.length,'part')+(k?` · ${k}/${mem.length} done`:'')}</span></span>${go}</a>`}
     return `<a class="row" ${L(`l/${m.id}/${l.id}`)}>${dt(l.date,ui(m,l))}<span class="rt"><span class="rtitle">${esc(l.title)}</span>${d.includes(m.id+'/'+l.id)?'<span class="sub">Done ✓</span>':''}</span>${go}</a>`}).join('')+`</div>`;
 }
@@ -85,6 +85,20 @@ function allkw(mid){
     if(e.target.closest('[data-all]')){const x=[...box.querySelectorAll('.cv')],on=x.some(y=>!y.classList.contains('on'));x.forEach(y=>y.classList.toggle('on',on));all.textContent=(on?'Hide ':'Show all ')+TL;return}
     const mx=e.target.closest('[data-mix]');if(mx){const on=mx.getAttribute('aria-pressed')!=='true';mx.setAttribute('aria-pressed',String(on));mx.textContent=on?'Text order':'Shuffle';box.innerHTML=body(ls2[d.dataset.i],on);all.textContent='Show all '+TL;return}
     flip(e.target.closest('.cv'))};
+}
+/* one-page revision sheet: every idea as a short definition */
+function sheet(mid){
+  const m=find(mid),sh=m.sheet;if(!sh)throw 0;
+  const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+  app.innerHTML=`<div class="${m.cat} fpage"><a class="back" ${L('m/'+mid)}>‹ ${esc(m.title)}</a><header class="fhead"><span class="fk">Not a lesson</span><h1>Exam-night summary</h1><p>The whole module in short definitions. Details and examples are in the lessons.</p></header>`+
+    `<button class="btn" id="fh" aria-pressed="false">Hide definitions</button><div id="fl">`+
+    sh.groups.map(g=>`<section class="fg2" data-notr lang="fr"><h2>${esc(g.h)}</h2><dl>${g.items.map(([t,d])=>`<div class="fi"><dt>${esc(t)}</dt><dd class="cv">${md(d)}</dd></div>`).join('')}</dl></section>`).join('')+
+    `</div><p class="sub" data-notr lang="fr">† Distinction classique ou précision absente du polycopié : à confirmer avec le cours.</p></div>`;
+  const box=$('#fl'),b=$('#fh');
+  b.onclick=()=>{const on=box.classList.toggle('cvr');box.querySelectorAll('.cv').forEach(x=>{x.classList.remove('on');on?x.tabIndex=0:x.removeAttribute('tabindex')});b.setAttribute('aria-pressed',String(on));b.textContent=on?'Show definitions':'Hide definitions'};
+  const flip=c=>{if(c&&box.classList.contains('cvr'))c.classList.toggle('on')};
+  app.onclick=e=>flip(e.target.closest('.cv'));
+  app.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cv')){e.preventDefault();flip(e.target)}};
 }
 function gpage(mid,gid){
   const m=find(mid),g=grp(m,gid),mem=m.lessons.filter(x=>x.grp===gid),d=store.get();
