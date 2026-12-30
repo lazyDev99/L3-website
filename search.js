@@ -28,11 +28,11 @@ const css=`.srch{display:inline-grid;place-items:center;flex:none;width:44px;hei
 @media print{.srch{display:none}}`;
 document.head.appendChild(document.createElement('style')).textContent=css;
 
-const btn=document.createElement('a');btn.className='srch';btn.href='#/search';btn.setAttribute('aria-label','Search');
+const btn=document.createElement('a');btn.className='srch';btn.href='search';btn.setAttribute('aria-label','Search');
 btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
 document.querySelector('.top .in').appendChild(btn);
-const mark=()=>btn.classList.toggle('on',location.hash.startsWith('#/search'));
-addEventListener('hashchange',mark);mark();
+const mark=()=>btn.classList.toggle('on',Router.path().startsWith('search'));
+addEventListener('route',mark);mark();
 
 /* accents, harakat, hamza forms, taa marbuta and alef maqsura do not matter */
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\p{M}\u0640]/gu,'').replace(/ٱ/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/œ/g,'oe').replace(/[’‘]/g,"'").replace(/\*/g,'').replace(/\s+/g,' ').trim();
@@ -72,7 +72,7 @@ function score(keys,q,words){
   if(keys.some(k=>(' '+k).includes(' '+words[0])))return 2;
   return 3;
 }
-const link=(x,find,label)=>`<a class="${x.cat}" href="#/l/${x.path}"${find?` data-find="${esc(find)}"`:''}><span data-notr>${label}</span><b aria-hidden="true">›</b></a>`;
+const link=(x,find,label)=>`<a class="${x.cat}" href="l/${x.path}"${find?` data-find="${esc(find)}"`:''}><span data-notr>${label}</span><b aria-hidden="true">›</b></a>`;
 
 function render(out,raw){
   const q=norm(raw);
@@ -96,12 +96,12 @@ window.Search=function(app,mods){
   inp.value=memo.get();render(out,inp.value);if(!inp.value)inp.focus();
   inp.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{memo.set(inp.value);if(out.isConnected)render(out,inp.value)},120)};
   inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()};
-  app.onclick=e=>{const a=e.target.closest('a[data-find]');if(a){memo.set(inp.value);pending={hash:a.getAttribute('href'),find:a.dataset.find}}};
+  app.onclick=e=>{const a=e.target.closest('a[data-find]');if(a){memo.set(inp.value);pending={path:a.getAttribute('href'),find:a.dataset.find}}};
 };
 
 /* called after a page is drawn: jump to the term that was tapped */
 window.Search.after=function(app){
-  const p=pending;pending=null;if(!p||location.hash!==p.hash)return;
+  const p=pending;pending=null;if(!p||Router.path()!==p.path)return;
   setTimeout(()=>{
     const want=norm(p.find),all=[...app.querySelectorAll('#kws .kr span, dt, td, th, .dsrc, .dtr')];
     const el=all.find(e=>norm(clean(e.textContent))===want)||all.find(e=>norm(e.textContent).includes(want));

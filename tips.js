@@ -99,7 +99,7 @@ function sheet(step){
   addEventListener('keydown',esc);
 }
 
-addEventListener('hashchange',close);
+addEventListener('route',close);
 document.addEventListener('click',e=>{
   if(e.target.closest('#al .cv,#tr .cv')){put({tapped:1});unmark()}
   else if(e.target.closest('.lp [data-lv]')&&q('.tipa'))setTimeout(markText,0);
@@ -113,9 +113,9 @@ window.Tips=function(){
   if(lv){lv.insertAdjacentHTML('beforeend','<button type="button" class="tiph">How it works</button>');lv.querySelector('.tiph').onclick=()=>{markText();sheet(1)}}
   if(due||!s.tapped)setTimeout(()=>{if(q('#al'))markText()},0);
   if(!due)return;
-  const here=location.hash;
+  const here=Router.path();
   /* wait until the "Before you start" notice is closed */
-  (function wait(){if(location.hash!==here)return;if(q('#discb')){setTimeout(wait,400);return}put({n:(get().n||0)+1,t:Date.now()});sheet(1)})();
+  (function wait(){if(Router.path()!==here)return;if(q('#discb')){setTimeout(wait,400);return}put({n:(get().n||0)+1,t:Date.now()});sheet(1)})();
 };
 })();
 
@@ -140,7 +140,7 @@ function paint(){
   const end=nav.scrollLeft>=max-4;l.style.display=max>4&&end?'flex':'none';r.style.display=max>4&&!end?'flex':'none';
   l.style.top=r.style.top=nav.offsetTop+'px';l.style.left=nav.offsetLeft+'px';r.style.left=(nav.offsetLeft+nav.offsetWidth-44)+'px';
 }
-nav.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('hashchange',()=>setTimeout(paint,50));addEventListener('load',paint);
+nav.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);addEventListener('route',()=>setTimeout(paint,50));addEventListener('load',paint);
 new MutationObserver(paint).observe(nav,{subtree:true,childList:true,characterData:true,attributes:true});
 if(document.fonts)document.fonts.ready.then(paint);
 setTimeout(paint,0);
@@ -160,7 +160,7 @@ css.textContent=`#gap{position:fixed;inset:0;z-index:70;display:flex;align-items
 @media print{#gap,.gapb{display:none!important}}`;
 document.head.appendChild(css);
 const close=()=>{const g=document.getElementById('gap');if(g)g.remove()};
-addEventListener('hashchange',close);
+addEventListener('route',close);
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function open(l){
   close();
@@ -191,10 +191,10 @@ window.Gaps=function(l){
   at.nextElementSibling.onclick=()=>open(l);
   let seen;try{seen=localStorage.getItem('gapSeen')}catch(e){}
   if(seen)return;
-  const here=location.hash;
+  const here=Router.path();
   /* open only once the welcome notice and the reading guide are closed */
   let quiet=0;
-  setTimeout(function wait(){if(location.hash!==here)return;quiet=document.querySelector('#discb,#tips')?0:quiet+1;if(quiet<4){setTimeout(wait,400);return}
+  setTimeout(function wait(){if(Router.path()!==here)return;quiet=document.querySelector('#discb,#tips')?0:quiet+1;if(quiet<4){setTimeout(wait,400);return}
     try{localStorage.setItem('gapSeen','1')}catch(e){}open(l)},1200);
 };
 })();

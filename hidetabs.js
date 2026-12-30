@@ -27,5 +27,5 @@
     run=(d>0)===(run>0)?run+d:d;
     if(run>STEP)set(true);else if(run<-STEP)set(false);
   },{passive:true});
-  addEventListener('hashchange',()=>{run=0;set(false);hold()});
+  addEventListener('route',()=>{run=0;set(false);hold()});
 })();

@@ -111,7 +111,7 @@ function card(w){
 }
 
 window.Words=function(app){
-  app.innerHTML='<div class="wt"><a class="back" href="#/">‹ Home</a>'
+  app.innerHTML='<div class="wt"><a class="back" href="./">‹ Home</a>'
    +'<p class="wt-kick">'+bi('Boarding now','Embarquement immédiat')+'</p>'
    +'<h1>Words that traveled</h1>'
    +'<p class="lede">'+bi('Arabic words that settled into French and English, and the roads they took to get there. Pack light: some of these have been traveling for a thousand years.',
@@ -121,8 +121,8 @@ window.Words=function(app){
       return '<li><span class="wt-stamp '+k+'">'+bi(TAG[k][0],TAG[k][1])+'</span><span>'+bi(d[0],d[1])+'</span></li>'}).join('')
    +'</ul>'
    +'<ol class="wt-list">'+WORDS.map(card).join('')+'</ol>'
-   +'<p class="wt-src">'+bi('Etymology is detective work. Main references: Dictionnaire de l’Académie française, Larousse, Merriam-Webster, Wiktionary and the Online Etymology Dictionary. Found a better source? Tell me on the <a href="#/feedback">Feedback page</a>.',
-      'L’étymologie est un travail d’enquête. Références principales : Dictionnaire de l’Académie française, Larousse, Merriam-Webster, Wiktionnaire et Online Etymology Dictionary. Une meilleure source ? Dites-le-moi sur la <a href="#/feedback">page de retours</a>.')+'</p></div>';
+   +'<p class="wt-src">'+bi('Etymology is detective work. Main references: Dictionnaire de l’Académie française, Larousse, Merriam-Webster, Wiktionary and the Online Etymology Dictionary. Found a better source? Tell me on the <a href="feedback">Feedback page</a>.',
+      'L’étymologie est un travail d’enquête. Références principales : Dictionnaire de l’Académie française, Larousse, Merriam-Webster, Wiktionnaire et Online Etymology Dictionary. Une meilleure source ? Dites-le-moi sur la <a href="feedback">page de retours</a>.')+'</p></div>';
   var last=null,n=0,t0=0;
   app.onclick=function(e){
     var s=e.target.closest&&e.target.closest('.wt-stub');if(!s)return;

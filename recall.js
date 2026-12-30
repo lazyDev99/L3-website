@@ -36,7 +36,7 @@ function match(typed,words){
   const ti=new Set(),wj=new Set();pairs.forEach(([d,i,j])=>{if(!ti.has(i)&&!wj.has(j)){ti.add(i);wj.add(j)}});
   return{hit:[...wj].sort((a,b)=>a-b),miss:W.map((w,j)=>j).filter(j=>!wj.has(j)),extra:typed.filter((t,i)=>!ti.has(i))}}
 
-let T=0;addEventListener('hashchange',()=>{T++});
+let T=0;addEventListener('route',()=>{T++});
 const HINT={type:'You type what you remember. Spelling can be rough: capitals, accents and small typos are all accepted.',
   paper:'No typing. Recall on paper, out loud or in your head, then tick what you got right. Be honest, nobody is watching.'};
 const TIPS=['Try this next time: link the words into one short, silly story. The sillier the image, the better it sticks.',
@@ -49,7 +49,7 @@ window.Recall=function(app){
   let mode=ls.g('rc:mode','type'),G=null,tm=0;
   const ready=load().catch(()=>null);
   const best=()=>ls.g('rc:best',0);
-  const back='<a class="back" href="#/play">‹ Games</a>';
+  const back='<a class="back" href="play">‹ Games</a>';
 
   function intro(){
     clearTimeout(tm);G=null;scrollTo(0,0);const b=best();

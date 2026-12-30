@@ -64,7 +64,7 @@ window.Vanish=function(mods,app){
   let T=0,G=null,tm=0;
   const S=Object.assign({mod:'',lv:'1',notes:true},sv.g('vs2:set',{}));
   const live=t=>t===T&&V.isConnected;
-  const back='<a class="back" href="#/play">‹ Games</a>';
+  const back='<a class="back" href="play">‹ Games</a>';
   const show=h=>{V.innerHTML=h;const y=V.getBoundingClientRect().top;if(y<0)window.scrollTo(0,0)};
   const head=()=>`<button class="back" data-a="menu">‹ Settings</button><p class="vcount">Passage ${G.i+1} of ${N}</p>`;
   const notes=()=>S.notes?`<label class="vlab" for="vnote">Notes</label><textarea class="vnote" id="vnote" dir="auto" rows="3" placeholder="Jot down key words">${esc(G.notes)}</textarea>`:'';

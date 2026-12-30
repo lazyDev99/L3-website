@@ -10,7 +10,7 @@ function touch(){last=Date.now()}
 
 function calm(){
   var a=document.activeElement;
-  return !/^#\/(vanish|recall|quiz|feedback)/.test(location.hash)
+  return !/^(vanish|recall|quiz|feedback)/.test(Router.path())
     && !document.querySelector('#discb,#tips,#gap')
     && !(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))
     && !(window.speechSynthesis&&speechSynthesis.speaking)
@@ -49,7 +49,7 @@ function show(){
     if(b.hasAttribute('data-never')){s.done=1;save();close();return}
     if(!b.hasAttribute('data-send'))return;
     send.disabled=true;send.textContent=T('Sending…','Envoi…');
-    var K=SITE.formKey, body={access_key:K,subject:'The Booth: rating '+n+'/5',from_name:'The Booth',rating:n+'/5',message:'Rating: '+n+'/5',page:location.hash||'#/',minutes_used:Math.round(s.t/60)};
+    var K=SITE.formKey, body={access_key:K,subject:'The Booth: rating '+n+'/5',from_name:'The Booth',rating:n+'/5',message:'Rating: '+n+'/5',page:'/'+Router.path(),minutes_used:Math.round(s.t/60)};
     var go=(!K||K.indexOf('PASTE')===0)?Promise.resolve({success:true}):fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()});
     go.then(function(d){if(!d.success)throw 0;s.done=1;save();ev('rating sent');
       box.innerHTML='<h2>'+T('Thank you!','Merci !')+'</h2>';setTimeout(function(){if(box)close()},1800)})

@@ -15,7 +15,7 @@ const CAT={translation:{n:'Translation',d:'Class texts and their translations, w
 const GL={complementary:'<svg viewBox="0 0 80 40"><path fill="currentColor" d="M3 6C20 0 33 3 40 9c7-6 20-9 37-3v28C60 28 47 31 40 37 33 31 20 28 3 34z"/><path d="M40 9v28" stroke="var(--c)" stroke-width="2.5" fill="none"/></svg>',translation:'A⇄ع',writing:'Aa¶',interpretation:'<svg viewBox="0 0 80 40"><g fill="currentColor"><rect x="2" y="14" width="6" height="12" rx="3"/><rect x="14" y="8" width="6" height="24" rx="3"/><rect x="26" y="2" width="6" height="36" rx="3"/><rect x="38" y="6" width="6" height="28" rx="3"/><rect x="50" y="12" width="6" height="16" rx="3"/><rect x="62" y="4" width="6" height="32" rx="3"/><rect x="74" y="15" width="6" height="10" rx="3"/></g></svg>'};
 const store={get(){try{return JSON.parse(localStorage.getItem('done')||'[]')}catch(e){return[]}},set(v){try{localStorage.setItem('done',JSON.stringify(v))}catch(e){}}};
 const j=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{if(window.BOOTH_DATA&&BOOTH_DATA[u])return BOOTH_DATA[u];throw e});
-const L=p=>`href="#/${p}"`;
+const L=p=>`href="${p||'./'}"`;
 const rtl=l=>l==='ar'?' dir="rtl" lang="ar"':` lang="${l}"`;
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 const find=id=>mods.find(m=>m.id===id);
@@ -25,19 +25,19 @@ const ui=(m,l)=>{const s=[];for(const x of m.lessons){if(!s.includes(gk(x)))s.pu
 const EDIT=(()=>{try{if(/[?&]edit\b/.test(location.search))localStorage.setItem('edit','1');return localStorage.getItem('edit')==='1'}catch(e){return false}})();
 const dt=(s,n)=>{if(TBC(s))return `<span class="tile">Lesson<b>${n}</b></span>`;const p=s.split(' ');return `<span class="tile">${esc(p[0])}<b>${esc(p[1]||'')}</b>${esc(p[2]||'')}</span>`};
 const go=`<span class="go" aria-hidden="true">›</span>`;
-let mods=[],P=null,pd=0,TM=0,KB=null,GT=0,FB_FROM='#/';
+let mods=[],P=null,pd=0,TM=0,KB=null,GT=0,FB_FROM='./';
 
 async function route(){
-  stop();P=null;app.onclick=null;app.onkeydown=null;clearInterval(TM);KB=null;GT++;document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');scrollTo(0,0);const h=location.hash.slice(2).split('/');if(h[0]!=='feedback')FB_FROM=location.hash||'#/';
+  stop();P=null;app.onclick=null;app.onkeydown=null;clearInterval(TM);KB=null;GT++;document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px');scrollTo(0,0);const h=Router.path().split('/');if(h[0]!=='feedback')FB_FROM=Router.path()||'./';
   try{
     if(!mods.length){const ix0=await j('content/modules.json'),ex=await fetch('content/modules-extra.json').then(r=>r.ok?r.json():[]).catch(()=>[]),ix=[...new Set([...ix0,...ex])];mods=await Promise.all(ix.map(i=>j(`content/${i}.json`)))}
-    const cpn=document.querySelector('nav a[href="#/c/complementary"]');if(cpn)cpn.style.display=mods.some(m=>m.cat==='complementary'&&!m.hide)?'':'none';
+    const cpn=document.querySelector('nav a[href="c/complementary"]');if(cpn)cpn.style.display=mods.some(m=>m.cat==='complementary'&&!m.hide)?'':'none';
     const key=h[0]==='search'?'search':h[0]==='about'||h[0]==='help'||h[0]==='play'||h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'||h[0]==='feedback'?(h[0]==='quiz'||h[0]==='vanish'||h[0]==='recall'?'play':h[0]):h[0]==='c'?'c/'+h[1]:(h[0]==='m'||h[0]==='l'||h[0]==='g'||h[0]==='k'||h[0]==='s')?'c/'+(find(h[1])||{}).cat:'';
-    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href').slice(2))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
+    document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',(a.dataset.go??a.getAttribute('href'))===key));const on=$('nav a.on'),nv=$('nav');if(on)nv.scrollTo({left:on.offsetLeft-(nv.clientWidth-on.offsetWidth)/2});
     app.dataset.page=h[0];({c:()=>cat(h[1]),m:()=>mpage(h[1]),g:()=>gpage(h[1],h[2]),k:()=>allkw(h[1]),s:()=>sheet(h[1]),l:()=>lesson(h[1],h[2]),about,help,search:()=>window.Search?window.Search(app,mods):home(),words:()=>window.Words&&window.Words(app),play,quiz,vanish:()=>window.Vanish?window.Vanish(mods,app):play(),recall:()=>window.Recall&&window.Recall(app),feedback}[h[0]]||home)();
     if(h[0]==='l'&&$('#app h1'))try{localStorage.setItem('last',h.join('/'))}catch(e){}
     const dp={search:1,c:1,about:1,help:1,words:1,play:1,feedback:1,quiz:2,vanish:2,recall:2,m:2,g:2,k:3,l:3,s:3}[h[0]]||0;app.className='';void app.offsetWidth;app.className=dp>=pd?'gf':'gb';pd=dp;window.Search&&window.Search.after(app);const h1=$('#app h1');document.title=(h1?h1.textContent+' | ':'')+'The Booth';
-  }catch(e){app.innerHTML='<h1>404</h1><p class="lede">Page not found.</p><a class="back" href="#/">‹ Home</a>'}
+  }catch(e){app.innerHTML='<h1>404</h1><p class="lede">Page not found.</p><a class="back" href="./">‹ Home</a>'}
 }
 function resume(){
   let h;try{h=(localStorage.getItem('last')||'').split('/')}catch(e){return''}
@@ -118,7 +118,7 @@ function feedback(){
   <p class="note" id="fbx" aria-live="polite" hidden></p></form></div>`;
   const f=$('#fbf'),m=$('#fbm'),x=$('#fbx'),b=$('#fbs'),show=t=>{x.hidden=false;x.textContent=t};
   $('#fba').onchange=e=>{const on=e.target.checked;$('#fbid').hidden=!on;if(!on){$('#fbn').value='';$('#fbe').value=''}};
-  const done=demo=>{$('.fb').innerHTML='<h1>Thank you</h1><p class="lede">Your message is on its way to me. I read every one.</p>'+(demo?'<p class="note">Test mode: nothing was actually sent. Add your access key in app.js to go live.</p>':'')+'<p><button class="btn pri" id="fbg">Back home</button> <button class="btn" id="fbm2">Send another</button></p>';$('#fbg').onclick=()=>{location.hash='#/'};$('#fbm2').onclick=()=>route()};
+  const done=demo=>{$('.fb').innerHTML='<h1>Thank you</h1><p class="lede">Your message is on its way to me. I read every one.</p>'+(demo?'<p class="note">Test mode: nothing was actually sent. Add your access key in app.js to go live.</p>':'')+'<p><button class="btn pri" id="fbg">Back home</button> <button class="btn" id="fbm2">Send another</button></p>';$('#fbg').onclick=()=>{Router.go('')};$('#fbm2').onclick=()=>route()};
   f.onsubmit=async e=>{
     e.preventDefault();x.hidden=true;
     const msg=m.value.trim();
@@ -137,7 +137,7 @@ function feedback(){
     }catch(err){show('Could not send ('+(err.message||'error')+'). Check your connection and try again.');b.disabled=false;b.textContent='Send'}
   };
 }
-function help(){app.innerHTML=`<div class="help"><h1>Help</h1><h2>Use Chrome or Safari</h2><p class="txt">If you opened this from Messenger or Facebook, tap ⋮ or ••• and choose Open in browser. Otherwise audio, downloads and saving can fail.</p><h2>Offline</h2><p class="txt">Open the site once with internet and the lessons stay on your phone. Audio and voices may still need a connection. If something looks old, close the site and open it again.</p><h2>Your work</h2><p class="txt">What you type and mark as done is saved on this phone only. Clearing your browser data deletes it.</p><h2>Home screen</h2><p class="txt">Android: tap ⋮, then Add to Home screen. iPhone: tap Share, then Add to Home Screen.</p><h2>Hidden translations</h2><p class="txt">Try your own answer first, then tap to check. You remember more that way than by rereading. Reveal all shows everything.</p><h2>Layouts</h2><p class="txt">Side by side is for comparing, Paired is easier on a small screen, and Separate lets you translate before you see ours.</p><h2>Found a mistake?</h2><p class="txt"><a href="#/feedback">Tell me</a></p></div>`}
+function help(){app.innerHTML=`<div class="help"><h1>Help</h1><h2>Use Chrome or Safari</h2><p class="txt">If you opened this from Messenger or Facebook, tap ⋮ or ••• and choose Open in browser. Otherwise audio, downloads and saving can fail.</p><h2>Offline</h2><p class="txt">Open the site once with internet and the lessons stay on your phone. Audio and voices may still need a connection. If something looks old, close the site and open it again.</p><h2>Your work</h2><p class="txt">What you type and mark as done is saved on this phone only. Clearing your browser data deletes it.</p><h2>Home screen</h2><p class="txt">Android: tap ⋮, then Add to Home screen. iPhone: tap Share, then Add to Home Screen.</p><h2>Hidden translations</h2><p class="txt">Try your own answer first, then tap to check. You remember more that way than by rereading. Reveal all shows everything.</p><h2>Layouts</h2><p class="txt">Side by side is for comparing, Paired is easier on a small screen, and Separate lets you translate before you see ours.</p><h2>Found a mistake?</h2><p class="txt"><a href="feedback">Tell me</a></p></div>`}
 
 function about(){app.innerHTML=`<div class="about-page"><h1>About</h1><p class="txt">${esc(SITE.about)}</p><h2>A note on accuracy</h2><p class="txt">The Booth is here to back up your classes, not replace them. If something doesn’t match your course, go with the course, and let me know on the Feedback page so I can fix it.</p></div>`}
 
@@ -408,12 +408,12 @@ onkeydown=e=>{
 };
 $('#uni').textContent='The Booth · Amar Telidji University of Laghouat';
 $('#soc').innerHTML=SITE.socials.map(([n,u])=>`<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${ICON[n]||esc(n)}</a>`).join('');
-addEventListener('hashchange',route);route();
+addEventListener('route',route);route();
 
 /* first-visit / every-15-days accuracy notice */
 (function(){var K='discSeen',D=15*864e5;try{var t=+localStorage.getItem(K)||0;if(t&&Date.now()-t<D)return}catch(e){}
 var b=document.createElement('div');b.id='discb';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','discbt');
-b.innerHTML='<div class="discc"><h2 id="discbt">Before you start</h2><p>Use this alongside your course notes. Spot a mistake? Tell me and I’ll fix it.</p><a href="#/about">Read the full note</a><button type="button" class="discgo">Got it</button></div>';
+b.innerHTML='<div class="discc"><h2 id="discbt">Before you start</h2><p>Use this alongside your course notes. Spot a mistake? Tell me and I’ll fix it.</p><a href="about">Read the full note</a><button type="button" class="discgo">Got it</button></div>';
 function done(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}b.remove()}
 b.querySelector('.discgo').onclick=done;b.querySelector('a').onclick=done;
 document.body.appendChild(b);b.querySelector('.discgo').focus()})();

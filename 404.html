@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Booth</title>
+<script>
+/* GitHub Pages serves this file for any address that is not a real file.
+   Hand the path to index.html, which restores it (see router.js). */
+(function(){
+  var root=/\.github\.io$/.test(location.hostname)?'/'+location.pathname.split('/')[1]+'/':'/';
+  var path=location.pathname.slice(root.length),q=location.search;
+  location.replace(root+(q?q+'&':'?')+'r='+encodeURIComponent(path));
+})();
+</script>
+</head><body><noscript>The Booth needs JavaScript to run.</noscript></body></html>
