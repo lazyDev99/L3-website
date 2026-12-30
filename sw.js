@@ -4,10 +4,10 @@ const CACHE='booth-v59';
 const ASSETS=[
   './',
   './index.html',
-  './style.css?v=34',
+  './style.css?v=35',
   './vanish.css?v=7',
   './recall.css?v=4',
-  './content/bundle.js?v=32',
+  './content/bundle.js?v=33',
   './router.js?v=1',
   './voice.js?v=1',
   './vanish.js?v=14',
@@ -16,7 +16,7 @@ const ASSETS=[
   
   './tips.js?v=7',
   './search.js?v=2',
-  './app.js?v=40',
+  './app.js?v=41',
   './rate.js?v=2',
   './hidetabs.js?v=5',
   './i18n.js?v=29',

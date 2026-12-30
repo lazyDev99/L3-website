@@ -589,3 +589,7 @@ body:has(main[data-page=words]){--bg:var(--wt-paper);--ink:var(--wt-ink);--mut:v
 .fi dt{font-weight:700}
 .fi dd{margin:0}
 @media print{.fpage .btn{display:none}.fg2{break-inside:avoid}}
+
+/* lesson add-on taken from a test: set apart from the lesson text */
+.testbox{border:2px solid var(--c);border-top-width:8px;border-radius:16px;padding:0 .9rem .4rem;margin:2.2rem 0 1rem;background:var(--s)}
+.testbox h2{margin-top:.8rem}
